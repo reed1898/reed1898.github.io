@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "start": "2026-12-05",
+      "end": "2026-12-11",
+      "lead": "gemini-agent",
+      "intro": "企业 Agent 开始跨应用办事，语音转写扩展到实时通话，视频生成一次可达 45 秒。本期也关注开权重模型的部署成本，以及 Anthropic 为何推迟下一次前沿模型预训练。",
+      "stories": [
+        {
+          "id": "gemini-agent",
+          "date": "2026-12-09",
+          "tags": ["Agent", "企业软件"],
+          "status": "扩大开放",
+          "title": "Gemini 企业 Agent 进入 Workspace",
+          "summary": "Google 在全球扩大企业访问，把 Gemini Agent 接入 Gmail 和 Sheets，可在获得权限后拟回复、整理数据或协调日程。可配置的专用 Agent「minis」进入预览。管理员当天可选用 Claude Opus 5.5 和 Sonnet 5.5，OpenAI 模型预览则计划于随后一周推出。",
+          "impact": "团队可以从每周管道报告这类可复核的任务开始试用。团队 minis 拥有独立 Workspace 账户，管理员需要为它们单独设置访问权限。",
+          "sources": [
+            {"label": "Google 官方公告", "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"}
+          ]
+        },
+        {
+          "id": "gemini-transcribe",
+          "date": "2026-12-10",
+          "tags": ["语音", "API"],
+          "status": "开始推出",
+          "title": "Google 发布实时与批量语音转写模型",
+          "summary": "Gemini Transcribe Live 1 支持 88 种语言，面向实时语音 Agent 和 8 kHz 电话音频。批量版 Gemini Transcribe 1 支持最长 8 小时录音和词级时间戳。两者开始通过 Gemini API 和 AI Studio 提供。",
+          "impact": "语音 Agent 可用实时版接收通话输入，字幕和录音归档可使用带时间戳的批量版。两款模型均支持自定义词表，便于识别行业术语。",
+          "metric": {"value": "88", "label": "种语言", "note": "Gemini Transcribe Live 1 实时转写"},
+          "sources": [
+            {"label": "Google 官方发布", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}
+          ]
+        },
+        {
+          "id": "anthropic-risk",
+          "date": "2026-12-10",
+          "tags": ["行业", "AI 治理"],
+          "status": "报告已发布",
+          "title": "Anthropic 更新风险评估，推迟前沿模型预训练",
+          "summary": "Anthropic 将自动化 AI 研发的灾难性风险评估从「低」更新为「不确定」。公司称下一次前沿模型预训练推迟至 2027 年 1 月，以加强权重安全与模型对齐。",
+          "impact": "这个案例显示风险评估可以直接改变研发排期。Anthropic 也保留了较小规模研发、实验性预训练和现有基础模型的后训练。",
+          "sources": [
+            {"label": "Anthropic 风险评估更新", "url": "https://www.anthropic.com/news/risk-report-updates"}
+          ]
+        },
+        {
+          "id": "happywan",
+          "date": "2026-12-08",
+          "tags": ["视频", "API 价格"],
+          "status": "已上线",
+          "title": "HappyWan 单次可生成 45 秒视频",
+          "summary": "阿里巴巴发布 HappyWan，单次最多生成 45 秒，可使用最多 70 项多模态参考。阿里云百炼已提供 API。以北京地域标准版 happywan 为例，480P、720P、1080P 的输入和输出视频分别计费，对应单价均为每秒 0.30、0.60、1.20 元。",
+          "impact": "更长的单次输出给连续镜头留出更多空间。按上述价格，生成 45 秒 1080P 视频且未传入视频素材时，输出费用为 54 元。",
+          "metric": {"value": "45", "label": "秒", "note": "HappyWan 单次生成上限"},
+          "sources": [
+            {"label": "阿里云发布公告", "url": "https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855"},
+            {"label": "百炼官方价目表", "url": "https://help.aliyun.com/zh/model-studio/model-pricing"}
+          ]
+        },
+        {
+          "id": "ling-flash",
+          "date": "2026-12-07",
+          "tags": ["开放权重", "自部署"],
+          "status": "权重已公开",
+          "title": "Ling-3.2-flash 开放多模态模型权重",
+          "summary": "inclusionAI 在 Hugging Face 以 MIT 许可证公布权重。模型卡标注总参数 5600 亿、每个 token 激活约 250 亿，支持文本、图像和视频输入。官方提供 SGLang 与 vLLM 推理方案。",
+          "impact": "适合评估长文档和多模态问答的自托管方案。官方百万 token 上下文配置需要多张数据中心 GPU，容量规划仍需考虑总权重和上下文长度。",
+          "metric": {"value": "100 万", "label": "token", "note": "Ling-3.2-flash 上下文窗口"},
+          "sources": [
+            {"label": "inclusionAI 模型卡", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"},
+            {"label": "权重发布记录", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main"}
+          ]
+        }
+      ]
+    }
+  ]
+}
