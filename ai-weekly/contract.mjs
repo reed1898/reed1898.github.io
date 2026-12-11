@@ -31,7 +31,7 @@ export function validate(data) {
     requireValue(!dates.has(label), '期次重复 ' + label);
     dates.add(label);
     requireValue(isText(issue.intro), label + ' 缺少期次导语');
-    requireValue(Array.isArray(issue.stories) && issue.stories.length >= 3 && issue.stories.length <= 6, label + ' 须有 3 至 6 条报道');
+    requireValue(Array.isArray(issue.stories) && issue.stories.length >= 3 && issue.stories.length <= 15, label + ' 须有 3 至 15 条报道');
     const ids = new Set();
     for (const story of issue.stories) {
       requireValue(typeof story?.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.id) && !ids.has(story.id), label + ' 有无效或重复的报道 ID');

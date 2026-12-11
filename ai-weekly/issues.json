@@ -71,6 +71,118 @@
             {"label": "inclusionAI 模型卡", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"},
             {"label": "权重发布记录", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main"}
           ]
+        },
+        {
+          "id": "claude-duet",
+          "date": "2026-12-10",
+          "tags": [
+            "Agent",
+            "办公"
+          ],
+          "status": "取消候补名单",
+          "title": "Claude Duet 结束研究预览",
+          "summary": "Anthropic 向 150 多个国家的 Pro、Max、Ultra 和 Team 订阅者开放 Duet 独立应用，欧洲经济区、英国和瑞士仍待开放。Duet 可根据已连接的邮件与日历主动准备简报或草稿，并在云端继续运行。",
+          "impact": "想试主动式 Agent 的团队可以从会前简报入手，观察它能否找齐相关材料，以及什么时候需要人工确认。",
+          "sources": [
+            {
+              "label": "Anthropic 产品公告",
+              "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+            }
+          ]
+        },
+        {
+          "id": "ultra-coding-pilot",
+          "date": "2026-12-09",
+          "tags": [
+            "Agent",
+            "开发工具"
+          ],
+          "status": "限时试点",
+          "title": "Google AI Ultra 试点接入第三方编程 Agent",
+          "summary": "符合条件的个人 Ultra 用户可在 Amp、OpenCode、Pi 等七款工具内选用 Gemini 模型，使用独立月度额度。首轮试点截至 2027 年 1 月 9 日。",
+          "impact": "已有个人订阅的开发者可在熟悉的工具内试模型。工作或商业代码按官方说明应使用付费 Gemini API 密钥。",
+          "sources": [
+            {
+              "label": "Google 试点公告",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+            }
+          ]
+        },
+        {
+          "id": "openai-inference-footprint",
+          "date": "2026-12-09",
+          "tags": [
+            "行业",
+            "算力"
+          ],
+          "status": "报告已发布",
+          "title": "OpenAI 公布 ChatGPT 与 Codex 推理能耗估算",
+          "summary": "OpenAI 用 2026 年 7 月的查询样本估算推理资源消耗，单次查询的耗电中位数为 0.33 瓦时，数据中心现场耗水中位数为 0.002 毫升。报告还单独估算了美国站点发电环节的间接耗水。",
+          "impact": "这为评估推理资源消耗提供了带测量范围的参考。做横向比较时，需要对齐任务类型、统计口径和供电地区。",
+          "sources": [
+            {
+              "label": "OpenAI 原始报告",
+              "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+            }
+          ]
+        },
+        {
+          "id": "sana-video-demo",
+          "date": "2026-12-09",
+          "tags": [
+            "视频",
+            "开放权重"
+          ],
+          "status": "在线演示已公开",
+          "title": "NVIDIA SANA-Video 2.5 提供在线试用",
+          "summary": "NVlabs 将在线演示加入项目文档。SANA-Video 2.5 可生成 5–15 秒、768p 的短片，并同步生成语音、音乐或音效。项目同时提供权重与训练、推理代码。",
+          "impact": "可以先用在线演示测试对白与画面的同步效果，再决定是否下载权重评估自托管。",
+          "sources": [
+            {
+              "label": "NVIDIA 研究项目与在线演示",
+              "url": "https://nvlabs.github.io/Sana/Video25/"
+            },
+            {
+              "label": "NVlabs 演示发布记录",
+              "url": "https://github.com/NVlabs/Sana/pull/620"
+            }
+          ]
+        },
+        {
+          "id": "nano-banana-3",
+          "date": "2026-12-08",
+          "tags": [
+            "图像",
+            "创作工具"
+          ],
+          "status": "开始推出",
+          "title": "Nano Banana 3 支持拆图层与透明背景",
+          "summary": "Google 发布 Nano Banana 3，可把平面图像拆为背景、物体和文字图层，也可生成透明背景。模型开始在 Gemini、Google Flow 和 Gemini API 等入口推出，具体功能因入口而异。",
+          "impact": "海报、商品图和社媒素材可以局部改字、换物或抠图，原图的其余部分可继续复用。",
+          "sources": [
+            {
+              "label": "Google DeepMind 模型公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-mtp",
+          "date": "2026-12-07",
+          "tags": [
+            "开放权重",
+            "自部署"
+          ],
+          "status": "推理模块已更新",
+          "title": "Qwen4-35B-A3B 更新多 token 预测模块",
+          "summary": "Qwen 团队在模型卡中记录了 12 月 7 日的更新。此次更新聚焦多 token 预测（MTP）模块，目的是加快生成，主模型权重沿用原版。模型以 Apache 2.0 许可证提供。",
+          "impact": "已自部署的团队可以用同一批提示词对比更新前后的生成速度，检查自己使用的推理框架与硬件能否获得收益。",
+          "sources": [
+            {
+              "label": "Qwen 官方模型卡与更新记录",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            }
+          ]
         }
       ]
     }

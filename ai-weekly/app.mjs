@@ -35,7 +35,6 @@ function sourceLinks(story) {
 
 function article(story, featured = false) {
   const node = element('article', null, featured ? 'feature-content' : 'story');
-  node.id = story.id;
   const meta = element('div', null, 'meta');
   if (featured) meta.append(time(story.date));
   for (const tag of story.tags) meta.append(element('span', tag, 'tag'));
@@ -43,7 +42,17 @@ function article(story, featured = false) {
 
   const impact = element('p', null, 'impact');
   impact.append(element('strong', '影响'), document.createTextNode(story.impact));
-  node.append(meta, element(featured ? 'h2' : 'h3', story.title), element('p', story.summary), impact, sourceLinks(story));
+  if (!featured) {
+    const disclosure = element('details');
+    disclosure.id = story.id;
+    const summary = element('summary');
+    summary.append(element('span', story.title, 'story-title'), meta);
+    disclosure.append(summary, element('p', story.summary), impact, sourceLinks(story));
+    node.append(disclosure);
+    return node;
+  }
+  node.id = story.id;
+  node.append(meta, element('h2', story.title), element('p', story.summary), impact, sourceLinks(story));
   return node;
 }
 
@@ -60,12 +69,15 @@ function renderEdition(issue) {
   feature.append(caption, article(lead, true));
   edition.append(head, feature);
 
-  const metrics = issue.stories.filter(story => story.metric);
+  const metrics = issue.stories.filter(story => story.metric).slice(0, 3);
   if (metrics.length) {
     const section = element('section', null, 'numbers');
     const grid = element('div', null, 'number-grid');
     for (const { id, metric } of metrics) {
       const card = link('', '#' + id, 'number-card');
+      card.addEventListener('click', () => {
+        if (location.hash === card.hash) revealFragment();
+      });
       const magnitude = element('div', null, 'magnitude');
       magnitude.append(element('strong', metric.value), element('span', metric.label));
       card.append(magnitude, element('span', metric.note, 'number-note'));
@@ -78,17 +90,27 @@ function renderEdition(issue) {
   const timeline = element('section', null, 'timeline');
   const list = element('ol');
   const byDate = [...issue.stories].sort((a, b) => b.date.localeCompare(a.date));
+  const groups = new Map();
   for (const story of byDate) {
-    const item = element('li');
-    const date = element('div', null, 'date');
-    date.append(time(story.date));
-    const storyNode = story.id === lead.id
-      ? link(story.title + ' ↑', '#' + lead.id, 'feature-link')
-      : article(story);
-    item.append(date, storyNode);
-    list.append(item);
+    if (!groups.has(story.date)) groups.set(story.date, []);
+    groups.get(story.date).push(story);
   }
-  timeline.append(element('h2', '一周时间线'), list);
+  for (const [date, stories] of groups) {
+    const group = element('li', null, 'timeline-day');
+    const heading = element('h3', null, 'date');
+    heading.append(time(date));
+    const entries = element('ul');
+    for (const story of stories) {
+      const item = element('li');
+      item.append(story.id === lead.id
+        ? link(story.title + ' ↑', '#' + lead.id, 'feature-link')
+        : article(story));
+      entries.append(item);
+    }
+    group.append(heading, entries);
+    list.append(group);
+  }
+  timeline.append(element('h2', '一周时间线 · ' + issue.stories.length + ' 条'), list);
   edition.append(timeline);
   document.title = issue.end + ' · AI 周报';
 }
@@ -133,9 +155,14 @@ async function load() {
     status.replaceChildren(document.createTextNode('期刊加载失败。'), link('重新加载', location.href));
     console.error(error);
   }
-  // The browser may resolve the fragment before the data-driven target exists.
+  revealFragment();
+}
+
+function revealFragment() {
   const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
   if (target) target.scrollIntoView();
 }
 
+window.addEventListener('hashchange', revealFragment);
 load();
