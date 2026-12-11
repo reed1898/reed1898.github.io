@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "date": "2026-12-11",
+      "cutoff": "2026-12-11T15:43:00Z",
+      "intro": "Kakao 公开了可在本地评估的小型多模态模型。OpenAI 的两项迁移安排也在今天到期，分别影响 API 模型调用和 ChatGPT 语音设置。",
+      "stories": [
+        {
+          "id": "kakao-kanana-2-o",
+          "date": "2026-12-10",
+          "tags": ["开放权重", "语音", "多模态"],
+          "status": "权重已公开",
+          "title": "Kakao 公开小型多模态模型 Kanana-2-o",
+          "summary": "Kakao 开放 kanana-2-o-1.3b 权重。算上音频和视觉编码器，模型约有 15.3 亿参数，能处理文字、图像和音频，并输出文字。它支持韩英流式转写和翻译，也可用文字或语音请求调用工具。官方发布记录标为 12 月 11 日，换算为美西时间时仍是 12 月 10 日。",
+          "impact": "做韩英字幕、语音界面或多模态检索的团队，可以用自己的录音和文档评估识别效果及本地运行成本。",
+          "sources": [
+            {"label": "Kakao 官方模型卡", "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"},
+            {"label": "Kakao 模型发布记录", "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/commits/main"}
+          ]
+        },
+        {
+          "id": "openai-api-gpt5-retirement",
+          "date": "2026-12-11",
+          "tags": ["API", "开发工具"],
+          "status": "公告停用日期",
+          "title": "初代 GPT-5 部分 API 模型到达公告停用日",
+          "summary": "OpenAI 在 API 参考中将 gpt-5、gpt-5-mini、gpt-5-nano 及列出的初代日期快照标记为已弃用，公告停用日期为 12 月 11 日。参考页给出日期，未给出当日具体停用时刻。",
+          "impact": "固定调用这些模型 ID 的服务需要核对迁移配置，并在替换后回归测试工具调用、输出格式和延迟。",
+          "sources": [
+            {"label": "OpenAI API 官方模型参考", "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/create/"}
+          ]
+        },
+        {
+          "id": "chatgpt-voice-retirement",
+          "date": "2026-12-11",
+          "tags": ["语音", "产品更新"],
+          "status": "公告切换日期",
+          "title": "ChatGPT 将旧语音会话切换到 GPT-Live",
+          "summary": "按 OpenAI 的公告，12 月 11 日起，语音设置将移除 Advanced 和 Standard 会话选项，原先选用它们的用户将默认使用 Live。实时视频和屏幕共享暂时继续由 Advanced 提供。",
+          "impact": "使用纯语音聊天的用户会进入 Live 会话。依赖视频或共享屏幕的工作流仍可使用现有入口。",
+          "sources": [
+            {"label": "OpenAI 语音切换公告", "url": "https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,3 +19,31 @@ git push origin HEAD:main
 ```
 
 每个工作树一次执行一个写入。重复执行相同输入会得到同一份数据。遇到普通推送冲突，先获取最新 `main`，在最新版本重新运行 upsert，核对历史期次后再提交。推送后确认 Pages 部署成功，并打开实际期次直达链接检查内容。使用 `python3 -m http.server 8765` 可在本地预览 `http://localhost:8765/ai-weekly/`。
+
+## 日报
+
+站点默认显示周报。日报入口为 `?view=daily`，按日期分享用 `?view=daily&date=YYYY-MM-DD`，可在其后加 `#archive` 或 `#报道-id`。日报目录只列已发布的日报。
+
+- 唯一内容文件为 `ai-weekly/daily.json`，结构为 `{"version":1,"editions":[...]}`。每期包含 `date`、`cutoff`、`intro` 和 `stories`。条目字段与周报相同，日期用美西日期，数组第一条显示为头条。
+- `date` 是美西 `America/Los_Angeles` 的截止日，也是唯一更新键。将截止时刻按当日夏令时或冬令时换算成 UTC，以 `YYYY-MM-DDTHH:MM:00Z` 写入 `cutoff`。正常截止为美西 08:30，提前发布则记录实际截止。报道窗口从该时刻向前滚动 24 小时，以来源核对发布时间或生效日。仅有生效日期时，正文标清公告状态和已知时间范围。
+- 通常收录 3–6 条重要资讯，有可信消息不足时可发 0–2 条。零条使用 `"stories":[]`，保留简短导语，页面会显示零条提示。资料仅使用公开来源。
+- 日报命令只写日报数据，周报命令只写周报数据。用独立工作树并行发布，普通推送若遇远端先更新，先从最新 `main` 重新应用本期，再推送。相同日期整期替换，其他日期保留。
+
+在仓库根目录，将单期对象写入工作树外的临时文件，然后运行：
+
+```sh
+node ai-weekly/update-daily.mjs upsert /tmp/ai-daily-edition.json
+node ai-weekly/update-daily.mjs check
+git diff --check
+git diff -- ai-weekly/daily.json
+git add ai-weekly/daily.json
+git commit -m "Publish AI daily YYYY-MM-DD"
+git push origin HEAD:main
+```
+
+部署成功后核对公开内容：
+
+```sh
+curl -fsSL https://reed1898.github.io/ai-weekly/daily.json | cmp - ai-weekly/daily.json
+curl -fsSL -o /dev/null 'https://reed1898.github.io/ai-weekly/?view=daily&date=YYYY-MM-DD'
+```

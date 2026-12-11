@@ -1,8 +1,24 @@
 import { validate } from './contract.mjs';
+import { dailyWindow, validateDaily } from './daily-contract.mjs';
 
 const status = document.querySelector('#status');
 const edition = document.querySelector('#edition');
 const directory = document.querySelector('#issues');
+const params = new URLSearchParams(location.search);
+const daily = params.get('view') === 'daily';
+const publication = daily ? '日报' : '周报';
+const dataPath = daily ? './daily.json' : './issues.json';
+const editionDate = issue => daily ? issue.date : issue.end;
+
+if (daily) {
+  document.querySelector('#weekly-link').removeAttribute('aria-current');
+  document.querySelector('#daily-link').setAttribute('aria-current', 'page');
+  document.querySelector('#brand').href = '?view=daily';
+  document.querySelector('#brand-label').textContent = 'AI 日报';
+  document.querySelector('#data-link').href = dataPath;
+  document.querySelector('#data-link').textContent = '日报数据';
+}
+document.title = 'AI ' + publication + ' · 产品与大事件';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -58,16 +74,28 @@ function article(story, featured = false) {
 
 function renderEdition(issue) {
   const head = element('div', null, 'edition-head');
-  head.append(element('p', issue.start.replaceAll('-', '.') + ' — ' + issue.end.replaceAll('-', '.'), 'eyebrow'));
-  head.append(element('h1', 'AI 产品与大事件周报'), element('p', issue.intro, 'intro'));
+  const dates = daily ? [issue.date] : [issue.start, issue.end];
+  head.append(element('p', dates.map(date => date.replaceAll('-', '.')).join(' — '), 'eyebrow'));
+  head.append(element('h1', 'AI 产品与大事件' + publication));
+  if (daily) {
+    const [start, end] = dailyWindow(issue.cutoff);
+    head.append(element('p', '美西时间 ' + start.date + ' ' + start.time + ' 至 ' + end.date + ' ' + end.time, 'cutoff'));
+  }
+  head.append(element('p', issue.intro, 'intro'));
+  edition.append(head);
+  document.title = editionDate(issue) + ' · AI ' + publication;
 
-  const lead = issue.stories.find(story => story.id === issue.lead);
+  if (!issue.stories.length) {
+    edition.append(element('p', '过去 24 小时内暂无符合收录标准的已核实资讯。', 'notice'));
+    return;
+  }
+  const lead = daily ? issue.stories[0] : issue.stories.find(story => story.id === issue.lead);
   const feature = element('section', null, 'feature');
   const caption = element('div', null, 'feature-caption');
-  caption.append(element('span', '本周头条'), element('span', '↘', 'arrow'));
+  caption.append(element('span', daily ? '今日头条' : '本周头条'), element('span', '↘', 'arrow'));
   caption.lastChild.setAttribute('aria-hidden', 'true');
   feature.append(caption, article(lead, true));
-  edition.append(head, feature);
+  edition.append(feature);
 
   const metrics = issue.stories.filter(story => story.metric).slice(0, 3);
   if (metrics.length) {
@@ -83,7 +111,7 @@ function renderEdition(issue) {
       card.append(magnitude, element('span', metric.note, 'number-note'));
       grid.append(card);
     }
-    section.append(element('h2', '本周数字'), grid);
+    section.append(element('h2', daily ? '今日数字' : '本周数字'), grid);
     edition.append(section);
   }
 
@@ -110,9 +138,8 @@ function renderEdition(issue) {
     group.append(heading, entries);
     list.append(group);
   }
-  timeline.append(element('h2', '一周时间线 · ' + issue.stories.length + ' 条'), list);
+  timeline.append(element('h2', (daily ? '24 小时时间线' : '一周时间线') + ' · ' + issue.stories.length + ' 条'), list);
   edition.append(timeline);
-  document.title = issue.end + ' · AI 周报';
 }
 
 function renderDirectory(issues, current) {
@@ -123,10 +150,11 @@ function renderDirectory(issues, current) {
   const list = element('ul', null, 'archive-list');
   for (const issue of issues) {
     const item = element('li');
-    const title = issue.stories.find(story => story.id === issue.lead).title;
-    const entry = link('', '?issue=' + issue.end);
-    entry.append(element('time', issue.end), element('span', title));
-    entry.firstChild.dateTime = issue.end;
+    const lead = daily ? issue.stories[0] : issue.stories.find(story => story.id === issue.lead);
+    const date = editionDate(issue);
+    const entry = link('', (daily ? '?view=daily&date=' : '?issue=') + date);
+    entry.append(element('time', date), element('span', lead?.title ?? '暂无符合收录标准的资讯'));
+    entry.firstChild.dateTime = date;
     if (issue === current) entry.setAttribute('aria-current', 'page');
     item.append(entry);
     list.append(item);
@@ -136,18 +164,19 @@ function renderDirectory(issues, current) {
 
 async function load() {
   try {
-    const response = await fetch('./issues.json', { cache: 'no-cache' });
+    const response = await fetch(dataPath, { cache: 'no-cache' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
-    const { issues } = validate(await response.json());
-    const sorted = [...issues].sort((a, b) => b.end.localeCompare(a.end));
-    const requested = new URLSearchParams(location.search).get('issue');
-    const current = requested === null ? sorted[0] : sorted.find(issue => issue.end === requested);
+    const data = await response.json();
+    const issues = daily ? validateDaily(data).editions : validate(data).issues;
+    const sorted = [...issues].sort((a, b) => editionDate(b).localeCompare(editionDate(a)));
+    const requested = params.get(daily ? 'date' : 'issue');
+    const current = requested === null ? sorted[0] : sorted.find(issue => editionDate(issue) === requested);
     renderDirectory(sorted, current);
     if (current) {
       renderEdition(current);
       status.remove();
     } else {
-      status.textContent = sorted.length ? '未找到这个日期的期刊。请从期刊目录选择一期。' : '周报尚未发布。';
+      status.textContent = sorted.length ? '未找到这个日期的期刊。请从期刊目录选择一期。' : publication + '尚未发布。';
     }
   } catch (error) {
     edition.replaceChildren();
