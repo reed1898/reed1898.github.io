@@ -33,8 +33,8 @@ export function validateDaily(data) {
     }
     dates.add(edition.date);
     if (typeof edition.intro !== 'string' || !edition.intro.trim()
-      || !Array.isArray(edition.stories) || edition.stories.length > 6) {
-      throw new Error(edition.date + ' 须有导语及 0 至 6 条报道');
+      || !Array.isArray(edition.stories) || edition.stories.length > 10) {
+      throw new Error(edition.date + ' 须有导语及 0 至 10 条报道');
     }
     validateStories(edition.stories, start.date, end.date);
   }

@@ -4,43 +4,163 @@
     {
       "date": "2026-12-11",
       "cutoff": "2026-12-11T15:43:00Z",
-      "intro": "Kakao 公开了可在本地评估的小型多模态模型。OpenAI 的两项迁移安排也在今天到期，分别影响 API 模型调用和 ChatGPT 语音设置。",
+      "intro": "Kakao 开放小型多模态模型，Grafana 发布自托管运维模型，Claude Duet 和 Chrome 的 Gemini 扩展了日常办公能力。另有两款转写模型、两项 OpenAI 迁移提醒与 Anthropic 风险评估更新。",
       "stories": [
         {
           "id": "kakao-kanana-2-o",
           "date": "2026-12-10",
-          "tags": ["开放权重", "语音", "多模态"],
+          "tags": [
+            "开放权重",
+            "语音",
+            "多模态"
+          ],
           "status": "权重已公开",
           "title": "Kakao 公开小型多模态模型 Kanana-2-o",
           "summary": "Kakao 开放 kanana-2-o-1.3b 权重。算上音频和视觉编码器，模型约有 15.3 亿参数，能处理文字、图像和音频，并输出文字。它支持韩英流式转写和翻译，也可用文字或语音请求调用工具。官方发布记录标为 12 月 11 日，换算为美西时间时仍是 12 月 10 日。",
           "impact": "做韩英字幕、语音界面或多模态检索的团队，可以用自己的录音和文档评估识别效果及本地运行成本。",
           "sources": [
-            {"label": "Kakao 官方模型卡", "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"},
-            {"label": "Kakao 模型发布记录", "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/commits/main"}
+            {
+              "label": "Kakao 官方模型卡",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+            },
+            {
+              "label": "Kakao 模型发布记录",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/commits/main"
+            }
           ]
         },
         {
           "id": "openai-api-gpt5-retirement",
           "date": "2026-12-11",
-          "tags": ["API", "开发工具"],
+          "tags": [
+            "API",
+            "开发工具"
+          ],
           "status": "公告停用日期",
           "title": "初代 GPT-5 部分 API 模型到达公告停用日",
           "summary": "OpenAI 在 API 参考中将 gpt-5、gpt-5-mini、gpt-5-nano 及列出的初代日期快照标记为已弃用，公告停用日期为 12 月 11 日。参考页给出日期，未给出当日具体停用时刻。",
           "impact": "固定调用这些模型 ID 的服务需要核对迁移配置，并在替换后回归测试工具调用、输出格式和延迟。",
           "sources": [
-            {"label": "OpenAI API 官方模型参考", "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/create/"}
+            {
+              "label": "OpenAI API 官方模型参考",
+              "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/create/"
+            }
           ]
         },
         {
           "id": "chatgpt-voice-retirement",
           "date": "2026-12-11",
-          "tags": ["语音", "产品更新"],
+          "tags": [
+            "语音",
+            "产品更新"
+          ],
           "status": "公告切换日期",
           "title": "ChatGPT 将旧语音会话切换到 GPT-Live",
           "summary": "按 OpenAI 的公告，12 月 11 日起，语音设置将移除 Advanced 和 Standard 会话选项，原先选用它们的用户将默认使用 Live。实时视频和屏幕共享暂时继续由 Advanced 提供。",
           "impact": "使用纯语音聊天的用户会进入 Live 会话。依赖视频或共享屏幕的工作流仍可使用现有入口。",
           "sources": [
-            {"label": "OpenAI 语音切换公告", "url": "https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt"}
+            {
+              "label": "OpenAI 语音切换公告",
+              "url": "https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt"
+            }
+          ]
+        },
+        {
+          "id": "claude-duet-public",
+          "date": "2026-12-10",
+          "tags": [
+            "Agent",
+            "办公"
+          ],
+          "status": "取消候补名单",
+          "title": "Claude Duet 结束研究预览",
+          "summary": "Anthropic 向 150 多个国家的 Pro、Max、Ultra 和 Team 订阅者开放独立应用，欧洲经济区、英国和瑞士仍待开放。连接邮件和日历后，Duet 可主动准备会前简报或草稿，并在云端继续处理任务。",
+          "impact": "可以用固定的每周会议测试它给出的简报，检查材料是否齐全，以及主动提醒是否值得打断工作。",
+          "sources": [
+            {
+              "label": "Anthropic 产品公告",
+              "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+            },
+            {
+              "label": "Claude 官方产品演示",
+              "url": "https://www.youtube.com/watch?v=EGV79NQS7O0"
+            }
+          ]
+        },
+        {
+          "id": "chrome-gemini-skills",
+          "date": "2026-12-10",
+          "tags": [
+            "Agent",
+            "浏览器"
+          ],
+          "status": "桌面端开始推出",
+          "title": "Chrome 的 Gemini 可按场景调用已保存的技能",
+          "summary": "Google 开始向受支持地区和语言的桌面版 Chrome 推出三项更新。技能可附参考文件、通过对话创建，也可在与当前页面和任务匹配时自动调用。自动调用可以按技能开关。",
+          "impact": "常用的浏览器任务可以复用同一套清单或模板，例如按既定维度比较几个标签页。只希望手动运行的技能可以关闭自动调用。",
+          "sources": [
+            {
+              "label": "Google Chrome 官方公告",
+              "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+            }
+          ]
+        },
+        {
+          "id": "grafana-o11y-flash",
+          "date": "2026-12-10",
+          "tags": [
+            "开放权重",
+            "可观测性"
+          ],
+          "status": "权重可下载",
+          "title": "Grafana 发布可自托管的可观测性模型 O11y-1 Flash",
+          "summary": "Grafana Labs 宣布开放 270 亿参数的 O11y-1 Flash，提供 Apache 2.0 许可的 BF16 和 FP8 权重。模型面向研发，可配合开源 Grafana MCP 服务查询遥测数据、草拟仪表盘和辅助排查事故。",
+          "impact": "运维团队可以在自有基础设施上评估模型，先用历史事故验证它能否找出相关指标和日志，再考虑用于实际值班。",
+          "sources": [
+            {
+              "label": "Grafana Labs 发布公告",
+              "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+            },
+            {
+              "label": "Grafana Labs 模型卡",
+              "url": "https://huggingface.co/grafanalabs/o11y-1-flash"
+            }
+          ]
+        },
+        {
+          "id": "gemini-transcribe",
+          "date": "2026-12-10",
+          "tags": [
+            "语音",
+            "开发 API"
+          ],
+          "status": "开始推出",
+          "title": "Google 发布实时与批量语音转写模型",
+          "summary": "Gemini Transcribe Live 1 面向实时语音应用，支持 88 种语言和 8 kHz 电话音频。批量版 Gemini Transcribe 1 可处理最长 8 小时录音并输出词级时间戳。两款模型均开始通过 Gemini API 和 AI Studio 提供。",
+          "impact": "客服语音 Agent 可用电话录音测试实时版的识别和延迟，字幕与录音归档则可用批量版验证时间戳和术语识别。",
+          "sources": [
+            {
+              "label": "Google 官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-risk-update",
+          "date": "2026-12-10",
+          "tags": [
+            "行业",
+            "AI 治理"
+          ],
+          "status": "风险评估已发布",
+          "title": "Anthropic 更新风险评估并推迟下一次前沿预训练",
+          "summary": "Anthropic 将自动化 AI 研发的灾难性风险评估从低上调为不确定。公司称下一次前沿模型预训练将推迟到 2027 年 1 月，以加强权重安全和模型对齐。较小规模研发、实验性预训练以及现有模型后训练仍在进行。",
+          "impact": "风险评估已经影响训练排期。能否按 1 月启动，取决于安全和对齐工作的进展。",
+          "sources": [
+            {
+              "label": "Anthropic 风险评估更新",
+              "url": "https://www.anthropic.com/news/risk-report-updates"
+            }
           ]
         }
       ]
