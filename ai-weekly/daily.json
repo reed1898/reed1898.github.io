@@ -2,6 +2,134 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-12",
+      "cutoff": "2026-12-12T16:30:00Z",
+      "intro": "OpenAI 开始推出 GPT‑6.3 Astra，API 价格与上代持平。WanGP 更新了可在消费级显卡运行的 Vidu S3 数字人应用，Cloudflare 上线 Clef 2。Claude Code 和 Pydantic AI 也发布了开发工具更新。",
+      "stories": [
+        {
+          "id": "openai-gpt-6-3-astra",
+          "date": "2026-12-11",
+          "tags": [
+            "模型",
+            "API",
+            "音视频"
+          ],
+          "status": "API 已上线，应用分批推出",
+          "title": "OpenAI 发布 GPT‑6.3 Astra，API 价格维持不变",
+          "summary": "新旗舰已进入 Responses API 和 Chat Completions，并开始向 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户推出。Responses API 支持直接分析音频和按需查看视频片段，最长 24 小时的持续推理功能处于 Beta。每百万 token 价格为输入 8 美元、缓存输入 0.40 美元、输出 40 美元，与 6.2 Astra 相同。",
+          "impact": "音视频应用可测试从原始素材直接提取信息，评估能否减少独立转写与抽帧步骤。迁移时仍需分别衡量任务耗时和总 token 开销。",
+          "metric": {
+            "value": "$8 / $40",
+            "label": "每百万输入 / 输出 token",
+            "note": "缓存输入 $0.40，价格与 GPT‑6.2 Astra 相同"
+          },
+          "sources": [
+            {
+              "label": "OpenAI 官方发布",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+            },
+            {
+              "label": "OpenAI API 更新日志",
+              "url": "https://developers.openai.com/api/docs/changelog"
+            }
+          ]
+        },
+        {
+          "id": "wangp-vidu-s3-avatar",
+          "date": "2026-12-11",
+          "tags": [
+            "实时视频",
+            "数字人",
+            "自部署"
+          ],
+          "status": "第三方开源项目更新",
+          "title": "WanGP 加入可本地运行的 Vidu S3 数字人对话",
+          "summary": "WanGP v21.20 加入 Avatar 应用，支持语音或文字对话、打断和恢复会话。项目称 16 GB 显存即可运行，但视频回复有等待，实时动画建议至少 24 GB 显存。该功能在美西 12 月 11 日提交，项目版本日志标为 12 月 12 日。",
+          "impact": "想做低成本数字人直播，可以用真实音频在目标 GPU 上测出画延迟和稳定帧率。项目给出的显存门槛针对本地应用，未提供多路同时直播的容量数据。",
+          "metric": {
+            "value": "24 GB+",
+            "label": "项目建议的实时动画显存",
+            "note": "16 GB 可运行，视频回复有等待"
+          },
+          "sources": [
+            {
+              "label": "WanGP 版本提交",
+              "url": "https://github.com/deepbeepmeep/WanGP/commit/55ec6a3d9b460e92080e3482e3e58ee8ce91881f"
+            },
+            {
+              "label": "WanGP Avatar 使用说明",
+              "url": "https://github.com/deepbeepmeep/WanGP/blob/55ec6a3d9b460e92080e3482e3e58ee8ce91881f/docs/AVATAR.md"
+            }
+          ]
+        },
+        {
+          "id": "cloudflare-clef-2",
+          "date": "2026-12-11",
+          "tags": [
+            "决策模型",
+            "API",
+            "开放权重"
+          ],
+          "status": "Workers AI 已上线，权重可下载",
+          "title": "Cloudflare 上线可对最多 32 张图片做判断的 Clef 2",
+          "summary": "Clef 2 基于 Qwen4 混合专家骨干，可读文字、JSON 和图片，输出候选选项的概率。单次图片数上限从 4 张增至 32 张。按每百万输入 token 0.24 美元计费，输出免费。权重采用 Apache 2.0 许可。",
+          "impact": "可用于批量筛选截图、商品图和文档页，也可作为 Agent 的低成本分类或路由组件。Cloudflare 给出的典型响应时间约 100 毫秒，实际性能要用自己的输入验证。",
+          "metric": {
+            "value": "$0.24",
+            "label": "每百万输入 token",
+            "note": "Workers AI 定价，输出不收费"
+          },
+          "sources": [
+            {
+              "label": "Cloudflare 发布说明",
+              "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
+            },
+            {
+              "label": "Clef 2 模型卡",
+              "url": "https://huggingface.co/Cloudflare/clef-2"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-2-1-346",
+          "date": "2026-12-11",
+          "tags": [
+            "开发工具",
+            "可观测性"
+          ],
+          "status": "版本已发布",
+          "title": "Claude Code 2.1.346 改进追踪及长时任务恢复",
+          "summary": "OpenTelemetry 追踪新增错误类型、请求设置和工具名，失败轮次现在标记为错误。新版还修复了超时上限超过 10 分钟的命令被提前终止、子 Agent 在恢复时丢失任务等问题。",
+          "impact": "维护工程 Agent 的团队可以从追踪中更快区分失败原因。依赖现有错误率看板和告警的团队，应核对状态标记变化是否影响统计。",
+          "sources": [
+            {
+              "label": "Anthropic 版本说明",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+            }
+          ]
+        },
+        {
+          "id": "pydantic-ai-2-81-0",
+          "date": "2026-12-11",
+          "tags": [
+            "Agent",
+            "Python",
+            "云基础设施"
+          ],
+          "status": "版本已发布",
+          "title": "Pydantic AI 接入 Bedrock AgentCore 沙箱",
+          "summary": "Pydantic AI 2.81.0 增加 BedrockAgentCoreSandbox，Agent 的代码执行、文件操作和其他工作区能力可在 Amazon Bedrock AgentCore Code Interpreter 会话内运行。新版也为会话历史增加可用 SQLite 全文索引实现。",
+          "impact": "AWS 团队可以把 Agent 工作区纳入现有 Bedrock 部署，并用全文索引减少会话增长后检索历史的开销。",
+          "sources": [
+            {
+              "label": "Pydantic AI 版本说明",
+              "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "cutoff": "2026-12-11T16:30:00Z",
       "intro": "GitHub Copilot 公开预览程序化工具调用，Claude Duet 取消候补。另有 Chrome 的 Gemini 技能、语音转写、自托管运维模型、OpenAI 迁移提醒，以及 Anthropic 的风险评估更新。",
