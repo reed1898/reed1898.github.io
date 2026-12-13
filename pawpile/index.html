@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#92e2c8" />
+    <link rel="icon" href="./clerk.svg" />
+    <link rel="preload" as="image" href="./sheet0.png" />
+    <title></title>
+    <script type="module" crossorigin src="./assets/index-BtbOZlYk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4wHh0lQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <img src="./clerk.svg" alt="" />
+          <h1></h1>
+        </div>
+        <nav>
+          <button data-do="map" aria-label="关卡地图">
+            <i data-icon="map"></i>关卡</button
+          ><button data-do="endless" aria-label="无尽模式">
+            <i data-icon="infinite"></i>无尽</button
+          ><button data-do="settings" aria-label="设置">
+            <i data-icon="settings"></i>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="hud">
+          <button class="level" data-do="map"></button>
+          <div class="timer">
+            <i data-icon="clock"></i><span id="time">01:00</span>
+          </div>
+          <div class="progress">
+            <i data-icon="flag"></i><span id="count"></span
+            ><button data-do="pause" aria-label="暂停" hidden>
+              <i data-icon="pause"></i>
+            </button>
+          </div>
+        </div>
+        <div id="tray">
+          <canvas id="board" aria-label="散落的失物"></canvas>
+        </div>
+      </main>
+      <footer>
+        <section>
+          <strong><i data-icon="list"></i>认领单</strong>
+          <div id="tip"></div>
+        </section>
+        <div id="queue"></div>
+        <div id="actions">
+          <button id="start" class="yellow" data-do="start" disabled>
+            <i data-icon="paw"></i>整理中
+          </button>
+          <div id="tools" hidden></div>
+        </div>
+      </footer>
+    </div>
+    <dialog></dialog>
+  </body>
+</html>
