@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>珊瑚渔场 · Reef Rush</title>
+<title>捕鱼达人 3 · 非官方网页版</title>
 <meta name="theme-color" content="#0569a6">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html{font-size:1px;background:#004672}body,main,#sea,#ui,#load{position:fixed;inset:0;margin:0;overflow:hidden;touch-action:none}
@@ -92,10 +92,10 @@ h1{margin:0 0 20rem;font-size:34rem;color:#ffed8c;text-shadow:0 3rem #623103;-we
 <div id="account"><button id="money" aria-label="金币补给"><img data-file="g2.webp" alt=""><b id="coins">2,000</b><i>＋</i></button>
 <div class="bar"><div id="xp"></div><span id="xpt">0 / 30</span></div></div>
 </div>
-<button id="brand" aria-label="珊瑚渔场，查看玩法"><svg viewBox="0 0 280 80" aria-hidden="true"><defs><linearGradient id="foam" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#5bffff"/><stop offset="1" stop-color="#0473da"/></linearGradient></defs>
+<button id="brand" aria-label="捕鱼达人 3，查看玩法"><svg viewBox="0 0 280 80" aria-hidden="true"><defs><linearGradient id="foam" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#5bffff"/><stop offset="1" stop-color="#0473da"/></linearGradient></defs>
 <path d="M50 65Q20 58 7 29Q38 35 55 47Q150 80 264 22Q260 52 223 64Q247 63 254 58Q214 86 135 74L94 72Q58 79 28 61Z" fill="url(#foam)" stroke="white" stroke-width="3"/>
 <g fill="#95ffff" stroke="#fff" stroke-width="2"><ellipse cx="25" cy="22" rx="5" ry="10" transform="rotate(-40 25 22)"/><circle cx="6" cy="14" r="3"/><circle cx="269" cy="14" r="5"/><circle cx="260" cy="53" r="4"/></g></svg>
-<strong data-t="珊瑚渔场">珊瑚渔场</strong></button>
+<strong data-t="捕鱼达人">捕鱼达人</strong><em data-t="3">3</em></button>
 <div class="options">
 <button class="orb" id="sound" aria-label="音效"><svg viewBox="0 0 32 32"><path d="M3 12H9L17 5V27L9 20H3Z" fill="white" stroke-width="2"/><path id="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/><path id="mute" d="M22 12L29 20M29 12L22 20"/></svg></button>
 <button class="orb" id="full" aria-label="全屏"><svg viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20"/></svg></button>
@@ -511,10 +511,10 @@ function profile(){
  panel('船长档案','<img src="'+assets["g3.webp"]+'" alt=""><p><strong>Lv.'+player.level+' 　经验 '+player.xp+' / '+need()+'</strong></p><p>累计捕获 '+fmt(player.seen.reduce((a,b)=>a+b,0))+' 条　 ·　最高连捕 '+player.combo+' 条</p><p>下一等级奖励 '+(player.level+1)*100+' 金币</p><small>进度自动保存在当前浏览器</small>',[['海洋图鉴',book],['继续捕鱼',resume]])
 }
 function help(){
- panel('珊瑚渔场','<p><strong>点按撒网，长按或按住空格连发。</strong></p><p>用 ＋ / − 切换倍率。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。大鱼需要多次命中。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>原创网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
+ panel('捕鱼达人 3','<p><strong>点按撒网，长按或按住空格连发。</strong></p><p>用 ＋ / − 切换倍率。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。大鱼需要多次命中。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>非官方网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
 }
 function pause(){
- panel('游戏暂停','<p>珊瑚海　·　下一波鱼潮还有 <strong>'+Math.ceil(tide)+' 秒</strong></p><p>船长 Lv.'+player.level+'　 ·　 金币 '+fmt(player.money)+'</p><small>珊瑚渔场 · 原创网页版</small>',[['玩法说明',help],['继续捕鱼',resume]])
+ panel('游戏暂停','<p>珊瑚海　·　下一波鱼潮还有 <strong>'+Math.ceil(tide)+' 秒</strong></p><p>船长 Lv.'+player.level+'　 ·　 金币 '+fmt(player.money)+'</p><small>捕鱼达人 3 · 非官方网页版</small>',[['玩法说明',help],['继续捕鱼',resume]])
 }
 function point(e){aim.x=e.clientX/unit;aim.y=e.clientY/unit}
 canvas.onpointerdown=e=>{
