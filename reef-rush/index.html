@@ -3,6 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>捕鱼达人 3 · 非官方网页版</title>
 <meta name="theme-color" content="#0569a6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="捕鱼达人 3">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./game.webmanifest">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html{font-size:1px;background:#004672}body,main,#sea,#ui,#load{position:fixed;inset:0;margin:0;overflow:hidden;touch-action:none}
 body{font:800 20rem/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:white}
@@ -102,6 +108,31 @@ h1{margin:0 0 20rem;font-size:34rem;color:#ffed8c;text-shadow:0 3rem #623103;-we
  .options .orb{height:53rem;width:53rem}
  #toast{padding:10rem 29rem}
 }
+
+html,body{width:100%;height:100%;overscroll-behavior:none}
+main{inset:0 auto auto 0;width:100%;height:100%;height:100dvh;background:#0071aa}
+#sea,#ui,#load{position:absolute}
+#sea{display:block}
+#full .shrink,#full[aria-pressed="true"] .expand{display:none}
+#full[aria-pressed="true"] .shrink{display:block}
+#full{touch-action:manipulation}
+#content{max-height:calc(100vh - 190rem);max-height:calc(100dvh - 190rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#content .how{line-height:1.6;text-align:left;padding:0 7rem;font-size:max(15px,20rem)}
+.how p{display:flex;gap:12rem;align-items:baseline}
+.how b{color:#ffe581;flex-shrink:0}
+#content .grid .odds{color:#dbfcff;font-weight:800;font-size:max(12px,15rem)}
+#content .grid span{font-size:max(12px,16rem)}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ .options{gap:13rem;top:14rem;right:18rem}
+ .options .orb,.adjust{height:clamp(32px,69rem,44px);width:clamp(32px,69rem,44px)}
+ #power{height:max(27px,44rem);font-size:max(16px,29rem)}
+ .tool span{font-size:max(12px,23rem)}
+ .row button{font-size:max(14px,23rem)}
+}
+@media(orientation:portrait){
+ .options{gap:9rem}
+ #brand{top:101rem}
+}
 </style>
 </head>
 <body>
@@ -120,7 +151,7 @@ h1{margin:0 0 20rem;font-size:34rem;color:#ffed8c;text-shadow:0 3rem #623103;-we
 <div class="options">
 <button id="music" class="orb" aria-label="背景音乐" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="notes"><path d="M11 23V8L26 4V20M11 13L26 9"/><g fill="white" stroke="none"><ellipse cx="7.4" cy="24" rx="5.6" ry="4.4"/><ellipse cx="22.4" cy="21" rx="5.6" ry="4.4"/></g></g><path class="slash" d="M4 4L28 28"/></svg></button>
 <button class="orb" id="sound" aria-label="音效"><svg viewBox="0 0 32 32"><path d="M3 12H9L17 5V27L9 20H3Z" fill="white" stroke-width="2"/><path id="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/><path id="mute" d="M22 12L29 20M29 12L22 20"/></svg></button>
-<button class="orb" id="full" aria-label="全屏"><svg viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20"/></svg></button>
+<button class="orb" id="full" aria-label="全屏"><svg viewBox="0 0 32 32"><path class="expand" d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20"/><path class="shrink" d="M5 12H12V5M20 5V12H27M27 20H20V27M12 27V20H5"/></svg></button>
 <button class="orb" id="pause" aria-label="暂停"><svg viewBox="0 0 32 32"><path d="M10 7V25M22 7V25" stroke-width="7"/></svg></button>
 </div>
 <div class="left tools">
@@ -154,11 +185,11 @@ const $=id=>document.getElementById(id),canvas=$('sea'),c=canvas.getContext('2d'
  rand=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),pick=a=>a[Math.floor(Math.random()*a.length)],
  dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),fmt=n=>n.toLocaleString('en-US'),key='coral-arcade-v1';
 const types=[
- ['柠檬蝶鱼',72,2,1,102],['小丑鱼',89,3,1.5,90],['蓝倒吊',99,4,2,109],
- ['霓虹金鱼',119,6,3,74],['神仙鱼',97,7,3.6,69],['翡翠隆头鱼',122,5,2.6,92],
- ['绿海龟',162,14,7,54],['星斑蝠鲼',185,20,9,69],['刺豚',109,9,4.5,61],
- ['大白鲨',244,40,16,85],['黄金锦鲤',222,88,30,71],['蓝枪鱼',213,28,12,126]
-].map(([name,size,prize,hp,speed],i)=>({name,size,prize,hp,speed,i}));
+ ['柠檬蝶鱼',72,2,102],['小丑鱼',89,3,90],['蓝倒吊',99,4,109],
+ ['霓虹金鱼',119,6,74],['神仙鱼',97,7,69],['翡翠隆头鱼',122,5,92],
+ ['绿海龟',162,14,54],['星斑蝠鲼',185,20,69],['刺豚',109,9,61],
+ ['大白鲨',244,40,85],['黄金锦鲤',222,88,71],['蓝枪鱼',213,28,126]
+].map(([name,size,prize,speed],i)=>({name,size,prize,chance:1/prize,speed,i}));
 const loadImage=src=>{let im=new Image();im.src=assets[src];return im};
 const imgs=types.map(t=>loadImage('f'+t.i+'.webp')),gold=loadImage('g2.webp'),reef=loadImage('reef.webp');
 let player={money:2000,level:1,xp:0,seen:Array(12).fill(0),gift:0,combo:0,muted:false,music:true,rate:0};
@@ -174,24 +205,46 @@ const nextTier=()=>maxTier()<rates.length-1?'Lv.'+unlockAt[maxTier()+1]+' 解锁
 player.rate=clamp(Number.isInteger(player.rate)?player.rate:0,0,maxTier());
 let catches=[],pool=[],shots=[],nets=[],sparks=[],labels=[],loot=[],arcs=[],bubbles=[],dust=[];
 function resize(){
- let w=innerWidth,h=innerHeight;portrait=h>w;
+ const bounds=canvas.getBoundingClientRect();
+ const w=bounds.width||innerWidth,h=bounds.height||innerHeight;
+ if(w<1||h<1)return;
+ const wasPortrait=portrait;
+ portrait=h>w;
  unit=portrait?Math.min(w/555,h/830):Math.min(w/1300,h/742);
  document.documentElement.style.fontSize=unit+'px';
  dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
  let ow=W,oh=H;W=w/unit;H=h/unit;
  c.setTransform(unit*dpr,0,0,unit*dpr,0,0);
  size=portrait?.87:Math.min(1.22,Math.sqrt(W*H/(1400*800)));
- let rect=$('pivot').getBoundingClientRect();origin={x:rect.left/unit,y:rect.top/unit};
+ let rect=$('pivot').getBoundingClientRect();origin={x:(rect.left-bounds.left)/unit,y:(rect.top-bounds.top)/unit};
  aim={x:W/2,y:H*.45};holding=space=hover=false;
  if(ready&&(ow!==W||oh!==H)){
-   for(let f of [...pool,...catches]){f.x*=W/ow;f.y*=H/oh;f.home*=W/ow;f.base*=H/oh;f.w=types[f.i].size*size*f.scale;f.h=f.w*imgs[f.i].height/imgs[f.i].width}
+   if(!started&&wasPortrait!==portrait){pool=[];stock()}
+   else for(let f of [...pool,...catches]){
+     f.x*=W/ow;f.home*=W/ow;f.y*=H/oh;f.base*=H/oh;
+     const before=f.w;f.w=types[f.i].size*size*f.scale;f.speed*=f.w/before;f.h=f.w*imgs[f.i].height/imgs[f.i].width
+   }
+   for(const group of [nets,labels,loot,sparks,arcs])for(const fx of group){
+     fx.x*=W/ow;fx.y*=H/oh;if('tx' in fx){fx.tx*=W/ow;fx.ty*=H/oh}
+   }
    for(let s of shots){s.x*=W/ow;s.y*=H/oh;s.to.x*=W/ow;s.to.y*=H/oh}
  }
  bubbles=Array.from({length:42},()=>bubble(rand(0,H)));
  dust=Array.from({length:125},()=>({x:Math.random()*W,y:Math.random()*H,p:Math.random()*TAU,s:rand(.5,2.4)}));
 }
 function bubble(y){return {x:rand(0,W),y,s:rand(2,10),p:rand(0,TAU),v:rand(22,64)}}
-window.addEventListener('resize',resize);resize();
+let resizePending=false;
+function fitScreen(){
+ if(resizePending)return;
+ resizePending=true;
+ requestAnimationFrame(()=>{resizePending=false;resize();if(ready)draw()})
+}
+window.addEventListener('resize',fitScreen);
+window.addEventListener('orientationchange',()=>{fitScreen();setTimeout(fitScreen,350)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fitScreen);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitScreen).observe(canvas);
+window.addEventListener('pageshow',fitScreen);
+resize();
 const bgm=$('bgm');
 bgm.volume=.34;
 let musicEngaged=false;
@@ -256,15 +309,15 @@ function tiers(){
    const label=locked?'Lv.'+unlockAt[i]+' 解锁':i===player.rate?'使用中':v+' 金币 / 发';
    return '<button data-tier="'+i+'" aria-pressed="'+(i===player.rate)+'" '+(locked?'disabled':'')+'><b>×'+v+'</b><span>'+label+'</span></button>'
  }).join('');
- panel('炮台倍率','<p>船长 Lv.'+player.level+'　·　'+nextTier()+'</p><div id="tiers">'+buttons+'</div><small>每捕获一条鱼获得 1 点经验。倍率越高，渔网越大，每发花费和捕获奖励同步增加。</small>',[['继续捕鱼',resume]]);
+ panel('炮台倍率','<p>船长 Lv.'+player.level+'　·　'+nextTier()+'</p><div id="tiers">'+buttons+'</div><small>每捕获一条鱼获得 1 点经验。倍率增加渔网范围、每发花费和奖励，不影响单条鱼的捕获率。</small>',[['继续捕鱼',resume]]);
  for(const btn of $('tiers').querySelectorAll('button:not(:disabled)')){
    btn.onclick=()=>{resume();setTier(Number(btn.dataset.tier))}
  }
 }
 function fish(i,x,y,dir,scale=rand(.9,1.08),seed=rand(0,TAU),squad=false){
  let t=types[i],w=t.size*scale*size,h=w*imgs[i].height/imgs[i].width;
- let f={i,x,y,w,h,dir,scale,seed,squad,speed:t.speed*rand(.93,1.09)*size,phase:rand(0,TAU),health:t.hp*rand(.77,1.15),hit:0,angle:0,dead:false,dx:0,dy:0,home:x,base:y};
- f.maxHealth=f.health;f.bar=0;f.state='swim';pool.push(f);return f;
+ let f={i,x,y,w,h,dir,scale,seed,squad,speed:t.speed*rand(.93,1.09)*size,phase:rand(0,TAU),hit:0,angle:0,dead:false,dx:0,dy:0,home:x,base:y};
+ f.state='swim';pool.push(f);return f;
 }
 function stock(){
  // A reef ledge, three schools, and larger solitary swimmers at different depths.
@@ -305,7 +358,6 @@ function tickFish(dt){
  const frozen=skills.ice.life>0;
  for(let f of pool){
   f.hit=Math.max(0,f.hit-dt);
-  f.bar=Math.max(0,f.bar-dt);
   if(!f.hit)f.state='swim';
   if(frozen)continue;
   f.phase+=dt*(f.speed/f.w*2.1+2.4);
@@ -357,7 +409,7 @@ function burst(x,y,n,col='#bffcff'){
 }
 function caught(f,p){
  if(f.dead)return;
- f.state='caught';f.age=0;f.dead=true;f.health=0;
+ f.state='caught';f.age=0;f.dead=true;
  if(locked===f)locked=null;
  catches.push(f);
  let t=types[f.i],reward=t.prize*p;
@@ -375,11 +427,12 @@ function caught(f,p){
  note(780+combo%5*65,1240,.2,.045);note(1480,1640,.16,.025,'sine',.08);
  if(t.prize>=28)chime();
 }
-function damage(f,n,p){
+// One independent draw per fish touched. Never accumulate hit points or adjust odds by balance.
+function rollCatch(f,multiplier){
  if(f.dead)return;
- f.health-=n;f.hit=.31;f.bar=1.65;f.state='hit';
- if(f.health>0)burst(f.x+f.w*.14*f.dir,f.y,4,'#ffb248');
- if(f.health<=0)caught(f,p)
+ if(Math.random()<types[f.i].chance){caught(f,multiplier);return}
+ f.state='hit';f.hit=.31;
+ burst(f.x+f.w*.14*f.dir,f.y,4,'#ffca67')
 }
 function spread(s){
  let radius=(79+9*s.idx)*size;
@@ -388,10 +441,7 @@ function spread(s){
  for(let f of pool){
    if(!visible(f))continue;
    let d=dist(f,s),edge=radius+f.w*.22;
-   if(d<edge){
-     let strength=(d<edge*.64?1.22:.86)*rand(.93,1.23);
-     damage(f,strength,s.p)
-   }
+   if(d<edge)rollCatch(f,s.p)
  }
  pool=pool.filter(f=>!f.dead);refresh();save()
 }
@@ -403,7 +453,7 @@ function ability(id){
    if(!list.length){notice('等待鱼群游入');return}
    notice('连锁闪电 · 命中 '+list.length+' 条鱼');let last=origin;
    for(let f of list){
-     arcs.push({x:last.x,y:last.y,tx:f.x,ty:f.y,age:0});burst(f.x,f.y,12,'#fcfb7a');damage(f,6,1);last=f
+     arcs.push({x:last.x,y:last.y,tx:f.x,ty:f.y,age:0});burst(f.x,f.y,12,'#fcfb7a');rollCatch(f,1);last=f
    }
    pool=pool.filter(f=>!f.dead);note(1140,53,.47,.061,'sawtooth');refresh();save()
  }else if(id==='ice'){
@@ -488,13 +538,6 @@ function seaLife(f){
    }
  }
  c.restore();
- if(f.bar>0&&f.health>0){
-   c.save();c.globalAlpha=Math.min(1,f.bar*3);
-   const y=f.y-h*.46-6,ww=clamp(w*.52,48,98),v=clamp(f.health/f.maxHealth,0,1);
-   c.fillStyle='#002449df';c.beginPath();c.roundRect(f.x-ww/2-2,y-2,ww+4,11,6);c.fill();
-   c.fillStyle=v<.3?'#ff664b':v<.6?'#ffca45':'#64ffbe';
-   c.beginPath();c.roundRect(f.x-ww/2,y,ww*v,7,4);c.fill();c.restore()
- }
 }
 function drawCatch(f){
  // Stop swimming, roll belly-up, then drift down and dissolve into bubbles.
@@ -626,18 +669,21 @@ function gift(){
 }
 function book(){
  let n=player.seen.filter(Boolean).length;
- panel('海洋图鉴　'+n+' / 12','<div class="grid">'+types.map((t,i)=>'<div class="'+(player.seen[i]?'owned':'')+'"><img src="'+imgs[i].src+'" alt="">'+t.name+'<span>'+t.prize+' 币 · '+player.seen[i]+' 条</span></div>').join('')+'</div><small>显示 ×1 倍率下的奖励和累计捕获数</small>',[['继续捕鱼',resume]])
+ panel('海洋图鉴　'+n+' / 12','<div class="grid">'+types.map((t,i)=>'<div class="'+(player.seen[i]?'owned':'')+'"><img src="'+imgs[i].src+'" alt="">'+t.name+'<span class="odds">捕获率 '+Number((100*t.chance).toFixed(2))+'%</span><span>'+t.prize+' 币 · '+player.seen[i]+' 条</span></div>').join('')+'</div><small>每条鱼每次命中独立判定。下方为 ×1 奖励与累计捕获数。</small>',[['继续捕鱼',resume]])
 }
 function profile(){
  panel('船长档案','<img src="'+assets["g3.webp"]+'" alt=""><p><strong>Lv.'+player.level+' 　经验 '+player.xp+' / '+need()+'</strong></p><p>累计捕获 '+fmt(player.seen.reduce((a,b)=>a+b,0))+' 条　 ·　最高连捕 '+player.combo+' 条</p><p>下一等级奖励 '+(player.level+1)*100+' 金币</p><small>进度自动保存在当前浏览器</small>',[['炮台倍率',tiers],['海洋图鉴',book],['继续捕鱼',resume]])
 }
 function help(){
- panel('捕鱼达人 3','<p><strong>点按撒网，长按或按住空格连发。</strong></p><p>点炮台倍率查看解锁等级，或用 ＋ / − 切换。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。命中后会显示血量，鱼翻肚时即为捕获。点音符可开关背景音乐。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>非官方网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
+ panel('捕鱼达人 3','<p><strong>点按撒网，长按或按住空格连发。</strong></p><p>点炮台倍率查看解锁等级，或用 ＋ / − 切换。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。每次命中独立判定，鱼闪光后游走表示未捕获，翻肚表示捕获。捕获率见图鉴。点音符可开关背景音乐。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>非官方网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
 }
 function pause(){
  panel('游戏暂停','<p>珊瑚海　·　下一波鱼潮还有 <strong>'+Math.ceil(tide)+' 秒</strong></p><p>船长 Lv.'+player.level+'　 ·　 金币 '+fmt(player.money)+'</p><small>捕鱼达人 3 · 非官方网页版</small>',[['玩法说明',help],['继续捕鱼',resume]])
 }
-function point(e){aim.x=e.clientX/unit;aim.y=e.clientY/unit}
+function point(e){
+ const r=canvas.getBoundingClientRect();
+ aim.x=(e.clientX-r.left)*W/r.width;aim.y=(e.clientY-r.top)*H/r.height
+}
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||dialog.open)return;
  audio();point(e);holding=true;hover=e.pointerType==='mouse';canvas.setPointerCapture(e.pointerId);
@@ -656,12 +702,42 @@ $('book').onclick=book;$('gift').onclick=$('money').onclick=gift;$('profile').on
 $('pause').onclick=pause;$('brand').onclick=help;
 $('power').onclick=tiers;$('plus').onclick=()=>changeRate(1);$('minus').onclick=()=>changeRate(-1);
 $('sound').onclick=()=>{player.muted=!player.muted;refresh();save();audio();note(510,840);notice(player.muted?'音效已关闭':'音效已开启',1.1)};
-$('full').onclick=async()=>{
+const fullButton=$('full');
+function inFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function standalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}
+function refreshFullscreen(){
+ const active=inFullscreen(),installed=standalone();
+ const label=active?'退出全屏':installed?'已在独立窗口运行':'进入全屏';
+ fullButton.setAttribute('aria-pressed',String(active));fullButton.setAttribute('aria-label',label);fullButton.title=label;
+ fitScreen()
+}
+function mobileHelp(){
+ const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const mobile=apple||/Android|Mobile/i.test(navigator.userAgent);
+ const steps=apple?['用 <strong>Safari</strong> 打开游戏，轻点「共享」。','选「添加到主屏幕」，如有「作为网页 App 打开」请打开它。','点「添加」，再从主屏幕图标启动游戏。']:
+ mobile?['在系统浏览器或 Chrome 中打开游戏。','轻点右上角的全屏按钮。若受限，在浏览器菜单里选择「安装应用」或「添加到主屏幕」。','从主屏幕启动游戏，横竖屏均可玩。']:
+ ['在独立的浏览器标签页中打开游戏。','使用浏览器菜单里的「进入全屏」选项。'];
+ panel(mobile?'隐藏浏览器工具栏':'浏览器限制了全屏','<div class="how">'+steps.map((line,i)=>'<p><b>'+(i+1)+'</b><span>'+line+'</span></p>').join('')+'</div><small>游戏画面会随窗口大小和屏幕方向调整。</small>',[['继续游戏',resume]])
+}
+fullButton.onclick=async()=>{
+ const root=document.documentElement;
  try{
- if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
- else{let root=document.documentElement;await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)}
- }catch{notice('此浏览器暂不支持全屏')}
+   if(inFullscreen()){
+     const exit=document.exitFullscreen||document.webkitExitFullscreen;
+     await exit.call(document)
+   }else if(root.requestFullscreen&&document.fullscreenEnabled!==false){
+     await root.requestFullscreen({navigationUI:'hide'})
+   }else if(root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false){
+     await root.webkitRequestFullscreen()
+   }else if(standalone()){notice('已在独立窗口运行')}
+   else mobileHelp()
+ }catch{
+   if(standalone())notice('已在独立窗口运行');else mobileHelp()
+ }
+ refreshFullscreen()
 };
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,refreshFullscreen);
+refreshFullscreen();
 for(let id in skills)$(id).onclick=()=>ability(id);
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
