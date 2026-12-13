@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#100e21">
+<title>地狱一百层</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./game.css">
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main id="frame">
+<canvas aria-hidden="true"></canvas>
+<section id="home">
+  <h1>地狱一百层</h1>
+  <div id="top">
+    <button id="best" aria-label="查看战绩"><b data-icon="cup"></b><span></span></button>
+    <div class="group">
+      <button data-option="music" aria-label="音乐"></button>
+      <button data-option="sound" aria-label="音效"></button>
+      <button id="guide" aria-label="平台图鉴与设置" data-icon="help"></button>
+    </div>
+  </div>
+  <div id="tag"><i></i>引 魂 灯 · 深 渊 试 炼<i></i></div>
+  <div id="how"><strong></strong><span>离台即落 · 躲开顶刺 · 别掉出底部</span></div>
+  <div id="start">
+    <div id="modes"><button aria-label="上一模式" data-icon="left"></button>
+      <div><strong></strong><small></small></div>
+      <button aria-label="下一模式" data-icon="right"></button>
+    </div>
+    <button id="play" class="gold"><b data-icon="play"></b><span>开始下落</span></button>
+    <button id="resume" hidden>继续上次进度</button>
+  </div>
+</section>
+<section id="game" hidden>
+  <header>
+    <div><strong id="depth"></strong><small id="region"></small></div>
+    <div id="hp" aria-label="生命"></div>
+    <button id="pause" data-icon="pause" aria-label="暂停与设置"></button>
+  </header>
+  <div id="notice"></div>
+  <div id="arrows"><button data-icon="left" aria-label="向左"></button><button data-icon="right" aria-label="向右"></button></div>
+</section>
+<section id="overlay" hidden><div id="panel" role="dialog" aria-modal="true"></div></section>
+</main>
+</body>
+</html>
