@@ -2,6 +2,135 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-13",
+      "cutoff": "2026-12-13T16:30:00Z",
+      "intro": "OpenAI 公开 12 篇数学预印本。OpenClaw 测试版接入 GPT‑6.3 Astra 持续推理，Hermes 更新语音能力，ACE Music、Magnitude 和 Deep Agents Code 也发布了新版本。",
+      "stories": [
+        {
+          "id": "openai-math-december-12",
+          "date": "2026-12-12",
+          "tags": [
+            "研究",
+            "数学",
+            "预印本"
+          ],
+          "status": "预印本与形式化材料已公开",
+          "title": "OpenAI 公开 12 篇数学预印本",
+          "summary": "OpenAI 将一批由内部模型生成的数学手稿提交到公开仓库，涉及 Schanuel 猜想、abc 猜想的显式界，以及 Dedekind ζ 函数的广义黎曼假设。仓库一并公开了相关证明材料和 Lean 形式化文件。",
+          "impact": "公开手稿和代码让同行可以逐条核查推导、形式化覆盖范围及与已有工作的关系。这里报道的是预印本发布，结论仍有待数学界独立核验。",
+          "metric": {
+            "value": "12 篇",
+            "label": "本次新增数学手稿",
+            "note": "OpenAI 官方仓库 12 月 12 日更新"
+          },
+          "sources": [
+            {
+              "label": "OpenAI 数学仓库更新记录",
+              "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md#december-12-2026"
+            },
+            {
+              "label": "OpenAI 发布提交与时间",
+              "url": "https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-astra-persistent-beta",
+          "date": "2026-12-12",
+          "tags": [
+            "Agent",
+            "开发工具",
+            "预览"
+          ],
+          "status": "Beta 已发布",
+          "title": "OpenClaw 测试版接入 GPT‑6.3 Astra 持续推理",
+          "summary": "OpenClaw 2026.12.12-beta.2 在内置 Codex 运行时中支持 GPT‑6.3 Astra，兼容的路由可以选择 Persistent 推理。此版还改进了网关重启时的会话恢复，以及远程会话的浏览器和桌面观察。",
+          "impact": "使用 OpenClaw 的团队可以在支持的路由上测试长时任务，并验证网关重启后的恢复表现。",
+          "sources": [
+            {
+              "label": "OpenClaw 官方 Beta 发布说明",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2"
+            }
+          ]
+        },
+        {
+          "id": "hermes-agent-1-0-3",
+          "date": "2026-12-12",
+          "tags": [
+            "Agent",
+            "语音",
+            "自部署"
+          ],
+          "status": "稳定版已发布",
+          "title": "Hermes Agent 1.0.3 将新版语音能力带入稳定渠道",
+          "summary": "Nous Research 将本轮改动发布到桌面端、CLI、Docker 和 Hermes Cloud。新增内置 Gemini Transcribe 1 语音转写、CLI 麦克风和扬声器选择，并加入 ElevenLabs Realtime 等实时语音引擎。",
+          "impact": "自部署语音助手可以在同一个 Agent 框架内替换转写或实时语音引擎。各引擎仍使用各自的访问条件和计费。",
+          "sources": [
+            {
+              "label": "Nous Research 官方发布说明",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3"
+            }
+          ]
+        },
+        {
+          "id": "ace-music-flash-0-1-2",
+          "date": "2026-12-13",
+          "tags": [
+            "音频生成",
+            "本地部署"
+          ],
+          "status": "应用 0.1.2 已发布",
+          "title": "ACE Music V1 Flash 应用更新，支持按转写乐谱翻唱",
+          "summary": "0.1.2 提供 Apple 芯片 Mac、Windows x64 和 Linux x86-64 安装包。新版能用上传歌曲的转写乐谱制作翻唱，加入硬件与显存诊断和可保存的性能报告。Tesla T4 及 RTX 20 系列默认使用 FP16。",
+          "impact": "可以把翻唱流程放在本机，并保存运行配置与耗时，方便比较不同显卡或播放预算下的效果。",
+          "sources": [
+            {
+              "label": "ACE Music 官方版本说明",
+              "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.1.2"
+            }
+          ]
+        },
+        {
+          "id": "magnitude-0-3-29-arm64",
+          "date": "2026-12-12",
+          "tags": [
+            "本地推理",
+            "开发工具",
+            "多模态"
+          ],
+          "status": "版本已发布",
+          "title": "Magnitude 推理工具加入 Windows ARM64 原生支持",
+          "summary": "0.3.29 为桌面、CLI 和推理引擎加入 Windows ARM64 构建，并为桌面和网页聊天加入图片、PDF 及文本附件。PDF 支持提取已有文本和表单字段，扫描版或加密 PDF 无法直接处理。",
+          "impact": "Windows ARM 用户有了新的本地推理选项。做文档问答时可直接测试数字版 PDF，扫描件需要先识别文字。",
+          "sources": [
+            {
+              "label": "Magnitude 官方发布说明",
+              "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.29"
+            }
+          ]
+        },
+        {
+          "id": "deep-agents-code-0-2-24",
+          "date": "2026-12-13",
+          "tags": [
+            "开发工具",
+            "Agent",
+            "MCP"
+          ],
+          "status": "版本已发布",
+          "title": "Deep Agents Code 加快启动与历史会话恢复",
+          "summary": "LangChain 发布 Deep Agents Code 0.2.24，将部分导入和自动补全预热推迟到首屏之后，恢复会话时可以先显示历史记录。新版还支持在程序化工具调用的允许列表中按 MCP 服务器筛选。",
+          "impact": "频繁打开大型项目和恢复长会话的开发者，可以更早看到上下文，并按服务控制哪些工具可用。",
+          "sources": [
+            {
+              "label": "LangChain 官方发布说明",
+              "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "cutoff": "2026-12-12T16:30:00Z",
       "intro": "OpenAI 开始推出 GPT‑6.3 Astra，API 价格与上代持平。WanGP 更新了可在消费级显卡运行的 Vidu S3 数字人应用，Cloudflare 上线 Clef 2。Claude Code 和 Pydantic AI 也发布了开发工具更新。",
