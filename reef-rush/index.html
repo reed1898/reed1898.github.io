@@ -382,7 +382,7 @@ function tiers(){
 }
 function fish(i,x,y,dir,scale=rand(.9,1.08),seed=rand(0,TAU),squad=false){
  let t=types[i],w=t.size*scale*size,h=w*imgs[i].height/imgs[i].width;
- let f={i,x,y,w,h,dir,scale,seed,squad,speed:t.speed*rand(.93,1.09)*size,phase:rand(0,TAU),hit:0,angle:0,dead:false,dx:0,dy:0,home:x,base:y};
+ let f={i,x,y,prevX:x,prevY:y,w,h,dir,scale,seed,squad,speed:t.speed*rand(.93,1.09)*size,phase:rand(0,TAU),hit:0,angle:0,dead:false,dx:0,dy:0,home:x,base:y};
  f.state='swim';pool.push(f);return f;
 }
 function stock(){
@@ -423,6 +423,7 @@ function wave(){
 function tickFish(dt){
  const frozen=skills.ice.life>0;
  for(let f of pool){
+  f.prevX=f.x;f.prevY=f.y;
   f.hit=Math.max(0,f.hit-dt);
   if(!f.hit)f.state='swim';
   if(frozen)continue;
@@ -500,14 +501,49 @@ function rollCatch(f,multiplier){
  f.state='hit';f.hit=.31;
  burst(f.x+f.w*.14*f.dir,f.y,4,'#ffca67')
 }
-function spread(s){
+// Sweep the orb relative to each moving fish. A frame can span the entire fish.
+function firstContact(s,dx,dy,framePart){
+ const r=orbRadius(s.idx);
+ let fish=null,time=Infinity;
+ for(const f of pool){
+   if(!visible(f))continue;
+   const rx=.48*f.w+r,ry=.47*f.h+r;
+   const x=(s.x-f.prevX)/rx,y=(s.y-f.prevY)/ry;
+   const vx=(dx-(f.x-f.prevX)*framePart)/rx,vy=(dy-(f.y-f.prevY)*framePart)/ry;
+   const outside=x*x+y*y-1;
+   if(outside<=0)return {fish:f,time:0};
+   const approach=-(x*vx+y*vy);
+   if(approach<=0)continue;
+   const speed2=vx*vx+vy*vy,disc=approach*approach-speed2*outside;
+   if(disc<0)continue;
+   const t=outside/(approach+Math.sqrt(disc));
+   if(t<=1&&t<time){time=t;fish=f}
+ }
+ return {fish,time:fish?time:1}
+}
+function advanceShot(s,dt){
+ s.age+=dt;
+ if(visible(s.goal))s.to={x:s.goal.x,y:s.goal.y};
+ const d=dist(s,s.to),step=dt*1230,part=step>0?Math.min(1,d/step):0;
+ const fraction=d>0?Math.min(1,step/d):0;
+ const dx=(s.to.x-s.x)*fraction,dy=(s.to.y-s.y)*fraction;
+ if(d>0)s.angle=Math.atan2(s.to.x-s.x,s.y-s.to.y);
+ const hit=firstContact(s,dx,dy,part);
+ s.travel+=Math.min(step,d)*hit.time;
+ s.x+=dx*hit.time;s.y+=dy*hit.time;
+ if(hit.fish||d<=step||s.age>2){
+   s.end=true;
+   spread(s,hit.fish,part*hit.time)
+ }
+}
+function spread(s,direct,frameTime){
  let radius=(79+9*s.idx)*size;
  nets.push({x:s.x,y:s.y,radius,age:0,idx:s.idx});burst(s.x,s.y,10,forms[s.idx].edge);
  note(460+s.idx*40,760+s.idx*63,.15,.024);
  for(let f of pool){
    if(!visible(f))continue;
-   let d=dist(f,s),edge=radius+f.w*.22;
-   if(d<edge)rollCatch(f,s.p)
+   const x=f.prevX+(f.x-f.prevX)*frameTime,y=f.prevY+(f.y-f.prevY)*frameTime;
+   if(f===direct||Math.hypot(x-s.x,y-s.y)<radius+f.w*.22)rollCatch(f,s.p)
  }
  pool=pool.filter(f=>!f.dead);refresh();save()
 }
@@ -552,14 +588,7 @@ function tick(dt){
  let p=locked||aim,angle=Math.atan2(p.x-origin.x,Math.max(1,origin.y-p.y));
  $('pivot').style.transform='rotate('+angle+'rad) translateY('+Math.sin(recoil*pi)*13+'rem)';
  if(holding||space)cast();
- for(let s of shots){
-   s.age+=dt;
-   if(visible(s.goal))s.to={x:s.goal.x,y:s.goal.y};
-   let d=dist(s,s.to),step=dt*1230,t=Math.min(1,step/(d||1));
-   if(d>0)s.angle=Math.atan2(s.to.x-s.x,s.y-s.to.y);
-   s.travel+=Math.min(step,d);s.x+=(s.to.x-s.x)*t;s.y+=(s.to.y-s.y)*t;
-   if(d<=step||s.age>2){spread(s);s.end=true}
- }
+ for(const s of shots)advanceShot(s,dt);
  shots=shots.filter(s=>!s.end);
  for(let b of bubbles){b.y-=dt*b.v;b.x+=dt*Math.sin(water*1.9+b.p)*11;if(b.y<-15)Object.assign(b,bubble(H+12))}
  for(let k of sparks){k.x+=dt*k.dx;k.y+=dt*k.dy;k.dy+=220*dt}
@@ -698,8 +727,9 @@ function trail(ctx,i,phase){
    for(let k=0;k<6;k++)gleam(ctx,Math.cos(phase+k)*21,14*k,4,'#fff8c0')
  }
 }
+function orbRadius(i){return 10+i}
 function drawOrb(ctx,i,x,y,angle,time,travel=100){
- const r=10+i,{color,edge}=forms[i];
+ const r=orbRadius(i),{color,edge}=forms[i];
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
  if(travel>3){ctx.save();ctx.scale(1,Math.min(1,travel/95));trail(ctx,i,time*9);ctx.restore()}
  const g=ctx.createRadialGradient(0,0,r*.1,0,0,r*2.5);
@@ -842,7 +872,7 @@ function profile(){
  panel('船长档案','<img src="'+assets["g3.webp"]+'" alt=""><p><strong>Lv.'+player.level+' 　经验 '+player.xp+' / '+need()+'</strong></p><p>累计捕获 '+fmt(player.seen.reduce((a,b)=>a+b,0))+' 条　 ·　最高连捕 '+player.combo+' 条</p><p>下一等级奖励 '+(player.level+1)*100+' 金币</p><small>进度自动保存在当前浏览器</small>',[['炮台图鉴',tiers],['海洋图鉴',book],['继续捕鱼',resume]])
 }
 function help(){
- panel('捕鱼达人 3','<p><strong>点按撒网，长按或按住空格连发。</strong></p><p>点炮台倍率可预览全部 7 款造型，或用 ＋ / − 切换已解锁的炮台。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。每次命中独立判定，鱼闪光后游走表示未捕获，翻肚表示捕获。捕获率见图鉴。点音符可开关背景音乐。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>非官方网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
+ panel('捕鱼达人 3','<p><strong>点按撒网，长按或按住空格连发。</strong>途中碰到鱼会立即在碰撞处张网，没碰到鱼才在点选处张网。</p><p>点炮台倍率可预览全部 7 款造型，或用 ＋ / − 切换已解锁的炮台。每发消耗对应金币，倍率越高，渔网越大，捕获奖励越多。每次命中独立判定，鱼闪光后游走表示未捕获，翻肚表示捕获。捕获率见图鉴。点音符可开关背景音乐。</p><p>冰冻让鱼群停留 6 秒。闪电最多击中 7 条鱼，按基础奖励结算。锁定开启后，点选目标即可追踪，持续 12 秒。</p><p>捕获 1 条鱼获得 1 点经验。升级和开启宝箱都能领取金币。按 P 或 Esc 暂停。</p><small>非官方网页版 · 游戏金币仅用于本局娱乐</small>',[['开始捕鱼',resume]])
 }
 function pause(){
  panel('游戏暂停','<p>珊瑚海　·　下一波鱼潮还有 <strong>'+Math.ceil(tide)+' 秒</strong></p><p>船长 Lv.'+player.level+'　 ·　 金币 '+fmt(player.money)+'</p><small>捕鱼达人 3 · 非官方网页版</small>',[['玩法说明',help],['继续捕鱼',resume]])
