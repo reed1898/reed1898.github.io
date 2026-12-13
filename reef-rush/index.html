@@ -99,21 +99,21 @@ h1{margin:0 0 20rem;font-size:34rem;color:#ffed8c;text-shadow:0 3rem #623103;-we
 #dialog:has(#tiers){width:min(800rem,99vw);padding:18rem}
 #dialog:has(#tiers) .panel{padding:16rem 20rem 17rem}
 #dialog:has(#tiers) h1{margin-bottom:10rem;font-size:30rem}
-#dialog:has(#tiers) #content{max-height:calc(100dvh - 137rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-#showcase{position:relative;overflow:hidden;border-radius:18rem;border:2rem solid #31bce5;background:radial-gradient(ellipse at 16% 52%,var(--aura),transparent 45%),linear-gradient(110deg,#062353,#00548b,#062353);box-shadow:inset 0 0 24rem #001434aa}
-#demo{width:100%;display:block;height:auto}
-#formCopy{position:absolute;top:50%;left:47%;translate:-50% -50%;white-space:nowrap;text-shadow:0 2rem 3rem #001f37;line-height:1.25;background:radial-gradient(ellipse,#012342ad,transparent 78%);padding:12rem 4rem;pointer-events:none}
+#dialog:has(#tiers) #content{max-height:calc(100dvh - 125rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#showcase{display:grid;grid-template-columns:34% 66%;align-items:center;position:relative;overflow:hidden;border-radius:18rem;border:2rem solid #31bce5;background:radial-gradient(ellipse at 49% 52%,var(--aura),transparent 45%),linear-gradient(110deg,#062353,#00548b,#062353);box-shadow:inset 0 0 24rem #001434aa}
+#demo{grid-area:1/2;width:100%;display:block;height:auto}
+#formCopy{grid-area:1/1;white-space:nowrap;text-shadow:0 2rem 3rem #001f37;line-height:1.25;padding:6rem 0 6rem 5rem;pointer-events:none}
 #formName{display:block;font-size:max(15px,26rem);letter-spacing:.2rem;-webkit-text-stroke:4rem #02345f;paint-order:stroke fill}
-#formStatus{display:inline-block;background:#062147dc;color:#ffea8e;border:1px solid #ffdd7888;border-radius:30rem;padding:3rem 13rem;margin:9rem 0;font-size:max(12px,17rem)}
-#formInfo{font-size:max(11px,17rem)}
-#tiers{display:flex;justify-content:center;flex-wrap:wrap;gap:10rem;margin:13rem 0}
+#formStatus{display:inline-block;background:#062147dc;color:#ffea8e;border:1px solid #ffdd7888;border-radius:30rem;padding:3rem 13rem;margin:5rem 0;font-size:max(12px,17rem)}
+#formInfo{font-size:max(11px,17rem);white-space:pre;line-height:1.38}
+#tiers{display:flex;justify-content:center;flex-wrap:wrap;gap:10rem;margin:10rem 0}
 #tiers button{flex:0 0 calc(25% - 8rem);border:2rem solid #459ac7;border-radius:16rem;padding:6rem 0;background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--tint) 37%,#052655),#032c55 76%);color:white;min-height:66px;line-height:1.18}
 #tiers button[aria-pressed=true]{border-color:#fff595;box-shadow:inset 0 0 0 2rem #ffb400,inset 0 0 28rem #eec34266}
 #content #tiers img{width:100%;height:78rem;object-fit:contain;filter:drop-shadow(0 3rem 2rem #001c56)}
 #tiers b{font:1000 italic max(16px,23rem)/1.1 Arial;color:#ffeda4}
 #tiers span{font-size:max(11px,14rem);font-weight:650;color:#c6efff;margin-top:2rem}
 #dialog:has(#tiers) small{margin:7rem auto;line-height:1.4}
-#dialog:has(#tiers) .row{margin:12rem 0 6rem}
+#dialog:has(#tiers) .row{margin:9rem 0 6rem}
 #dialog:has(#tiers) .row button{padding:8rem 25rem}
 @media (orientation:landscape) and (max-height:600px){
  #dialog:has(#tiers){width:min(1150rem,97vw)}
@@ -345,10 +345,11 @@ function selectPreview(i,sound){
  const meta=forms[i],locked=i>maxTier(),current=player.rate===i;
  const box=$('showcase');
  box.style.setProperty('--aura',meta.color+'66');
- $('formName').textContent=meta.name+'  ×'+rates[i];
- $('formInfo').textContent=meta.fx+'　·　'+rates[i]+' 金币 / 发';
+ $('formName').textContent=meta.name;
+ $('formInfo').textContent=meta.fx+' · ×'+rates[i]+'\n每发 '+rates[i]+' 金币';
  $('formStatus').textContent=locked?'Lv.'+unlockAt[i]+' 解锁':current?'使用中':'已解锁';
  const btn=$('content').querySelector('.row button:last-child');
+ $('content').querySelector('.row button:first-child').style.display=locked||current?'none':'';
  btn.textContent=locked||current?'继续捕鱼':'装备 ×'+rates[i];
  for(const tile of $('tiers').querySelectorAll('button'))tile.setAttribute('aria-pressed',String(Number(tile.dataset.tier)===i));
  if(sound)playCast(i);
@@ -358,12 +359,12 @@ function previewFrame(ms){
  const canvas=$('demo');if(!canvas||ms-lastPreviewFrame<30)return;
  lastPreviewFrame=ms;
  const ctx=canvas.getContext('2d'),i=selected,im=models[i],time=(ms-previewStart)/1000,t=time%1.72;
- ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,184);
- for(let k=0;k<27;k++)dot(ctx,((k*229)%600),184-((k*37+time*18)%184),1+k%3,'#b5ffff55');
- const x=111,y=93,h=151,w=im.width/im.height*h;
- const flight=Math.min(t/.55,1),target=469;
- if(t<.55)drawOrb(ctx,i,174+flight*(target-174),y,pi/2,time,flight*295);
- if(t>=.55&&t<1.36)net({x:target,y,radius:53+i*2.5,idx:i,age:(t-.55)/1.5},ctx);
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,380,174);
+ for(let k=0;k<27;k++)dot(ctx,((k*229)%380),174-((k*37+time*18)%174),1+k%3,'#b5ffff55');
+ const x=87,y=87,h=140,w=im.width/im.height*h;
+ const flight=Math.min(t/.55,1),target=292;
+ if(t<.55)drawOrb(ctx,i,147+flight*(target-147),y,pi/2,time,flight*145);
+ if(t>=.55&&t<1.36)net({x:target,y,radius:49+i*2.4,idx:i,age:(t-.55)/1.5},ctx);
  ctx.save();ctx.translate(x-11*Math.sin(Math.min(1,t/.2)*pi),y);ctx.rotate(pi/2);
  ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()
 }
@@ -373,7 +374,7 @@ function tiers(){
    const label=locked?'Lv.'+unlockAt[i]+' 解锁':i===player.rate?'使用中':'已解锁';
    return '<button data-tier="'+i+'" aria-label="预览'+meta.name+' ×'+v+'，'+label+'" style="--tint:'+meta.color+'"><img src="'+models[i].src+'" alt=""><b>×'+v+'</b><span>'+label+'</span></button>'
  }).join('');
- panel('炮台图鉴','<section id="showcase"><canvas id="demo" width="1200" height="368" aria-hidden="true"></canvas><div id="formCopy" aria-live="polite"><strong id="formName"></strong><span id="formStatus"></span><div id="formInfo"></div></div></section><div id="tiers">'+buttons+'</div><small>点选预览不耗金币。倍率改变网的大小和奖励，单条鱼的捕获率不变。</small>',[
+ panel('炮台图鉴','<section id="showcase"><canvas id="demo" width="760" height="348" aria-hidden="true"></canvas><div id="formCopy" aria-live="polite"><strong id="formName"></strong><span id="formStatus"></span><div id="formInfo"></div></div></section><div id="tiers">'+buttons+'</div><small>免费预览。倍率影响渔网大小和奖励，捕获率不变。</small>',[
   ['返回',resume],['继续捕鱼',()=>{const change=selected<=maxTier()&&selected!==player.rate;resume();if(change)setTier(selected)}]
  ]);
  for(const tile of $('tiers').querySelectorAll('button'))tile.onclick=()=>selectPreview(Number(tile.dataset.tier),true);
