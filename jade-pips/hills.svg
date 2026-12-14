@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="mist" x2="0" y2="1">
+    <stop stop-color="#80b89a" stop-opacity=".35"/><stop offset="1" stop-color="#54af96" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#032c30"/><stop offset=".85" stop-color="#092c2c" stop-opacity=".1"/>
+  </linearGradient>
+  <filter id="rock" x="-5%" width="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045 .018" numOctaves="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="25" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path id="ridge" d="M-20 303 80 230 112 238 141 195 184 179 203 145 222 138 258 191 268 227 284 246 303 240 363 290 381 293 398 331 420 358 466 325 514 367 580 425 610 485H-20Z"/>
+  <path id="tree" d="M0 0q4-42 19-60l-6-18 8 14 22-9-22 12L9-36l26-7L8-33 7 0zM-8-74q-4-7 4-8-4-6 9-5 13-9 17 0 7 1 6 10zm32 4q3-6 12-7 4-12 20-6 9-3 14 3l6 6zm-34 35q-5-8 7-11 3-10 13-3 7-5 15 0 12-8 18 1 12 0 10 10z"/>
+  <g id="pines" fill="#062c2b"><use href="#tree"/><use href="#tree" transform="translate(28 6) scale(.67)"/><use href="#tree" transform="translate(49 19) scale(.5)"/></g>
+  <path id="eave" d="M-28 0Q-11 1 0-13 11 1 28 0L21 4H-21zM-14 3h28v11h-28z"/>
+  <path id="bird" d="M0 0q8 0 13 6 3-9 18-11-10 3-17 16Q10 5 0 0"/>
+  <path id="cloud" fill="none" stroke="#f7d48b" d="M0 0h165q10 0 10-8a8 8 0 0 0-15 0h-7a15 15 0 0 1 29-7q9-7 15 2h83m-174 5h-28q-8 0-8-7t10-5a17 17 0 0 1 34-1 10 10 0 0 1 15 6h18m63 9h127M93-8h58q-3-16-19-13a14 14 0 0 0-14-7q-29-27-43 2-10-1-12 11H18"/>
+</defs>
+<g opacity=".78" filter="url(#rock)">
+  <g fill="url(#mist)"><use href="#ridge"/><use href="#ridge" transform="translate(1470 -43) scale(-1.18 1)"/><use href="#ridge" transform="translate(-137 82) scale(1.35 1.1)"/><use href="#ridge" transform="translate(1500 104) scale(-1 1)"/></g>
+  <g fill="url(#night)">
+    <path d="M-20 210 62 288 121 309 148 370 181 392 262 478 295 472 399 514 518 646H-20Z"/>
+    <path d="M1460 219 1411 248 1352 320 1298 368 1246 408 1180 417 1163 452 1110 467 1021 568 904 636H1460Z"/>
+  </g>
+  <g fill="url(#mist)"><use href="#ridge" transform="translate(-90 348) scale(1.2 1)"/><use href="#ridge" transform="translate(1550 353) scale(-1.4 1.2)"/></g>
+  <g fill="url(#night)">
+    <path d="M-20 458 62 483 120 548 218 585 272 645 304 638 430 710 620 825H-20Z"/>
+    <path d="M1460 436 1380 517 1318 520 1230 623 1193 621 1088 703 951 712 825 862H1460Z"/>
+  </g>
+</g>
+<g opacity=".8">
+  <use href="#pines" transform="translate(52 493) scale(1.4)"/><use href="#pines" transform="translate(153 576) scale(.7)"/>
+  <use href="#pines" transform="translate(1344 532) scale(-1.15 1.15)"/>
+  <use href="#pines" transform="translate(1290 386) scale(-.4 .4)"/>
+  <g transform="translate(1212 337)" fill="#082f2c"><path d="M0-31 3-7H-3z"/><use href="#eave" transform="scale(.72)"/><use href="#eave" y="15"/><use href="#eave" y="32"/><use href="#eave" transform="translate(0 51) scale(1.2)"/><path d="M-20 60h40v20h-40z"/>
+    <path stroke="#e8bc73" stroke-width="3" d="M-5 4v4m9-4v4M-6 21v4m12-4v4m-12 13v4m12-4v4m-6 21v8"/>
+  </g>
+</g>
+<g opacity=".32"><use href="#cloud" x="75" y="313"/><use href="#cloud" transform="translate(1420 265) scale(-1.18 1.18)"/><use href="#cloud" x="1060" y="580"/><use href="#cloud" x="19" y="675"/></g>
+<g fill="#edd795" opacity=".65"><use href="#bird" transform="translate(348 181) rotate(-7)"/><use href="#bird" transform="translate(318 211) scale(.65)"/><use href="#bird" transform="translate(387 194) scale(.48)"/><use href="#bird" transform="translate(1090 344) rotate(17) scale(.58)"/><use href="#bird" transform="translate(1061 321) scale(.7)"/></g>
+</svg>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#082d2a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./table.css">
+  <title>大牌九 · 单机对局</title>
+  <script type="module" src="./table.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img alt="" src="./seal.svg">大牌九</h1>
+    <div class="balance"><span class="coin"></span><span>筹码</span><b id="total"></b></div>
+    <nav aria-label="工具">
+      <button data-action="rules"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>规则</button>
+      <button data-action="stats"><svg viewBox="0 0 24 24"><path d="M5 19v-6h4v6m0 0V5h5v14m0 0V9h5v10M3 19h18"/></svg>战绩</button>
+      <button data-action="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12 12 14m0 2.8v.2"/></svg>教学</button>
+      <button data-action="sound" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+    </nav>
+  </header>
+  <main id="table" aria-live="polite"></main>
+  <footer>仅供娱乐，不涉及真实金钱<span id="storage"></span></footer>
+  <dialog aria-labelledby="title"></dialog>
+</body>
+</html>

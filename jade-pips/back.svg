@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 148" preserveAspectRatio="none">
+<defs>
+<pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse">
+<path d="M0 8 8 0l8 8-8 8zM0 0l4 4m8 8 4 4M0 16l4-4m8-8 4-4" fill="none" stroke="#efc77a" stroke-opacity=".22" stroke-width=".7"/>
+</pattern>
+<g id="corner"><path d="M10 38V22h12V10h16M10 10h7v7h-7zm13 19h6v-6h-6zM31 13l9 9 9-9"/></g>
+<path id="petal" d="M40 53q-12 12 0 21 12-9 0-21zm0 5v13"/>
+</defs>
+<rect x="5" y="5" width="70" height="138" fill="url(#weave)"/>
+<g stroke="#e4bc73" fill="none">
+<rect x="5" y="5" width="70" height="138" rx="4"/>
+<use href="#corner"/><use href="#corner" transform="translate(80 0) scale(-1 1)"/>
+<use href="#corner" transform="translate(0 148) scale(1 -1)"/><use href="#corner" transform="translate(80 148) scale(-1 -1)"/>
+<path d="M40 39 70 74 40 109 10 74z" fill="#0d4943"/>
+<circle cx="40" cy="74" r="24"/><circle cx="40" cy="74" r="22"/>
+<use href="#petal"/><use href="#petal" transform="rotate(60 40 74)"/><use href="#petal" transform="rotate(120 40 74)"/>
+<use href="#petal" transform="rotate(180 40 74)"/><use href="#petal" transform="rotate(240 40 74)"/><use href="#petal" transform="rotate(300 40 74)"/>
+<circle cx="40" cy="74" r="4" fill="#f6cd7c"/>
+</g></svg>

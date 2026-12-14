@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs><path id="trim" d="M1 59V21H29V8H15V35H8V8H35V15H8V29H21V1H59M38 1V8H50L57 1M1 38H8V50L1 57" stroke="#e1bf77" opacity=".65" fill="none"/></defs>
+  <use href="#trim"/>
+  <use href="#trim" x="-100%" transform="scale(-1 1)"/>
+  <use href="#trim" y="-100%" transform="scale(1 -1)"/>
+  <use href="#trim" x="-100%" y="-100%" transform="scale(-1 -1)"/>
+</svg>
