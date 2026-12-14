@@ -2,6 +2,179 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-14",
+      "cutoff": "2026-12-14T16:30:00Z",
+      "intro": "截至美西 12 月 14 日 08:30。DeepSeek 把新版 Flash 推向网页、App 和 API，韩国政府公布免费 AI 服务的使用入口，Qwen Code 提高了工作区默认活跃会话上限。",
+      "stories": [
+        {
+          "id": "deepseek-v41-flash-1214",
+          "date": "2026-12-14",
+          "tags": [
+            "模型",
+            "Agent",
+            "API"
+          ],
+          "status": "正式上线，权重已公开",
+          "title": "DeepSeek 更新 Flash 模型，强化并行工具调用",
+          "summary": "DeepSeek-V4.1-Flash-1214 已替换网页、App 和 API 的旧版 Flash，继续使用 deepseek-flash 调用。新版强化长程电脑操作，并行调用工具可减少等待轮次。权重以 MIT 许可公开。官方人民币价每百万 token 在高峰为缓存命中输入 0.04 元、未命中输入 2 元、输出 8 元，空闲时段半价。",
+          "impact": "已有集成会直接获得新版，也可以对照既有任务重新测量端到端延迟。官方列出的 2,500 并发是 API 每个 user_id 的请求上限。当天发布的 DeepSeek Harness 0.3.0-rc.2 还在插件设置中提供了开启电脑操作的入口。",
+          "metric": {
+            "value": "2,500",
+            "label": "Flash API 并发上限",
+            "note": "按 user_id 限制"
+          },
+          "sources": [
+            {
+              "label": "DeepSeek 官方更新",
+              "url": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-%E6%9B%B4%E6%96%B0"
+            },
+            {
+              "label": "官方模型卡",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            },
+            {
+              "label": "API 价格",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+            },
+            {
+              "label": "限速与隔离",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/"
+            },
+            {
+              "label": "Harness 预览版发布记录",
+              "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+            }
+          ]
+        },
+        {
+          "id": "south-korea-ai-for-all-showcase",
+          "date": "2026-12-13",
+          "tags": [
+            "行业",
+            "AI 产品",
+            "Agent"
+          ],
+          "status": "已公开演示，正式服务待上线",
+          "title": "韩国演示面向全民的免费 AI 服务",
+          "summary": "韩国科技信息通信部在首尔时间 12 月 14 日下午（美西 12 月 13 日晚）与 SK Telecom、Kakao、KT 一起演示「AI for All」。韩国公众可在当地 12 月 15 日 10:00（美西 12 月 14 日 17:00）起免费使用。",
+          "impact": "服务通过电话、短信、KakaoTalk 和电视等日常渠道触达用户。演示覆盖 KTX 查询与订票、公共设施预约和证件申请等场景，展示了公共服务如何接入面向公众的 Agent。",
+          "sources": [
+            {
+              "label": "韩国政府发布",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977912"
+            },
+            {
+              "label": "官方发布活动",
+              "url": "https://ai4all.go.kr/page/press/unpack"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-030",
+          "date": "2026-12-13",
+          "tags": [
+            "开发工具",
+            "Agent",
+            "并发"
+          ],
+          "status": "稳定版已发布",
+          "title": "Qwen Code 将工作区默认活跃会话上限提至 128",
+          "summary": "Qwen Code 0.30.0 将守护进程每个工作区的并发活跃会话上限从 32 提至 128。qwen serve 将会话分配到多个 ACP 子进程，默认每个子进程承载 8 路。新版还提供本地子会话的 Git worktree 隔离。",
+          "impact": "多个编码任务可以在同一工作区启动，并在各自的 Git 工作树里修改代码。128 是软件的默认会话上限，实际吞吐还取决于推理服务和宿主机容量。",
+          "metric": {
+            "value": "128",
+            "label": "每个工作区默认活跃会话上限",
+            "note": "由 32 提高，可配置"
+          },
+          "sources": [
+            {
+              "label": "Qwen Code 官方发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-amodei-cbs-interview",
+          "date": "2026-12-13",
+          "tags": [
+            "行业",
+            "AI 安全"
+          ],
+          "status": "访谈已播出",
+          "title": "Anthropic CEO 在 CBS 访谈中谈模型发布门槛",
+          "summary": "CBS 于美西 12 月 13 日播出对 Dario Amodei 的采访。被问及公司当时是否已有他认为危险或不可预测到无法发布的模型，Amodei 回答没有。CBS 同时交代，Anthropic 在录制后发布了对未公开 Model 7 的风险评估。",
+          "impact": "两项公开表述让外界看到，模型风险评估与是否满足发布条件是两个具体决策。访谈提供了 CEO 对这一门槛的公开说法。",
+          "sources": [
+            {
+              "label": "CBS 原始访谈实录",
+              "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-20261211-stable",
+          "date": "2026-12-14",
+          "tags": [
+            "Agent",
+            "运维",
+            "自动化"
+          ],
+          "status": "稳定版已发布",
+          "title": "OpenClaw 稳定版修复重复执行自动化的风险",
+          "summary": "OpenClaw 2026.12.11 于美西 12 月 14 日发布稳定版。新版修复磁盘写满时任务卡在运行中，以及数据库短暂锁定后可能漏记自动化运行的问题。使用 Google AI Ultra 登录的用户还可查看月度共享额度和可用的重置日期。",
+          "impact": "托管日报、定时同步等任务时，磁盘恢复后可补记已完成的结果并继续排程，降低已执行任务再次运行的风险。",
+          "sources": [
+            {
+              "label": "OpenClaw 稳定版发布记录",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.11"
+            },
+            {
+              "label": "维护者完整更新日志",
+              "url": "https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.11.md"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-quantized-kv-preview",
+          "date": "2026-12-14",
+          "tags": [
+            "自部署",
+            "推理",
+            "GPU"
+          ],
+          "status": "预发布",
+          "title": "llama.cpp 预发布版扩展量化 KV 缓存的 GPU 内核支持",
+          "summary": "llama.cpp 的 b13267 预发布构建为 GPU 分块 Flash Attention 内核增加 q4_0 和 q8_0 的 KV 缓存组合，发布说明列出针对 AMD RDNA 3 和 RDNA 4 的部分 GQA 形状。",
+          "impact": "本地推理团队可以针对已有硬件验证，量化 KV 缓存在长上下文中是否降低显存占用，以及对延迟和吞吐的影响。实际可用范围取决于显卡、注意力头尺寸和模型配置。",
+          "sources": [
+            {
+              "label": "llama.cpp 预发布记录",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13267"
+            }
+          ]
+        },
+        {
+          "id": "hermes-agent-104",
+          "date": "2026-12-14",
+          "tags": [
+            "Agent",
+            "语音",
+            "桌面"
+          ],
+          "status": "稳定版已发布",
+          "title": "Hermes Agent 1.0.4 加入听写实时反馈",
+          "summary": "Nous Research 于美西 12 月 14 日发布 Hermes Agent 1.0.4，覆盖桌面、CLI、Docker 和云端。桌面端的语音通话和听写可以显示实时转录及波形，同时加入历史提示词补全和从桌面登录 CLI 支持的模型提供方。",
+          "impact": "实时转录让使用者能在说话时发现识别错误。项目说明，Windows 桌面版从 1.0.3 完成更新后需从开始菜单手动重新打开。",
+          "sources": [
+            {
+              "label": "Nous Research 官方发布记录",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "cutoff": "2026-12-13T16:30:00Z",
       "intro": "OpenAI 公开 12 篇数学预印本。OpenClaw 测试版接入 GPT‑6.3 Astra 持续推理，Hermes 更新语音能力，ACE Music、Magnitude 和 Deep Agents Code 也发布了新版本。",
