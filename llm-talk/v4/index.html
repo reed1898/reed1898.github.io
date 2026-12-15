@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM 的交互进化 · Orca 使用分享 · V4</title>
+<style>
+:root{--bg:#0d1220;--bg2:#141b2d;--card:#19223a;--line:#2a3555;--ink:#eef1f8;--mute:#98a3bd;--amber:#ffb454;--mint:#5fd3a6;--rose:#ff7a85;--blue:#6aa8ff;--violet:#b79cff}
+body.light{--bg:#f6f3ec;--bg2:#fffdf8;--card:#ffffff;--line:#ddd6c6;--ink:#1c2233;--mute:#5d667c;--amber:#b86a00;--mint:#0f8a63;--rose:#c8323f;--blue:#2c62c9;--violet:#6a4bd0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:clamp(14px,1.45vw,23px);line-height:1.6;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+#bar{height:4px;background:var(--line);flex:none}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--mint));transition:width .35s}
+header{flex:none;display:flex;align-items:center;gap:.6em;padding:.5em 1.2em;font-size:.72em;color:var(--mute)}
+header b{color:var(--amber);letter-spacing:.12em}
+header .sp{flex:1}
+.ib{background:none;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;color:var(--mute)}
+.ib:hover{color:var(--ink);border-color:var(--mute)}
+main{flex:1;min-height:0;overflow:auto;display:flex}
+.slide{margin:auto;width:min(1240px,94vw);padding:1vh 0 3vh;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{flex:none;display:flex;align-items:center;gap:.8em;padding:.5em 1.2em .8em;font-size:.72em;color:var(--mute)}
+#dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+#dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+#dots i.on{background:var(--amber);transform:scale(1.25)}
+#dots i.c{margin-left:8px}
+.kick{color:var(--amber);font-size:.72em;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+h1{font-size:3.1em;line-height:1.15;margin:.2em 0 .3em;letter-spacing:.01em}
+h2{font-size:1.9em;line-height:1.25;margin:.15em 0 .35em}
+h3{font-size:1.05em;margin:0 0 .3em}
+p{margin:.35em 0}
+.lead{color:var(--mute);font-size:1.08em;max-width:46em}
+.am{color:var(--amber)}.mi{color:var(--mint)}.ro{color:var(--rose)}.bl{color:var(--blue)}.vi{color:var(--violet)}.mu{color:var(--mute)}
+.sm{font-size:.8em}.xs{font-size:.68em}
+.grid{display:grid;gap:.8em}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9em 1.05em}
+.card.hot{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.btn{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.4em .95em}
+.btn:hover{border-color:var(--mute)}
+.btn.on{background:var(--amber);border-color:var(--amber);color:#1a1205;font-weight:700}
+.btn.go{background:var(--mint);border-color:var(--mint);color:#04261b;font-weight:700}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05em .7em;font-size:.72em;color:var(--mute)}
+.note{border-left:3px solid var(--amber);padding:.3em .9em;margin-top:.8em;background:var(--bg2);border-radius:0 10px 10px 0}
+table{border-collapse:collapse;width:100%;font-size:.8em}
+td,th{padding:.3em .55em;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+tr.hit td{background:rgba(95,211,166,.16)}
+tr.dim td{opacity:.28}
+input[type=text],textarea{font:inherit;width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.45em .7em}
+textarea{resize:vertical;min-height:3.2em}
+[data-f]{opacity:0;transform:translateY(8px);transition:.35s;pointer-events:none}
+[data-f].show{opacity:1;transform:none;pointer-events:auto}
+.big{font-size:2.6em;font-weight:800;line-height:1}
+.arrow{color:var(--mute);padding:0 .3em}
+.evo{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;font-weight:700}
+.evo span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.2em .7em}
+.evo span.now{border-color:var(--amber);color:var(--amber)}
+.agenda .card{cursor:pointer;transition:.2s}.agenda .card:hover{border-color:var(--amber);transform:translateX(4px)}
+.log{font-size:.8em;display:flex;flex-direction:column;gap:.4em;min-height:13em}
+.log div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.35em .7em;animation:in .3s}
+.log .me{align-self:flex-end;background:rgba(255,180,84,.14);border-color:var(--amber)}
+.ring{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin:.5em 0}
+.ring div{text-align:center;border:1px solid var(--line);border-radius:10px;padding:.3em;font-size:.78em;color:var(--mute)}
+.ring div.on{background:var(--mint);border-color:var(--mint);color:#04261b;font-weight:700}
+.layer{display:flex;gap:.8em;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:.6em .9em;cursor:pointer;opacity:.55;transition:.25s}
+.layer.on{opacity:1;border-style:solid;background:var(--card)}
+.layer .n{font-size:1.5em;font-weight:800;width:1.4em;text-align:center}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:.5em;position:relative}
+.tl button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5em .3em;text-align:center}
+.tl button small{display:block;color:var(--mute);font-size:.68em}
+.tl button.on{border-color:var(--amber);background:rgba(255,180,84,.14)}
+.tl button.past{border-color:var(--mint)}
+.feed{height:15em;overflow:hidden;display:flex;flex-direction:column-reverse;gap:.3em;font-size:.76em}
+.feed div{border:1px solid var(--line);border-radius:8px;padding:.2em .6em;background:var(--bg2);animation:in .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .ask{border-color:var(--rose)}
+.prob{cursor:pointer;min-height:9.5em;transition:.2s}
+.prob:hover{border-color:var(--amber)}
+.prob .n{font-size:1.7em;font-weight:800;color:var(--rose)}
+.prob .back{display:none;font-size:.8em}
+.prob.open .back{display:block}.prob.open{border-color:var(--amber)}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;font-size:.7em}
+.kan>div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.4em}
+.kan b{display:block;margin-bottom:.3em}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.2em .45em;margin-bottom:.3em}
+.flow{display:flex;align-items:stretch;gap:.3em;flex-wrap:wrap}
+.node{flex:1;min-width:8em;border:1px solid var(--line);border-radius:12px;padding:.5em .6em;background:var(--card);opacity:.35;transition:.3s}
+.node.on{opacity:1}.node.cur{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.node b{display:block}.node small{color:var(--mute);font-size:.72em;display:block;line-height:1.45}
+.fa{align-self:center;color:var(--mute)}
+pre{white-space:pre-wrap;font:inherit;font-size:.82em;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.8em 1em;margin:0}
+#ov{position:fixed;inset:0;background:rgba(5,8,16,.82);display:flex;z-index:9;padding:4vh 4vw}
+#ov[hidden]{display:none}
+#ov .box{margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2em 1.4em;max-width:900px;width:100%;max-height:90vh;overflow:auto}
+#ov li{cursor:pointer;padding:.15em 0}#ov li:hover{color:var(--amber)}
+#ov ol{margin:.3em 0;padding-left:1.4em;font-size:.85em}
+@media(max-width:820px){body{font-size:15px}.g2,.g3,.g5,.tl,.kan{grid-template-columns:1fr}h1{font-size:2.1em}h2{font-size:1.5em}.tl{grid-template-columns:repeat(2,1fr)}.fa{display:none}header .hint{display:none}}
+@media print{body{overflow:visible}}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<header><b>LLM 的交互进化</b><span id="chap"></span><span class="sp"></span><span class="hint">← → 翻页　空格 推进　M 目录　N 讲稿　F 全屏　T 明暗</span>
+<button class="ib" data-k="m">目录</button><button class="ib" data-k="n">讲稿</button><button class="ib" data-k="t">明暗</button></header>
+<main id="stage"></main>
+<footer><button class="ib" id="prev">← 上一页</button><div id="dots"></div><span id="pn"></span><button class="ib" id="next">下一页 →</button></footer>
+<div id="ov" hidden><div class="box" id="box"></div></div>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CH=['开场','① 界面：GUI → LUI','② 角色：Chat → Agent','③ 方法：Prompt → Context → Harness','④ 场所：网页 → 无处不在','⑤ 新问题','⑥ Orca 的解法','收尾'];
+let timers=[];
+const every=(fn,ms)=>{const t=setInterval(fn,ms);timers.push(t);return t};
+
+/* ---------- 演示数据：虚构剧本《婚礼倒计时》 ---------- */
+const SC=[[1,3,'医院','夜','林夏、周医生'],[2,5,'咖啡馆','日','林夏、林秋'],[3,2,'医院','日','林秋、周医生'],[5,7,'婚礼现场','日','林夏、陈屿'],[6,4,'咖啡馆','夜','林夏、陈屿'],[8,7,'医院','夜','林夏、林秋'],[10,1,'婚礼现场','夜','林秋、陈屿'],[12,6,'医院','夜','林夏、林秋、周医生']];
+const sceneTable=id=>`<table id="${id}"><tr><th>集</th><th>场</th><th>场景</th><th>日/夜</th><th>出场人物</th></tr>${SC.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const mark=(id,fn)=>{let n=0;$$('#'+id+' tr').slice(1).forEach((tr,i)=>{const ok=fn(SC[i]);n+=ok;tr.className=ok?'hit':'dim'});return n};
+
+const S=[
+/* 0 封面 */
+{c:0,note:'开场先问一句：大家上一次用 AI，是让它“回答”，还是让它“把事做完”？今天讲四条进化线，再讲它带来的五个新问题，最后用我自己每天在用的 Orca 说明这些问题怎么解。全程用一部虚构的剧《婚礼倒计时》举例。',
+h:()=>`<div class="kick">给编剧的 Orca 使用分享</div>
+<h1>LLM 的<span class="am">交互进化</span></h1>
+<p class="lead" style="font-size:1.35em">从“和 AI 聊天”，到“带一个 AI 剧组”。</p>
+<div class="grid g2" style="margin-top:1.4em;max-width:52em">
+<div class="card"><div class="evo sm"><span>GUI</span><i class="arrow">→</i><span class="now">LUI</span></div><div class="mu sm">界面在变：从点按钮，到说人话</div></div>
+<div class="card"><div class="evo sm"><span>Chat</span><i class="arrow">→</i><span class="now">Agent</span></div><div class="mu sm">角色在变：从回答问题，到把事做完</div></div>
+<div class="card"><div class="evo sm"><span>Prompt</span><i class="arrow">→</i><span>Context</span><i class="arrow">→</i><span class="now">Harness</span></div><div class="mu sm">方法在变：从写一句话，到搭一套制度</div></div>
+<div class="card"><div class="evo sm"><span>网页</span><i class="arrow">→</i><span>IDE</span><i class="arrow">→</i><span>终端</span><i class="arrow">→</i><span class="now">Everywhere</span></div><div class="mu sm">场所在变：从你去找它，到它随时都在</div></div>
+</div>
+<p class="mu sm" style="margin-top:1.4em">按 <b>→</b> 或空格开始　·　本页所有剧本、数据均为演示虚构</p>`},
+
+/* 1 目录 */
+{c:0,note:'这是今天的路线。前四段讲“AI 是怎么一步步变得能干活的”，第五段讲“能干活以后冒出来的新麻烦”，第六段讲 Orca。点任意一行可以直接跳过去。',
+h:()=>`<div class="kick">路线图</div><h2>今天的六幕</h2>
+<div class="grid agenda" style="gap:.5em">${[[2,'第一幕','GUI → LUI','从点选菜单，到用语言说出目标'],[4,'第二幕','Chat → Agent','从给你建议，到替你把事做完'],[6,'第三幕','Prompt → Context → Harness','怎样让 AI 稳定地做好一件事'],[8,'第四幕','ChatGPT → Cursor → Claude Code → OpenClaw → Hermes','网页、编辑器、终端，再到无处不在'],[9,'第五幕','五个新问题','管理、协作、切换、在线、对话与施工脱节'],[11,'第六幕','Orca 如何解决','把一群 Agent 组织成一个剧组']].map(a=>`<div class="card row" data-go="${a[0]}"><span class="tag">${a[1]}</span><b style="min-width:9em">${a[2]}</b><span class="mu sm">${a[3]}</span></div>`).join('')}</div>`,
+i:el=>$$('[data-go]',el).forEach(c=>c.onclick=()=>go(+c.dataset.go))},
+
+/* 2 GUI vs LUI 演示 */
+{c:1,note:'现场演示。先请一位观众用左边的按钮找“医院的夜戏”，大家一起数点了几下。再点右边第一句。然后点第二句“林夏和林秋同场的戏”——左边做不到，因为界面上根本没有“人物”这个筛选。这就是要点：图形界面只能做设计者预先想到的事，语言可以表达没被预设的需求。输入框也可以自己打字，认识场景、日夜和四个人名。',
+h:()=>`<style>#t1,#t2{font-size:.68em}#t1 td,#t2 td{padding:.18em .5em}</style><div class="kick">第一幕 · 界面</div><h2>制片人问：<span class="am">医院的夜戏</span>有几场？</h2>
+<div class="grid g2">
+<div class="card"><h3>GUI　图形界面 <span class="tag">点按钮</span></h3>
+<div class="row sm" id="gf"><span class="mu">场景</span>${['全部','医院','咖啡馆','婚礼现场'].map((x,i)=>`<button class="btn${i?'':' on'}" data-l="${x}">${x}</button>`).join('')}</div>
+<div class="row sm" id="gt" style="margin:.4em 0"><span class="mu">日夜</span>${['全部','日','夜'].map((x,i)=>`<button class="btn${i?'':' on'}" data-t="${x}">${x}</button>`).join('')}</div>
+${sceneTable('t1')}<p class="sm">已点击 <b class="am big" style="font-size:1.6em" id="clk">0</b> 次　<span class="mu" id="gres"></span></p></div>
+<div class="card"><h3>LUI　语言界面 <span class="tag">说人话</span></h3>
+<div class="row sm" id="lp">${['把医院的夜戏找出来','林夏和林秋同场的戏有哪些','林秋出场的夜戏'].map(x=>`<button class="btn">${x}</button>`).join('')}</div>
+<div class="row" style="margin:.5em 0;flex-wrap:nowrap"><input type="text" id="li" placeholder="也可以自己说一句…"><button class="btn go" id="ls">发送</button></div>
+${sceneTable('t2')}<p class="sm" id="lres"><span class="mu">一句话 = 一次操作</span></p></div>
+</div>`,
+i:el=>{let L='全部',T='全部',n=0;
+const upd=()=>{const k=mark('t1',r=>(L=='全部'||r[2]==L)&&(T=='全部'||r[3]==T));$('#clk').textContent=n;$('#gres').textContent=`筛出 ${k} 场`};
+$$('#gf button').forEach(b=>b.onclick=()=>{L=b.dataset.l;n++;$$('#gf button').forEach(x=>x.classList.toggle('on',x==b));upd()});
+$$('#gt button').forEach(b=>b.onclick=()=>{T=b.dataset.t;n++;$$('#gt button').forEach(x=>x.classList.toggle('on',x==b));upd()});
+const ask=q=>{$('#li').value=q;const loc=['医院','咖啡馆','婚礼'].filter(x=>q.includes(x)),nm=['林夏','林秋','周医生','陈屿'].filter(x=>q.includes(x)||(x=='林秋'&&q.includes('姐姐')));
+const t=/夜/.test(q)?'夜':/日戏|白天/.test(q)?'日':'';
+if(!loc.length&&!nm.length&&!t){$('#lres').innerHTML='<span class="ro">这个小演示只认识：场景、日/夜、人物名（林夏、林秋、周医生、陈屿）。</span>';return}
+const k=mark('t2',r=>(!loc.length||loc.some(x=>r[2].includes(x)))&&(!t||r[3]==t)&&nm.every(x=>r[4].includes(x)));
+$('#lres').innerHTML=`找到 <b class="mi">${k}</b> 场。`+(nm.length?' <span class="am">注意：左边的界面没有“人物”筛选——没被预设的按钮，就点不出来。</span>':' <span class="mu">一句话，零次点击。</span>')};
+$$('#lp button').forEach(b=>b.onclick=()=>ask(b.textContent));$('#ls').onclick=()=>ask($('#li').value);$('#li').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')ask($('#li').value)}}},
+
+/* 3 GUI→LUI 小结 */
+{c:1,note:'三代界面不是互相取代，而是叠加。命令行要求你学电脑的语言；图形界面把能做的事摆出来给你点；语言界面让电脑来学你的语言。对编剧来说这是好消息：把意图、限制和标准说清楚，本来就是你们的专业。但语言也有短板：比较、核对、微调时，表格和画面仍然更快。',
+h:()=>`<div class="kick">第一幕 · 小结</div><h2>从“人学电脑的话”，到“电脑学人的话”</h2>
+<div class="grid g3">
+<div class="card" data-f="1"><div class="tag">CLI 命令行</div><h3 style="margin-top:.4em">背指令</h3><p class="sm mu">先学会电脑认识的语法，才能让它做事。</p><pre class="xs">grep -l "医院" *.txt</pre></div>
+<div class="card" data-f="2"><div class="tag">GUI 图形界面</div><h3 style="margin-top:.4em">点按钮</h3><p class="sm mu">能做的事都摆在菜单里。<br>好学，但只能做<b class="ink">设计者预先想到</b>的事。</p></div>
+<div class="card hot" data-f="3"><div class="tag">LUI 语言界面</div><h3 style="margin-top:.4em">说目标</h3><p class="sm mu">说清要什么、限制是什么，系统自己想办法。<br>没被预设的需求，也能表达。</p></div>
+</div>
+<div class="note" data-f="4"><b>给编剧的一句话：</b>语言成了操作界面，而你们正是最会用语言把“人物要什么、不能做什么”讲清楚的人。<br><span class="mu sm">但别丢掉图形：要比较、核对、微调时，表格和画面仍然更快。两者是叠加，不是替代。</span></div>
+<p class="mu sm" data-f="4" style="margin-top:.8em">说清了目标 —— 接下来，谁负责把事情做完？</p>`},
+
+/* 4 Chat vs Agent */
+{c:2,note:'同一句话，两种结果。左边是 Chat：它给你方法，活还是你干。右边是 Agent：它自己去读文件、找证据、回查、修正，最后交一份带出处的清单，然后停在需要你拍板的地方。按“下一步”逐条推进。注意第 4 步：它第一次判断是“穿帮”，回查场记后改了结论——能根据看到的结果调整下一步，是 Agent 和一问一答最大的区别。',
+h:()=>`<div class="kick">第二幕 · 角色</div><h2>“检查前 12 集，林夏有没有<span class="am">提前知道</span>录像是谁拍的。”</h2>
+<div class="grid g2">
+<div class="card"><h3>Chat　<span class="tag">给你建议</span></h3><div class="log" id="cl"></div><p class="sm mu" id="cs"></p></div>
+<div class="card"><h3>Agent　<span class="tag">替你做完</span></h3>
+<div class="ring" id="rg"><div>计划</div><div>行动</div><div>观察</div><div>调整</div></div>
+<div class="log" id="al" style="min-height:9.5em"></div></div>
+</div>
+<div class="row" style="margin-top:.7em"><button class="btn go adv" id="st">下一步 →</button><button class="btn" id="rs">重来</button><span class="mu sm" id="sx"></span></div>`,
+i:el=>{const A=[[0,'先列计划：读 12 集定稿 → 搜“录像/拍/知道” → 对照人物认知表。'],[1,'读取 12 个分集文件，搜到 9 处相关台词。'],[2,'第 8 集第 7 场，林夏说：“我知道，那段录像是你拍的。”——疑似穿帮（设定是第 12 集才确认）。'],[3,'回查第 8 集场记：“林夏在试探，等对方露出破绽。”→ 修正结论：不是穿帮，是试探。'],[1,'生成疑点表：集数、场次、原文、判断依据，共 3 条。'],[2,'<b class="am">停在这里等你决定：</b>第 8 集这句保留原样，还是改成疑问句更稳妥？']];
+const C=['建议你这样检查：① 列一张人物认知时间线 ② 逐集搜索关键词 ③ 把疑点和设定对照。','<span class="mu">然后呢？——打开 12 个文件、搜索、复制、比对、整理成表……这些都是你自己做。</span>'];
+let k=0;const draw=()=>{$('#cl').innerHTML='<div class="me">（同一句话）</div>'+(k>0?`<div>${C[0]}</div>`:'')+(k>1?`<div>${C[1]}</div>`:'');$('#cs').textContent=k>1?'Chat 的终点 = 你的起点。':'';
+$('#al').innerHTML='<div class="me">（同一句话）</div>'+A.slice(Math.max(0,k-3),k).map(a=>`<div>${a[1]}</div>`).join('');
+$$('#rg div').forEach((d,i)=>d.classList.toggle('on',k>0&&A[k-1][0]==i));$('#st').disabled=k>=A.length;$('#sx').textContent=k>=A.length?'Agent 的终点 = 一份带证据的交付，加一个留给你的决定。':`${k} / ${A.length}`};
+$('#st').onclick=()=>{k++;draw()};$('#rs').onclick=()=>{k=0;draw()};draw()}},
+
+/* 5 Agent 构成 */
+{c:2,note:'用剧组打比方解释 Agent 的构成，不讲技术细节。大模型是脑子；上下文是这次任务手边的资料；记忆是跨任务留下的经验；工具是手；技能是成熟的工作方法；循环是“做—看—改”直到做完。关键句：Agent = 模型 + 一套让它能连续做事的环境。这套环境，下一幕叫它 Harness。',
+h:()=>`<div class="kick">第二幕 · 小结</div><h2>Agent = 大模型 + 能连续做事的“<span class="am">一整套家当</span>”</h2>
+<div class="grid g3">
+${[['🧠','LLM 大模型','理解与判断','分得清“她怀疑姐姐”和“她确认是姐姐”。'],['📚','Context 上下文','这次任务手边的资料','人物小传、分集定稿、场记。'],['🗂','Memory 记忆','跨任务留下的经验','记得总编剧喜欢“先看证据，再谈改法”。'],['🛠','Tools 工具','能动手做的事','搜索文档、读写文件、生成表格。'],['📋','Skills 技能','可复用的工作方法','“先排认知时间线，再查冲突”的审稿流程。'],['🔁','Loop 循环','计划 → 行动 → 观察 → 调整','发现疑点就回查，直到做完或需要你拍板。']].map((x,i)=>`<div class="card" data-f="${i+1}"><h3>${x[0]} ${x[1]}</h3><div class="am sm">${x[2]}</div><div class="mu sm">${x[3]}</div></div>`).join('')}
+</div>
+<div class="note" data-f="7">Chat 是<b>顾问</b>：说完就走。Agent 是<b>同事</b>：接了活，会一直做到交付，或者做到必须问你的那一步。</div>`},
+
+/* 6 Prompt Context Harness 演示 */
+{c:3,note:'互动：依次点亮三层，看同一个任务“把第 8 集改紧凑”的结果怎么变。只有 Prompt：改得通顺，但把伏笔删了，因为它不知道第 12 集要用。加上 Context：伏笔保住了，但它直接覆盖了定稿，时长也没人核。再加 Harness：它只能出修改建议稿，改完自动核对认知表和时长，遇到取舍来问你。三层是叠加关系，不是谁淘汰谁。',
+h:()=>`<div class="kick">第三幕 · 方法</div><h2>任务：把第 8 集<span class="am">改得更紧凑</span>。逐层点亮，看结果怎么变</h2>
+<div class="grid g2">
+<div class="grid" style="gap:.5em;align-content:start" id="ly">
+${[['1','Prompt Engineering','提示词工程 —— 我该怎么说？','说清任务、对象、格式和标准。','am'],['2','Context Engineering','上下文工程 —— 它需要知道什么？','给对资料：相关的、最新版的、不多不少。','bl'],['3','Harness Engineering','驾驭工程 —— 它在什么环境里干活？','配好工具、权限、检查步骤和汇报规则。','mi']].map(x=>`<div class="layer" data-n="${x[0]}"><div class="n ${x[4]}">${x[0]}</div><div><b>${x[1]}</b><div class="sm">${x[2]}</div><div class="mu xs">${x[3]}</div></div></div>`).join('')}
+<p class="mu xs">Harness 原意是“马具、挽具”：不改变马，只决定马的力气能不能稳稳地用在车上。</p>
+</div>
+<div class="card" id="lo"></div></div>`,
+i:el=>{const R=[['还没开始','<span class="mu">点左边第 1 层。</span>',''],
+['你给了：一句话','“把第 8 集压缩到 12 分钟以内，保留林夏和林秋的对峙，输出修改稿。”','<b class="ro">结果：</b>文字通顺，节奏快了。但它把“你怎么知道镜头在我左边”删了——它不知道这是第 12 集要回收的伏笔。'],
+['你又给了：资料','人物小传、全剧分集大纲、第 8 集场记、已确认的伏笔清单。','<b class="am">结果：</b>伏笔保住了，人物口吻也对。但它<b>直接覆盖了定稿文件</b>，压缩后到底几分钟，没人核过。这一次对，下一次不一定。'],
+['你再给了：环境','工具：读文件、统计字数时长。<br>权限：只能另存“修改建议稿”，不能动定稿。<br>检查：改完自动对照人物认知表和时长。<br>汇报：遇到删戏取舍，先来问我。','<b class="mi">结果：</b>交回一份建议稿 + 核对记录 + 一个问题：“周医生那 40 秒，删还是留？”<br>换一集、换一部剧、换一个模型，这套做法都还能用。']];
+let n=0;const draw=()=>{$$('.layer',el).forEach(l=>l.classList.toggle('on',+l.dataset.n<=n));const r=R[n];$('#lo').innerHTML=`<div class="tag">${r[0]}</div><p class="sm">${r[1]}</p><p class="sm" style="margin-top:.8em">${r[2]}</p>`};
+$$('.layer',el).forEach(l=>l.onclick=()=>{const k=+l.dataset.n;n=(n==k)?k-1:k;draw()});draw()}},
+
+/* 7 三层小结 */
+{c:3,note:'用“新编剧入职”收束这一幕。第一天你给他一句话的任务；一周后你给他剧本圣经；真正让他能独立负责的，是整套剧组制度：能进哪个文件夹、改稿走什么流程、谁验收、什么事必须请示。重点落在最后一句：模型会换代，Prompt 可能要重写，但沉淀下来的资料、流程和验收标准可以留下。',
+h:()=>`<div class="kick">第三幕 · 小结</div><h2>像带一位<span class="am">新入组的编剧</span></h2>
+<table style="font-size:.95em">
+<tr><th></th><th>你在回答的问题</th><th>剧组里的对应物</th><th>做不好会怎样</th></tr>
+<tr data-f="1"><td><b class="am">Prompt</b></td><td>我要什么？</td><td>通告单上的一句任务</td><td class="mu">答非所问</td></tr>
+<tr data-f="2"><td><b class="bl">Context</b></td><td>它需要知道什么？</td><td>剧本圣经、人物小传、上一稿的批注</td><td class="mu">写得漂亮，但和前后文打架</td></tr>
+<tr data-f="3"><td><b class="mi">Harness</b></td><td>它在什么环境里干活？</td><td>整套剧组制度：权限、流程、验收、请示</td><td class="mu">这次对了，下次不一定；出了错没人发现</td></tr>
+</table>
+<div class="note" data-f="4">工作重心的迁移：<b>写好一句话</b> → <b>备好一套资料</b> → <b>搭好一个能反复运转的工作环境</b>。<br><span class="mu sm">模型会换代，但你沉淀下来的资料、流程和验收标准，换了模型还能接着用。</span></div>`},
+
+/* 8 产品时间线 */
+{c:4,note:'按“AI 在哪里工作”讲这条线，不是讲产品优劣，各家功能其实有重叠。每一站都解决了上一站留下的问题，同时留下一个新问题。逐站点击。到 Hermes 那一站停一下：当一个助理已经能记事、能学会做法、随时在线，下一步自然是——我想要很多个。于是进入第五幕。',
+h:()=>`<div class="kick">第四幕 · 场所</div><h2>AI 的“办公地点”一路在搬</h2>
+<div class="tl" id="tl">${['ChatGPT|网页','Cursor|IDE 编辑器','Claude Code|Terminal 终端','OpenClaw|聊天软件','Hermes|Everywhere'].map((x,i)=>{const a=x.split('|');return `<button data-i="${i}">${a[0]}<small>${a[1]}</small></button>`}).join('')}</div>
+<div class="card" id="tp" style="margin-top:.7em;min-height:11.5em"></div>
+<div class="row" style="margin-top:.6em"><button class="btn go adv" id="tn">下一站 →</button></div>`,
+i:el=>{const D=[['你去找它','打开网页，一问一答。它想三个开篇，你挑一个，<b>复制</b>回文档。','它碰不到你的文件。写到第 20 集，每次都要重新介绍人物和前情。','对话框'],
+['它搬进你的项目','大纲、人物小传、分集定稿放在同一个文件夹，AI 住在编辑器里，能<b>看到并修改</b>你打开的文件。','还是你一步步盯着点“接受”。“把真相从第 10 集挪到第 12 集，受影响的场次全改掉”这种跨文件的活，它接不住。','项目文件夹'],
+['你只交代目标','一句话：“扫描全部定稿，列出受影响的场次和修改建议。”它<b>自己读文件、跑工具、检查、再改</b>。Agent 在这里真正成形。','人得守着那台电脑。你出门开会，突然想加一项检查，怎么告诉它？','整台电脑'],
+['它常驻，你在手机上派活','Agent 一直开在你的电脑或服务器上，你用<b>手机上的聊天软件</b>给它发消息，像给助理发微信。','一个助理包揽所有事，越用越杂。每部戏的审稿格式、证据标准，都要一遍遍重讲。','任何有消息的地方'],
+['它会攒经验','在随时可达的基础上，强调<b>长期记忆和可复用的技能</b>：做过的事，下次更熟；它越来越像“你的”助理。','一个助理这么好用——那我想要十个。写作的、审稿的、查资料的、做网页的……麻烦从这里开始。','无处不在']];
+let k=0;const draw=()=>{$$('#tl button').forEach((b,i)=>{b.classList.toggle('on',i==k);b.classList.toggle('past',i<k)});const d=D[k];
+$('#tp').innerHTML=`<div class="row"><h3 style="margin:0">${d[0]}</h3><span class="tag">AI 的活动范围：${d[3]}</span></div><p class="sm">${d[1]}</p><p class="sm"><b class="ro">留下的问题：</b>${d[2]}</p>`;$('#tn').disabled=k>=4};
+$$('#tl button').forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});$('#tn').onclick=()=>{k++;draw()};draw()}},
+
+/* 9 十个 Agent 模拟 */
+{c:5,note:'让观众体会“注意力”才是瓶颈。先一个助理，消息从容。不断点“再招一个”，加到十个：消息刷屏，红色的“等你决定”被淹没。问大家：现在哪个在等你？等了多久？哪个其实已经卡住半小时了？——AI 不缺产能，缺的是你的注意力。这一页引出五个问题。',
+h:()=>`<div class="kick">第五幕 · 新问题</div><h2>一个助理很好用。那如果有<span class="am">十个</span>呢？</h2>
+<div class="grid g2">
+<div class="card"><div class="row"><button class="btn go" id="add">＋ 再招一个 Agent</button><button class="btn" id="clr">重置</button></div>
+<p style="margin-top:.8em">在岗 Agent　<span class="big am" id="an">1</span></p>
+<p>未读消息　<span class="big" id="un">0</span></p>
+<p>其中在等你决定　<span class="big ro" id="wn">0</span></p>
+<p class="mu sm" id="tip">每个 Agent 都很勤奋，都会向你汇报。</p></div>
+<div class="card"><h3>你的消息列表</h3><div class="feed" id="fd"></div></div></div>`,
+i:el=>{const N=['写作','审稿','资料','分集','台词','网页','剪辑表','预算','宣发','翻译'],M=['完成了，请查收','进行到 60%','改了 3 处，已保存','卡住了：找不到上一稿','需要你决定：删还是留？','需要你确认：可以发出去吗？','等另一个 Agent 的结果','额度用完了，暂停中'];
+let n=1,u=0,w=0;const tick=()=>{for(let j=0;j<Math.ceil(n/3);j++){const a=N[Math.random()*n|0],m=M[Math.random()*M.length|0],ask=m.includes('需要你');u++;w+=ask;const d=document.createElement('div');if(ask)d.className='ask';d.textContent=`${a} Agent：${m}`;const f=$('#fd');if(!f)return;f.prepend(d);while(f.children.length>14)f.lastChild.remove()}
+$('#un').textContent=u;$('#wn').textContent=w;$('#tip').textContent=n<4?'每个 Agent 都很勤奋，都会向你汇报。':n<8?'开始看不过来了。哪条是真的要你拍板的？':'AI 不缺产能，缺的是你的注意力。'};
+$('#add').onclick=()=>{if(n<10)n++;$('#an').textContent=n};$('#clr').onclick=()=>{n=1;u=w=0;$('#fd').innerHTML='';$('#an').textContent=1;tick()};every(tick,900)}},
+
+/* 10 五个问题 */
+{c:5,note:'逐张点开。每个问题都配一句片场类比，方便编剧理解。重点讲第五个：能聊天的助理在聊天软件里，能施工的 Agent 在项目和终端里，这是两拨互不相通的系统。聊出来的想法到不了“工地”，工地的进展也回不到聊天里，中间靠人复制粘贴。',
+h:()=>`<div class="kick">第五幕 · 五个问题</div><h2>Agent 一多，麻烦就不在“智力”，而在“<span class="am">组织</span>”</h2>
+<div class="grid g5">${[['管理','谁在做什么？做到哪了？哪个在等我？','片场没有通告单：人都在忙，但没人说得清今天拍到哪。'],['协作','Agent 之间不能直接交接，全靠我当传话筒。','编剧、导演、剪辑互不说话，所有话都要经过制片人转述。'],['切换','不同模型、不同电脑、不同系统，各有各的窗口和额度。','A 组在北京、B 组在横店，设备不通用；一组停电，戏就断了。'],['在线','合上电脑活就停；人不在电脑前就派不了活。','导演一离场，全组停工等他回来。'],['脱节 <span class="tag">Agent / Build</span>','能聊天的 Agent 和能施工（Build）的 Agent 是两套系统。','编剧室和片场之间没有场记：想法传不过去，进展传不回来。']].map((x,i)=>`<div class="card prob"><div class="n">${i+1}</div><h3>${x[0]}</h3><div class="sm">${x[1]}</div><div class="back mu" style="margin-top:.5em">🎬 ${x[2]}</div></div>`).join('')}</div>
+<p class="mu sm" style="margin-top:.8em">点卡片看片场类比</p>`,
+i:el=>$$('.prob',el).forEach(c=>c.onclick=()=>c.classList.toggle('open'))},
+
+/* 11 Orca 是什么 */
+{c:6,note:'先用一句话定义，再用剧组把四个核心概念对上：Bot 是岗位，项目是一部戏，工作区是这部戏的某一稿（互不干扰），事项是通告单。这里说的都是我自己每天在用的功能。Orca 本身是面向开发者的工具，但组织方式对任何“带一群 AI 干活”的人都通用。',
+h:()=>`<div class="kick">第六幕 · Orca</div><h2>Orca：把一群 Agent 组织成<span class="am">一个剧组</span>的工作台</h2>
+<div class="grid g2">
+${[['Bot','一个有名字、有职责、有记忆的岗位','“审校”“分集编剧”“制片助理”各是一个 Bot。职责写在它的说明里，经验记在它的记忆里。','am'],['项目 Project','一部戏的全部资料','大纲、定稿、素材都在这个文件夹里。多个 Bot 可以为同一部戏工作。','bl'],['工作区 / 分支','同一部戏的“某一稿”','每个任务在独立的一稿里改，互不干扰；改完经你确认，才并入定稿。','mi'],['事项 Items','通告单','每件事一张卡：进行中、等你决定、等外部、已完成。你只看卡，不用翻聊天记录。','vi']].map((x,i)=>`<div class="card" data-f="${i+1}"><h3 class="${x[3]}">${x[0]}</h3><b class="sm">${x[1]}</b><div class="mu sm">${x[2]}</div></div>`).join('')}
+</div>
+<div class="note" data-f="5">Bot 背后跑的还是 Claude Code、Codex 这些 Agent。Orca 不替它们干活，它做的是<b>组织</b>：谁负责什么、怎么交接、在哪台电脑上做、什么时候来问你。</div>`},
+
+/* 12 五问五解 */
+{c:6,note:'这是全场核心页，逐个点 1 到 5。每一条先讲 Orca 的做法，再讲我自己的真实用法。第 3 条可以提：我有 Mac、Windows、Linux 几台机器，Bot 分布在不同机器上，但在一个界面里指挥。第 4 条提：现在每天早上有 Bot 自动检查更新、部署、把报告发到飞书群，我是在手机上看结果。',
+h:()=>`<div class="kick">第六幕 · 五问五解</div><h2>五个问题，Orca 分别怎么接</h2>
+<div class="row" id="pt">${['管理','协作','切换','在线','脱节'].map((x,i)=>`<button class="btn" data-i="${i}">${i+1} ${x}</button>`).join('')}</div>
+<div class="grid g2" style="margin-top:.6em"><div class="card" id="pa"></div><div class="card" id="pb"></div></div>
+<div class="row" style="margin-top:.6em"><button class="btn go adv" id="pn2">下一个 →</button></div>`,
+i:el=>{const P=[
+['谁在做什么？哪个在等我？',['每个 <b>Bot</b> 有名字、职责说明和自己的记忆，不再是一堆没名字的聊天窗口。','每件事是一张<b>事项卡</b>，状态一眼可见。','需要你拍板时，Bot 把问题和选项放到卡上，你点一下就算回答。'],
+`<div class="kan"><div><b class="bl">进行中</b><div class="chip">第 8 集压缩</div><div class="chip">人物认知表</div></div><div><b class="ro">等你决定</b><div class="chip">周医生 40 秒：删 / 留？</div></div><div><b class="am">等外部</b><div class="chip">等导演回批注</div></div><div><b class="mi">已完成</b><div class="chip">前 7 集审校</div></div></div><p class="sm mu" style="margin-top:.6em">你的注意力只需要放在红色那一列。</p>`],
+['Agent 之间怎么交接？',['Bot 可以直接向另一个 Bot <b>提问</b>或<b>交接</b>任务，不用你复制粘贴。','一个 Bot 可以同时派出多个“工人”并行做事，自己负责汇总。','还可以把几个 Bot 拉进一个<b>群聊</b>一起讨论。'],
+`<div class="flow"><div class="node on"><b>产品</b><small>把点子拆成需求和验收标准</small></div><div class="fa">→</div><div class="node on"><b>码农</b><small>安排 Agent 写出来、测好</small></div><div class="fa">→</div><div class="node on"><b>运维</b><small>核对内容，发布上线</small></div></div><p class="sm mu" style="margin-top:.6em">我的真实用法：几款网页小游戏就是这样接力上线的。我只在“发布到哪里”这类节点上被问到。</p>`],
+['换模型、换电脑、换系统怎么办？',['同一个界面里，Bot 可以跑在 <b>Claude、Codex</b> 等不同的 Agent 上。','Mac、Windows、Linux 多台电脑配对后，<b>在一处指挥</b>，活在资料所在的那台机器上做。','一个模型额度用完，可以把上下文<b>交给另一个模型</b>接着做。'],
+`<table><tr><th></th><th>Claude</th><th>Codex</th><th>本地模型</th></tr><tr><td>Mac</td><td class="mi">●</td><td class="mi">●</td><td></td></tr><tr><td>Windows</td><td class="mi">●</td><td></td><td class="mi">●</td></tr><tr><td>Linux 服务器</td><td class="mi">●</td><td class="mi">●</td><td></td></tr></table><p class="sm mu" style="margin-top:.6em">示意：人只面对一个入口，不用记“这件事是在哪台机器、哪个窗口里开的”。</p>`],
+['人不在电脑前怎么办？',['接上<b>飞书 / Slack</b>：在手机上给 Bot 发消息，就是在派活。','<b>自动化</b>：定时，或者“某件事发生时”自动开工。','活在常开的电脑上执行，结果回到你问的那个地方。'],
+`<div class="log" style="min-height:0"><div class="me">（手机 · 飞书）帮我把分享网页更新一版</div><div>收到，已开始。做完把地址发你。</div><div class="mu">—— 每天 8:00 自动 ——</div><div>今日版本已检查并部署，报告已发到群里。</div></div><p class="sm mu" style="margin-top:.6em">我的真实用法：每天早上的例行部署和播报，没有人值守。</p>`],
+['对话和施工（Build）脱节怎么办？',['Bot 负责<b>对话和决策</b>；真正动文件的活，交给项目<b>工作区</b>里的工人 Agent。','每个任务一个独立工作区（一稿），做完提交给你审，不会弄脏定稿。','进展自动回到事项卡和你最初提需求的那个对话；在工作区里也能反过来叫 Bot 帮忙。'],
+`<div class="flow"><div class="node on"><b>💬 对话侧</b><small>你 ⇄ Bot<br>说目标、做决定</small></div><div class="fa">⇄</div><div class="node on cur"><b>📋 事项卡</b><small>任务、状态、问题、结果</small></div><div class="fa">⇄</div><div class="node on"><b>🏗 施工侧</b><small>项目 · 工作区 · 工人 Agent<br>读写文件、测试、提交</small></div></div><p class="sm mu" style="margin-top:.6em">聊天软件里的一句话，能一路走到项目文件里；改完的结果，能一路回到那句话下面。</p>`]];
+let k=0;const draw=()=>{$$('#pt button').forEach((b,i)=>b.classList.toggle('on',i==k));const p=P[k];$('#pa').innerHTML=`<div class="tag">问题 ${k+1}</div><h3 style="margin-top:.4em">${p[0]}</h3><ul class="sm" style="padding-left:1.2em;margin:.3em 0">${p[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;$('#pb').innerHTML=p[2];$('#pn2').disabled=k>=4};
+$$('#pt button').forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});$('#pn2').onclick=()=>{k++;draw()};draw()}},
+
+/* 13 真实案例：这张网页 */
+{c:6,note:'用眼前这张网页做案例。我只说了一段话：主题、提纲、做成交互网页、做完交给另外两个 Bot 部署。逐步点亮：调研 Bot 写网页，交接给开发和运维 Bot，核对后发布，地址回到我手里。请大家注意我做了什么：提目标、给提纲、最后验收。没有打开过编辑器，也没有登录过服务器。',
+h:()=>`<div class="kick">第六幕 · 现场案例</div><h2>你正在看的<span class="am">这张网页</span>，就是这样做出来的</h2>
+<div class="flow" id="fw">${[['我','一段话：主题、提纲、“做成交互网页，做完交给码农和运维部署”'],['AgentBean2','调研 Bot：查旧版本、写出这份网页、自查'],['码农','开发 Bot：核对页面能否独立运行'],['运维','运维 Bot：核对发布内容，替换线上旧版'],['我','收到公网地址，打开验收']].map((x,i)=>`${i?'<div class="fa">→</div>':''}<div class="node" data-i="${i}"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>
+<div class="row" style="margin-top:.8em"><button class="btn go adv" id="fn">下一步 →</button><button class="btn" id="fr">重播</button></div>
+<div class="grid g3" style="margin-top:.9em">
+<div class="card" data-f="1"><h3>我做了什么</h3><div class="sm mu">说清目标、给出提纲、指定谁负责部署、最后验收。</div></div>
+<div class="card" data-f="1"><h3>我没做什么</h3><div class="sm mu">没写代码，没打开编辑器，没登录服务器，没在 Bot 之间传话。</div></div>
+<div class="card hot" data-f="1"><h3>哪里用到了五个解法</h3><div class="sm mu">岗位分明（管理）· Bot 交接（协作）· 不同机器和模型（切换）· 消息派活（在线）· 对话直通施工（脱节）。</div></div></div>`,
+i:el=>{let k=0;const draw=()=>{$$('#fw .node').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i<=k);n.classList.toggle('cur',i==k)});$('#fn').disabled=k>=4;if(k>=4&&step<1){step=1;frag()}};
+$('#fn').onclick=()=>{k++;draw()};$('#fr').onclick=()=>{k=0;draw()};draw()}},
+
+/* 14 人还做什么 */
+{c:7,note:'收束：四条进化线合起来，是人的位置在变——从操作员，到提问者，到委托人，到带团队的人。留给人的三件事恰好是编剧和总编剧的日常：定目标、给资料、做取舍。提醒边界：Agent 会出错，会自信地出错；涉及发布、付款、删除这类不可逆的事，要让它先问你。',
+h:()=>`<div class="kick">收尾</div><h2>四条线合起来：<span class="am">人的位置</span>在变</h2>
+<div class="evo" style="font-size:1.1em;margin:.6em 0 1em"><span>操作员<small class="mu xs"> 点按钮</small></span><i class="arrow">→</i><span>提问者<small class="mu xs"> 问 AI</small></span><i class="arrow">→</i><span>委托人<small class="mu xs"> 交给 Agent</small></span><i class="arrow">→</i><span class="now">总编剧<small class="xs"> 带一组 Agent</small></span></div>
+<div class="grid g3">
+<div class="card" data-f="1"><h3 class="am">定目标</h3><div class="sm mu">这场戏要观众感受到什么？AI 不替你决定“要什么”。</div></div>
+<div class="card" data-f="2"><h3 class="bl">给资料、立规矩</h3><div class="sm mu">剧本圣经、权限、流程、验收标准——也就是 Context 和 Harness。</div></div>
+<div class="card" data-f="3"><h3 class="mi">做取舍、负责任</h3><div class="sm mu">她是在说谎、试探还是陈述？删还是留？最后署名的是你。</div></div></div>
+<div class="note" data-f="4"><b>边界：</b>Agent 会出错，而且会很自信地出错。凡是发布、付款、删除这类收不回来的事，规矩里都要写上一句——<b>先来问我</b>。</div>`},
+
+/* 15 委托单 */
+{c:7,note:'最后的互动。请每个人想一件明天就能交出去的事，按四格填：目标、资料、边界、验收。这四格正好对应今天的内容——目标是 Prompt，资料是 Context，边界和验收是 Harness。可以现场请一位编剧口述，我来填，生成委托单后复制，直接发给任意一个 AI 试试。内容只在本机浏览器里，不会上传。',
+h:()=>`<div class="kick">收尾 · 互动</div><h2>明天，你想交给 AI 的<span class="am">第一件事</span>是什么？</h2>
+<div class="grid g2">
+<div class="grid" style="gap:.45em;align-content:start">
+<label class="sm"><b class="am">目标</b> <span class="mu">我要什么（Prompt）</span><textarea id="b1" placeholder="例：检查前 12 集里林夏的认知有没有前后矛盾"></textarea></label>
+<label class="sm"><b class="bl">资料</b> <span class="mu">它需要知道什么（Context）</span><textarea id="b2" placeholder="例：分集定稿、人物小传、场记"></textarea></label>
+<label class="sm"><b class="mi">边界</b> <span class="mu">哪一步先问我（Harness）</span><textarea id="b3" placeholder="例：只提建议，不改原稿；要删戏先问我"></textarea></label>
+<label class="sm"><b class="vi">验收</b> <span class="mu">怎样才算完成（Harness）</span><textarea id="b4" placeholder="例：一张疑点表，每条带集数、场次和原文"></textarea></label>
+</div>
+<div><pre id="bo" style="min-height:14em"></pre><div class="row" style="margin-top:.6em"><button class="btn go" id="bc">复制委托单</button><button class="btn" id="be">填入示例</button><span class="mu sm" id="bm">内容只留在你的浏览器里</span></div>
+<p class="lead sm" style="margin-top:1em">谢谢大家。<span class="mu">　LLM 的交互进化 · V4</span></p></div></div>`,
+i:el=>{const ids=['b1','b2','b3','b4'],lab=['【目标】','【资料】','【边界】','【验收】'];
+const draw=()=>{$('#bo').textContent='给 AI 的委托单\n\n'+ids.map((d,i)=>lab[i]+'\n'+($('#'+d).value.trim()||'（待填）')).join('\n\n')+'\n\n做完后，请先告诉我你做了什么、依据是什么、还有哪些拿不准。'};
+ids.forEach(d=>{const t=$('#'+d);t.oninput=draw;t.onkeydown=e=>e.stopPropagation()});
+$('#be').onclick=()=>{ids.forEach(d=>{$('#'+d).value=$('#'+d).placeholder.replace(/^例：/,'')});draw()};
+$('#bc').onclick=()=>{const t=$('#bo').textContent;const ok=()=>$('#bm').textContent='已复制，可以直接发给任意一个 AI';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const r=document.createRange();r.selectNodeContents($('#bo'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#bm').textContent='已选中，请按 Ctrl/⌘+C 复制'})};draw()}}
+];
+
+/* ---------- 放映引擎 ---------- */
+let cur=0,step=0,maxF=0;
+const stage=$('#stage');
+function frag(){$$('[data-f]',stage).forEach(e=>e.classList.toggle('show',+e.dataset.f<=step))}
+function render(){timers.forEach(clearInterval);timers=[];const s=S[cur];step=0;stage.innerHTML=`<section class="slide">${s.h()}</section>`;stage.scrollTop=0;
+maxF=Math.max(0,...$$('[data-f]',stage).map(e=>+e.dataset.f));if(s.i)s.i(stage);frag();
+$('#chap').textContent='　/　'+CH[s.c];$('#bar i').style.width=(cur/(S.length-1)*100)+'%';$('#pn').textContent=(cur+1)+' / '+S.length;
+$('#dots').innerHTML=S.map((x,i)=>`<i class="${i==cur?'on':''}${i&&x.c!=S[i-1].c?' c':''}" data-i="${i}" title="${CH[x.c]}"></i>`).join('');
+$$('#dots i').forEach(d=>d.onclick=()=>go(+d.dataset.i));if(location.hash!='#'+(cur+1))history.replaceState(null,'','#'+(cur+1))}
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));render()}
+function advance(){const b=$$('.adv',stage).find(x=>!x.disabled);if(b){b.click();return}if(step<maxF){step++;frag();return}if(cur<S.length-1)go(cur+1)}
+function back(){if(step>0&&maxF&&!$('.adv',stage)){step--;frag();return}go(cur-1)}
+function overlay(html){$('#box').innerHTML=html+'<p style="text-align:right;margin:.6em 0 0"><button class="btn" id="oc">关闭</button></p>';$('#ov').hidden=false;$('#oc').onclick=closeOv}
+function closeOv(){$('#ov').hidden=true}
+function menu(){let h='<h3>目录</h3>',c=-1;S.forEach((s,i)=>{if(s.c!=c){h+=(c>=0?'</ol>':'')+`<b class="am sm">${CH[s.c]}</b><ol start="${i+1}">`;c=s.c}const t=(s.h().match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)||[,''])[1].replace(/<[^>]+>/g,'');h+=`<li data-i="${i}">${t}</li>`});overlay(h+'</ol>');$$('#box li').forEach(l=>l.onclick=()=>{closeOv();go(+l.dataset.i)})}
+function notes(){overlay(`<h3>讲稿提示 · 第 ${cur+1} 页</h3><p>${S[cur].note}</p><p class="mu sm">← → 翻页　空格 推进演示　M 目录　N 讲稿　F 全屏　T 明暗　Esc 关闭</p>`)}
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})}
+function key(k){k=k.toLowerCase();if(k=='m')menu();else if(k=='n')notes();else if(k=='f')full();else if(k=='t')document.body.classList.toggle('light')}
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(!$('#ov').hidden){if(e.key=='Escape'||e.key=='m'||e.key=='n')closeOv();return}
+if(e.key==' '||e.key=='Enter'){e.preventDefault();advance()}else if(e.key=='ArrowRight'||e.key=='PageDown')go(cur+1);else if(e.key=='ArrowLeft'||e.key=='PageUp')go(cur-1);else if(e.key=='Backspace')back();else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1);else key(e.key)});
+$$('header [data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=advance;
+$('#ov').onclick=e=>{if(e.target.id=='ov')closeOv()};
+let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+window.addEventListener('hashchange',()=>{const n=+location.hash.slice(1)-1;if(n>=0&&n<S.length&&n!=cur)go(n)});
+go(Math.max(0,(+location.hash.slice(1)||1)-1));
+</script>
+</body>
+</html>
