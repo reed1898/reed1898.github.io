@@ -2,6 +2,195 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-15",
+      "cutoff": "2026-12-15T16:30:00Z",
+      "intro": "截至美西 12 月 15 日 08:30。OpenAI 开始推送可实时操控 Mac 的 Skydive，Google 的个人版 Gemini Agent 开始免费推出。中国大陆 Apple 智能随系统更新开放，可选接入千问。",
+      "stories": [
+        {
+          "id": "openai-skydive",
+          "date": "2026-12-14",
+          "tags": [
+            "AI 产品",
+            "Agent",
+            "用量"
+          ],
+          "status": "开始推送",
+          "title": "OpenAI 推出 Skydive，可用语音实时操控 Mac",
+          "summary": "Skydive 在 ChatGPT 的 macOS 应用中接受语音或文字指令，持续读取屏幕并点击、输入或导航，用户可以中途介入。OpenAI 用同一个 GPT‑6.1 Terra 对比，在 OSWorld 2.1 上报告每项任务约从 11 分钟降至 2 分钟，准确率相近。",
+          "impact": "首批面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户。听取语音和执行动作均消耗 ChatGPT 与 Codex 的共享额度。Pro 用户使用额外购买的点数时，Default 为每分钟 50 点，Pro 500 独有的 Fastest 为每分钟 500 点。",
+          "metric": {
+            "value": "约 2 分钟",
+            "label": "OSWorld 2.1 单项任务耗时",
+            "note": "OpenAI 同模型对照约 11 分钟"
+          },
+          "sources": [
+            {
+              "label": "OpenAI 发布公告",
+              "url": "https://openai.com/index/meet-skydive/"
+            },
+            {
+              "label": "Plus 与 Pro 用量表",
+              "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans"
+            }
+          ]
+        },
+        {
+          "id": "gemini-personal-agent-live",
+          "date": "2026-12-14",
+          "tags": [
+            "Agent",
+            "实时语音",
+            "AI 产品"
+          ],
+          "status": "开始免费推送",
+          "title": "Google 推出个人版 Gemini Agent，语音任务可在挂断后继续",
+          "summary": "新的 Agent 标签页把日程、邮件和后台任务放在一条持续对话里，先免费推送给美国、加拿大、澳大利亚和韩国的符合条件用户。Gemini Live 的新版 Agent 能力也在 Android 和 iOS 免费推送，覆盖 70 多种语言和方言。",
+          "impact": "用户可以在语音对话中交办多项工作、用摄像头或屏幕补充信息，挂断后仍可收到任务完成通知。发送邮件、编辑共享文档或更新日历邀请前，Gemini 会请求确认。",
+          "sources": [
+            {
+              "label": "Google 个人版 Agent 发布公告",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+            },
+            {
+              "label": "Gemini Live 更新说明",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+            }
+          ]
+        },
+        {
+          "id": "apple-intelligence-china-qwen",
+          "date": "2026-12-14",
+          "tags": [
+            "AI 产品",
+            "千问",
+            "端侧"
+          ],
+          "status": "随系统更新正式上线",
+          "title": "中国大陆 Apple 智能上线，可选接入千问",
+          "summary": "Apple 随 iOS、iPadOS 和 macOS 27.3 在中国大陆开放多项 Apple 智能功能。用户可在 Siri、写作工具和视觉智能中选择接入千问。系统要求设备和 Siri 使用英语或简体中文，并预留 7 GB 存储空间。",
+          "impact": "千问有了系统级入口。支持硬件包括 iPhone 15 Pro 系列、iPhone 16 及更新机型，以及符合条件的 iPad 和 Mac。境外购买的支持设备需同时满足设备位置和 Apple 账户地区均在中国大陆。",
+          "sources": [
+            {
+              "label": "Apple 中国官方支持",
+              "url": "https://support.apple.com/zh-cn/127035"
+            },
+            {
+              "label": "Apple 27.3 发布公告",
+              "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-agent-team-scaling",
+          "date": "2026-12-15",
+          "tags": [
+            "研究",
+            "Agent",
+            "并发"
+          ],
+          "status": "研究报告已发布",
+          "title": "Anthropic 公布多 Agent 团队的内部并发与协作数据",
+          "summary": "Anthropic Institute 报告称，截至 10 月，其使用最广泛的内部平台约有 4.3 万个 Agent 同时运行，约四分之三的 Agent 在至少 10 个成员的团队中工作。受控测试显示，更大团队往往更早达到指定表现，小团队在有充足时间时也能达到类似表现。",
+          "impact": "评估多 Agent 系统时，可以同时看达到同等结果所需的时间、计算量和协调开销。报告中的并发数字来自 Anthropic 的单个内部平台。",
+          "metric": {
+            "value": "约 4.3 万",
+            "label": "同时运行的 Agent",
+            "note": "Anthropic 最常用内部平台，2026 年 10 月"
+          },
+          "sources": [
+            {
+              "label": "Anthropic Institute 原始报告",
+              "url": "https://www.anthropic.com/institute/scaling-agents"
+            }
+          ]
+        },
+        {
+          "id": "korea-ai-for-all-live",
+          "date": "2026-12-14",
+          "tags": [
+            "行业",
+            "AI 产品",
+            "Agent"
+          ],
+          "status": "韩国正式开放，免订阅费",
+          "title": "韩国免费全民 AI 服务从演示转入正式开放",
+          "summary": "韩国的「AI for All」于当地 12 月 15 日 10:00（美西 12 月 14 日 17:00）正式开放。SK Telecom、Kakao 和 KT 的服务通过应用、网页、电话、短信、KakaoTalk 或电视等渠道提供。",
+          "impact": "用户可从已经熟悉的渠道试用 KTX 查询与订票、公共设施预约等功能。韩国也同期启动面向公众的体验反馈计划。",
+          "sources": [
+            {
+              "label": "韩国政府上线公告",
+              "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148977972"
+            },
+            {
+              "label": "官方服务入口",
+              "url": "https://ai4all.go.kr/"
+            }
+          ]
+        },
+        {
+          "id": "comfyui-049-spark-attention",
+          "date": "2026-12-14",
+          "tags": [
+            "生成视频",
+            "自部署",
+            "GPU"
+          ],
+          "status": "稳定版已发布",
+          "title": "ComfyUI 将 Spark Attention 扩展至 NVIDIA 20 和 16 系列",
+          "summary": "ComfyUI 0.49.0 在美西 12 月 14 日发布。新版将 Spark Attention 的硬件支持扩展至 NVIDIA 20 和 16 系列，并为 Flux、Qwen Image 等模型新增生成无缝纹理的节点。",
+          "impact": "使用旧显卡的用户可在视频工作流里用 Model Sparse Attention 节点测试加速。维护者提示稀疏注意力会牺牲部分画质，速度收益需按工作流实测。",
+          "sources": [
+            {
+              "label": "ComfyUI 官方发布记录",
+              "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-eval-builder",
+          "date": "2026-12-14",
+          "tags": [
+            "开发工具",
+            "代码审查",
+            "Agent"
+          ],
+          "status": "稳定版已发布，评估功能 Beta",
+          "title": "Claude Code 新增基于历史 PR 的代码审查评估",
+          "summary": "Claude Code 2.1.347 提供 /eval-builder 测试版，付费 Claude 计划可用。它在过去的拉取请求上测试 /code-review，并评估修改 REVIEW.md 对审查结果的影响。",
+          "impact": "团队可以用历史变更比较审查规则，并在应用新规则前查看实际反馈。",
+          "sources": [
+            {
+              "label": "Claude Code 官方发布记录",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-web-shell-monitor",
+          "date": "2026-12-15",
+          "tags": [
+            "Agent",
+            "开发工具",
+            "并发"
+          ],
+          "status": "稳定版已发布",
+          "title": "Qwen Code 为并行 Agent 会话新增监控和事件收件箱",
+          "summary": "Qwen Code 0.30.1 加入 Web Shell 并行会话监控和子会话 Git worktree 的 PR 关联。随后发布的 0.30.2 加入事件收件箱，集中显示审批、失败和告警，并能直接打开相关会话。",
+          "impact": "上一期记录了工作区会话上限提升。这次发布提供了同时跟进多条任务、定位异常和处理审批的界面。",
+          "sources": [
+            {
+              "label": "Qwen Code 0.30.1 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1"
+            },
+            {
+              "label": "Qwen Code 0.30.2 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "cutoff": "2026-12-14T16:30:00Z",
       "intro": "截至美西 12 月 14 日 08:30。DeepSeek 把新版 Flash 推向网页、App 和 API，韩国政府公布免费 AI 服务的使用入口，Qwen Code 提高了工作区默认活跃会话上限。",
