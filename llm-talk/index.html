@@ -343,7 +343,7 @@ maxF=Math.max(0,...$$('[data-f]',stage).map(e=>+e.dataset.f));if(s.i)s.i(stage);
 $('#chap').textContent='　/　'+CH[s.c];$('#bar i').style.width=(cur/(S.length-1)*100)+'%';$('#pn').textContent=(cur+1)+' / '+S.length;
 $('#dots').innerHTML=S.map((x,i)=>`<i class="${i==cur?'on':''}${i&&x.c!=S[i-1].c?' c':''}" data-i="${i}" title="${CH[x.c]}"></i>`).join('');
 $$('#dots i').forEach(d=>d.onclick=()=>go(+d.dataset.i));if(location.hash!='#'+(cur+1))history.replaceState(null,'','#'+(cur+1))}
-function go(n){cur=Math.max(0,Math.min(S.length-1,n));render()}
+function go(n){n=Math.floor(+n);if(!(n>=0))n=0;cur=Math.min(S.length-1,n);render()}
 function advance(){const b=$$('.adv',stage).find(x=>!x.disabled);if(b){b.click();return}if(step<maxF){step++;frag();return}if(cur<S.length-1)go(cur+1)}
 function back(){if(step>0&&maxF&&!$('.adv',stage)){step--;frag();return}go(cur-1)}
 function overlay(html){$('#box').innerHTML=html+'<p style="text-align:right;margin:.6em 0 0"><button class="btn" id="oc">关闭</button></p>';$('#ov').hidden=false;$('#oc').onclick=closeOv}
@@ -359,7 +359,7 @@ $('#prev').onclick=()=>go(cur-1);$('#next').onclick=advance;
 $('#ov').onclick=e=>{if(e.target.id=='ov')closeOv()};
 let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
-window.addEventListener('hashchange',()=>{const n=+location.hash.slice(1)-1;if(n>=0&&n<S.length&&n!=cur)go(n)});
+window.addEventListener('hashchange',()=>{const n=Math.floor(+location.hash.slice(1))-1;if(n>=0&&n<S.length&&n!=cur)go(n)});
 go(Math.max(0,(+location.hash.slice(1)||1)-1));
 </script>
 </body>
