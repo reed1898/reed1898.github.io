@@ -5,8 +5,71 @@
 @media(max-width:820px){.mobile{display:block}.hero,.foot{display:block}.hero .actions{margin-top:1em}.brand{font-size:16px}.brand svg{width:27px}header{gap:6px;height:56px}nav{display:none}.flex{gap:.55em}.keys{display:none}section,#atlas{padding:36px 0}.cols,.duo,.trio,.trace{grid-template-columns:1fr;gap:1em}.trace p:last-child{padding:0;border:0}.qr{width:190px}.qrbox{margin:1em auto}.org{grid-template-columns:repeat(2,1fr)}.org:before,.org div:before,.boss:after{display:none}.path{grid-template-columns:1fr;margin:1em 0}.path button{grid-template-columns:6.4em 1fr;border:0;border-left:2px solid #395661;padding:.58em .85em;align-items:center}.path button:before{top:1.2em;left:-6px}.path .lit{border-color:var(--mint)}.path b{font-size:1em}.panel{padding:1em}.listline{grid-template-columns:1fr 1.5fr;gap:.2em}.listline span:last-child{grid-column:1/-1}.rail{display:block}.rail span{padding:.5em .2em;font-size:14px}.row{gap:.5em}.row b{min-width:4em}.lead{font-size:1.1em}.split{flex-wrap:wrap}.stage{padding:.9em}.trace{min-height:0}.map{margin-top:0}.block{margin-top:1.6em}.hero small{margin-bottom:.6em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<body><header><a class="brand" href="#atlas"><svg viewBox="0 0 36 36"><path d="M2 23Q8 8 17 18T34 13M2 17Q8 2 17 12T34 7M2 29Q8 14 17 24T34 19" stroke-width="2.7"/></svg>Rain</a><nav id="nav"></nav><div id="tools" class="flex"></div></header>
-<main><section id="atlas" class="mast"><div class="flex hero"><div><small>HUMAN × AI　 /　 人机交互</small><h1>LLM 交互的进化<em>.</em></h1><p class="lead">从与 AI 聊天，到拥有一支 AI 团队</p></div><div class="actions"><button class="pill" onclick="vote()">开场投票 ↗</button><a class="outline" href="#questions">五个问题 ↓</a></div></div>
+<style>html{--mint:#394edb;--bg:#fbfcff;--gray:#516181;--line:#dce3f0;--ink:#172442;color:var(--ink);background:var(--bg)}
+body{background:linear-gradient(177deg,#f0f6ff 0%,#fff 910px,#f9fbff 1700px,#fff 3000px);font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+header{background:#ffffffeb;backdrop-filter:blur(14px);border-color:#e2e9f7}header:after{background:linear-gradient(90deg,#526dff,#42cfc1)}
+.brand svg{background:#485efa;color:white;padding:4px;border-radius:10px}
+nav a{padding:.2em .1em;font-weight:500}nav a.on{font-weight:700;border-bottom:2px solid}
+p,.hint,.keys,.dim,.notice,.ruler,.listline span:last-child,.path span,.stage span{color:#52617d}
+small,.cap{font-family:ui-monospace,monospace;font-weight:600}
+h2,h3,h1{color:var(--ink)}
+h1{font-size:clamp(38px,5.3vw,110px);font-weight:800;letter-spacing:-.05em}
+h1 em{color:#475df6}h1 strong{position:relative;isolation:isolate;font-weight:inherit;white-space:nowrap}h1 strong:before{content:"";position:absolute;z-index:-1;bottom:.08em;left:-1%;width:105%;height:.24em;transform:rotate(-3deg);background:#ffe16a;border-radius:60% 20% 50% 30%}
+.mast{background:none}.hero{position:relative;display:block;isolation:isolate}.hero small{display:flex;align-items:center;gap:.8em;letter-spacing:.13em}.hero small:before{content:'';height:3px;background:#536aff;width:35px}.hero .actions{margin-top:1.2em}.lead{color:#455373;font-weight:500}.hero .flight{position:absolute;right:0;top:-9%;width:48%;height:125%;z-index:-1;pointer-events:none;stroke:none;overflow:visible}
+.pill,.outline,.chip{border:1px solid #c7d3e6;background:white;color:#39496b;font-weight:550;transition:background .2s,transform .2s,box-shadow .2s}
+.pill{color:white!important;background:#455af2;border-color:#455af2;box-shadow:0 5px 12px #445bfe26}
+.pill:hover{background:#283fd5;transform:translateY(-2px)}.outline:hover,.job:hover,.chip:hover{border-color:#889dfa!important;box-shadow:0 3px 10px #4b66ff14}
+#tools .chip{background:#eef1ff;border:0;color:#354ac9}
+button:focus-visible,a:focus-visible{outline:3px solid #6f80ef}
+.map{--ht:clamp(128px,10vw,215px);margin-top:.4em;min-width:880px}
+.map>svg{height:var(--ht)}.stage{margin-top:var(--ht);border:none!important;padding:.75em .55em .9em;justify-items:center;text-align:center;gap:.15em;border-radius:15px 15px 0 0;transition:background .2s}
+.stage.on,.stage:hover{background:linear-gradient(180deg,var(--tint),transparent);color:var(--accent)}
+.stage:after{display:none}.stage:before{height:calc(var(--ht)*var(--y));border-color:#bfcbe4}.stage small{color:var(--accent)}.stage b{color:#202e4e;letter-spacing:-.03em;line-height:1.45}
+.stage .badge{position:absolute;left:50%;top:calc(-1 * var(--ht)*var(--y));transform:translate(-50%,-50%);width:clamp(56px,4.7vw,100px);height:clamp(56px,4.7vw,100px);background:var(--tint);border:4px solid white;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 12px #2344801a;transition:transform .22s}
+.stage.on .badge{box-shadow:0 0 0 2px var(--accent),0 6px 18px #23448020}
+.stage:hover .badge{transform:translate(-50%,-55%) rotate(-7deg)}
+.stage .badge svg{position:static;height:65%;width:65%;color:var(--accent);stroke-width:1.9}
+.stage:nth-of-type(1),#manage,.org div:nth-child(1),#index a:nth-child(1){--accent:#3852dc;--tint:#e1eaff}
+.stage:nth-of-type(2),#interaction,.org div:nth-child(2),#index a:nth-child(2){--accent:#087960;--tint:#cbf7e8}
+.stage:nth-of-type(3),#switching,.org div:nth-child(3),#index a:nth-child(3){--accent:#95530b;--tint:#ffedb8}
+.stage:nth-of-type(4),#always,.org div:nth-child(4),#index a:nth-child(4){--accent:#743bc4;--tint:#ede3ff}
+.stage:nth-of-type(5),#collab,.org div:nth-child(5),#index a:nth-child(5){--accent:#bf3b47;--tint:#ffe0df}
+.trace,.panel,.tip{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 24px #1b4b8d09}
+.trace{min-height:6em;padding:1.05em 1.45em;gap:1.25em;grid-template-columns:1.22fr 2.35fr 2.1fr}.trace h3{font-size:1.21em}.trace p:last-child{border-color:#d7e1f2;padding-left:1.3em}.trace p{color:#35435e}
+section{border-color:var(--line);padding:4.5vw 0}
+section>small,.block>small,#lines>small,.foot small{border-radius:8px;display:inline-block;padding:.35em .8em;color:var(--accent,#344dce);background:var(--tint,#e8eeff);letter-spacing:.04em}
+section h2{margin-top:.55em}.listline,.row{padding:.9em .65em}
+#threads,#mobilehistory{margin-top:1em}
+.listline:nth-child(odd){background:#f0f5fd;border-radius:10px}.listline{border:0}.listline span:nth-child(2){color:#2b4585;font-weight:550}
+.trio>div,.bar{background:#eef3ff;border:none;padding:1.3em;border-radius:18px;height:100%}.trio>div:nth-child(2){background:#e6f9f4}.trio>div:nth-child(2) small{color:#087960}.trio>div:nth-child(3){background:#fff3d5}.trio>div:nth-child(3) small{color:#94560d}.trio p:last-child,.bar p:last-child{margin-bottom:0}
+.row.on,#index .row:hover{background:#edf3ff}.row.on{border-radius:10px}
+#index a small{background:var(--tint);color:var(--accent);border-radius:50%;display:grid;place-items:center;min-width:2.8em;height:2.8em}#index .keys{font-size:.9em;color:var(--accent)}#index .row:hover{border-radius:14px}
+.job{background:white;border:1px solid #d6e1ee;color:#273a55;border-radius:11px}
+.chip.on,.job.on{background:#435bf0;color:white!important;border-color:#435bf0}
+.org b{background:var(--tint);color:var(--accent);border-radius:12px;margin-bottom:.15em}
+.org div:before,.org:before{border-color:#b9cbe2}.boss:after{background:#b9cbe2}
+.path button{border-color:#d9e1f6;padding:.9em .75em}.path button:before{background:#b8c8e7}.path .lit:before{background:#5165ea}.path .lit{border-color:#5165ea}.path .on,.path button:hover{background:linear-gradient(#e7edff,transparent)}
+.rail span,.rail span.active{background:#ecf1fb;border-radius:9px}.rail span.active{background:#ccf5e7;color:#046452}
+.sep{border-color:#cad7e8}dialog{background:white;border-color:#d6dfea;box-shadow:0 20px 70px #17316f33;color:var(--ink);border-radius:22px}dialog::backdrop{background:#20345866}
+.twins div{border-color:#d9e1f5;border-radius:12px}#team{border-radius:14px}.qr{border:1px solid #d2def4;border-radius:18px}
+.foot{background:linear-gradient(130deg,#e8eeff,#dcfbf5);padding:3vw 6vw;border-radius:26px;margin:2em 0}
+@media(max-width:820px){.hero .flight{width:36%;height:86%;top:26%;right:-2%}.hero .lead{font-size:1em}.hero h1{font-size:clamp(32px,7.7vw,50px)}.hero .actions{font-size:14px;gap:.45em}.hero .actions>*{padding:.55em .8em}.map{min-width:820px}.trace{grid-template-columns:1fr;gap:.6em}.trace p:last-child{padding:0}.stage .badge{width:52px;height:52px}.mast .stage b{font-size:16px}.stage{padding:.7em .3em}.foot{padding:1.3em}.path button:before{top:1.4em}.path button{padding:.75em}.hero small{font-size:12px}.org .job{padding:.45em .2em}header{padding:0 2vw}.row{padding:.8em .1em}}
+@media(max-width:530px){.hero .flight{top:45%;height:63%;right:-3%;width:35%}.hero .actions{gap:.4em}.hero .actions>*{padding:.52em .68em}.brand{gap:5px}}
+button,a{transition:color .16s,background-color .16s}
+.map .stage .badge{transform:translate(-50%,-50%)}.stage .badge svg{inset:auto;left:auto;top:auto}
+#nav a{white-space:nowrap}.stage .badge{pointer-events:auto;cursor:pointer}
+@media(max-width:350px){#tools{gap:3px}.brand svg{display:none}}
+</style><body><header><a class="brand" href="#atlas"><svg viewBox="0 0 36 36"><path d="M2 23Q8 8 17 18T34 13M2 17Q8 2 17 12T34 7M2 29Q8 14 17 24T34 19" stroke-width="2.7"/></svg>Rain</a><nav id="nav"></nav><div id="tools" class="flex"></div></header>
+<main><section id="atlas" class="mast"><div class="flex hero"><div><small>HUMAN × AI　 /　 人机交互</small><svg class="flight" viewBox="0 0 550 270" aria-hidden="true">
+<defs><g id="sun"><path d="M0 -15 Q2 -2 14 0 Q2 2 0 15 Q-2 2 -14 0 Q-2 -2 0 -15Z"/></g></defs>
+<ellipse cx="334" cy="151" rx="161" ry="86" fill="#e4ecff" transform="rotate(-20 334 151)"/>
+<path d="M25 220C126 256 258 145 191 128C117 108 172 268 347 143" stroke="#5874fb" stroke-width="2.6" stroke-dasharray="6 9" fill="none"/>
+<g transform="rotate(-6 360 135)"><path d="M235 87L496 37L341 134Z" fill="#788bff"/><path d="M341 134L496 37L315 114L311 187Z" fill="#2b42b9"/><path d="M311 187L344 131L382 151Z" fill="#8eabff"/><path d="M337 133L496 37L425 198Z" fill="#4660f4"/><path d="M235 87L496 37L315 114Z" fill="#96adff"/><path d="M315 114L496 37L337 133L311 187Z" fill="#3248c3"/><path d="M496 37L337 133" stroke="#fff" stroke-width="2"/></g>
+<use href="#sun" transform="translate(197 59) scale(1.35)" fill="#ffbb2e"/><use href="#sun" transform="translate(501 148) scale(.88)" fill="#fa737d"/><use href="#sun" transform="translate(285 222) scale(.73)" fill="#4568eb"/>
+<circle cx="223" cy="187" r="5" fill="#ffac26"/><circle cx="141" cy="84" r="7" fill="#4cdbc0"/><circle cx="378" cy="35" r="4" fill="#ff7971"/>
+<path d="M100 163l11 -13m354 36 17 10m-30 1 8 16M243 46l20 5" stroke="#47c3a9" stroke-width="5"/>
+</svg>
+<h1><em>LLM</em> 交互的<strong>进化</strong><em>.</em></h1><p class="lead">从与 AI 聊天，到拥有一支 AI 团队</p></div><div class="actions"><button class="pill" onclick="vote()">开场投票 ↗</button><a class="outline" href="#questions">五个问题 ↓</a></div></div>
 <div class="wide"><div id="map" class="map"></div></div><div class="mobile hint">左右滑动时间线，点选阶段 ↓</div><div id="trace" class="trace"></div>
 <div class="split ruler"><span class="hint">点选阶段，看同一场演讲怎样从想法变成网页。按交互体验排列，产品能力会重叠。</span><span class="keys">← → 跳转　空格 推进　F 全屏</span></div>
 <div class="block" id="lines"><small>五条演化主线　/　横向看变化</small><div id="threads"></div>
@@ -51,7 +114,7 @@ const bots=[
 [['RainMacBook','哪台机器负责协调？','处理 Mac 本地工作，跟进跨设备交接。'],['ReedWin','数据只在 Windows 上怎么办？','负责这台 Windows 电脑上的本地任务。'],['HaozhiWin','如何区分工作站？','对接另一台 Windows 工作环境。'],['Linux','如何找到 Linux 资源？','查找资源并协助排查系统问题。'],['AgentHub','远程设备如何登记？','整理网络、机器与运维资料。']]]
 const flat=bots.flat()
 function show(t,b){box.innerHTML='<div class="flex pin"><h3>'+t+'</h3>'+circle('关闭','box.close()')+'</div>'+b;if(!box.open)box.showModal();box.scrollTop=0}
-function team(){show('我的 AI 团队','<img id="team" alt="五个岗位组织图"><a download="我的AI团队.png" class="mint" id="save">保存团队图 ↓</a>');let c=document.createElement('canvas');c.width=1600;c.height=900;let d=c.getContext('2d');d.fillStyle='#07141a';d.fillRect(0,0,1600,900);d.fillStyle='#73f4ce';d.textAlign='center';d.font='36px sans-serif';d.fillText('LLM 交互的进化    /    RAIN',800,105);d.font='bold 80px sans-serif';d.fillStyle='#fff';d.fillText('我的 AI 团队',800,245);d.font='48px sans-serif';d.fillText('我',800,405);d.strokeStyle='#73f4ce';d.lineWidth=4;d.beginPath();d.moveTo(800,430);d.lineTo(800,500);d.moveTo(200,500);d.lineTo(1400,500);[...jobs].forEach((i,j)=>{let x=200+j*300;d.moveTo(x,500);d.lineTo(x,580);d.fillStyle='#134339';d.fillRect(x-143,580,286,116);d.font='38px sans-serif';d.fillStyle='#fff';d.fillText(roles[i],x,650)});d.stroke();d.font='34px sans-serif';d.fillText('明天，我想交给他们的第一件事是什么？',800,810);$('team').src=$('save').href=c.toDataURL()}
+function team(){show('我的 AI 团队','<img id="team" alt="五个岗位组织图"><a download="我的AI团队.png" class="mint" id="save">保存团队图 ↓</a>');let c=document.createElement('canvas');c.width=1600;c.height=900;let d=c.getContext('2d');d.fillStyle='#f3f6ff';d.fillRect(0,0,1600,900);d.fillStyle='#4254d6';d.textAlign='center';d.font='36px sans-serif';d.fillText('LLM 交互的进化    /    RAIN',800,105);d.font='bold 80px sans-serif';d.fillStyle='#19264b';d.fillText('我的 AI 团队',800,245);d.font='48px sans-serif';d.fillText('我',800,405);d.strokeStyle='#4254d6';d.lineWidth=4;d.beginPath();d.moveTo(800,430);d.lineTo(800,500);d.moveTo(200,500);d.lineTo(1400,500);[...jobs].forEach((i,j)=>{let x=200+j*300;d.moveTo(x,500);d.lineTo(x,580);d.fillStyle='#d9e5ff';d.fillRect(x-143,580,286,116);d.font='38px sans-serif';d.fillStyle='#19264b';d.fillText(roles[i],x,650)});d.stroke();d.font='34px sans-serif';d.fillText('明天，我想交给他们的第一件事是什么？',800,810);$('team').src=$('save').href=c.toDataURL()}
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('全屏','<p>此浏览器限制全屏。请使用浏览器自带的全屏功能。</p>')}}
 const $=s=>document.getElementById(s),box=$('box'),pad=n=>String(n).padStart(2,'0'),jobs=new Set,chosen=new Set
 const groups=['产品技术','内容创作','投资研究','个人助理','设备环境']
@@ -67,13 +130,9 @@ const stages=[
 let phase=0
 function atlas(i,scroll=false){
 phase=i
-const a=stages[i],ys=[.17,.27,.45,.65,.88]
-let curves=''
-for(let k=-26;k<=26;k++){
-const path=Array.from({length:161},(_,j)=>{let u=j/160,z=u*5-.5,q=Math.max(0,Math.min(3,Math.floor(z))),v=z-q,h=ys[q]+v*(ys[q+1]-ys[q]),y=100-h*100+Math.sin(Math.PI*z)*k*(.2+.88*u)+Math.sin(Math.PI*z)*Math.sin(k/13)*u*5;return (j?'L':'M')+(u*1000).toFixed(1)+' '+y.toFixed(2)}).join('')
-curves+='<path d="'+path+'" opacity="'+(k===0?1:.19+.26*Math.cos(k/16))+'" stroke-width="'+(k===0?1.6:.48)+'" vector-effect="non-scaling-stroke"/>'
-}
-$('map').innerHTML='<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a"><stop stop-color="#6799ff"/><stop offset=".52" stop-color="#2dd4e9"/><stop offset="1" stop-color="#71f5cd"/></linearGradient></defs><g stroke="url(#a)">'+curves+'</g></svg>'+stages.map((x,j)=>'<button onclick="atlas('+j+')" class="stage '+(i===j?'on':'')+'" style="--y:'+ys[j]+'"><small>'+pad(j+1)+'　'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')
+const a=stages[i],ys=[.26,.37,.49,.61,.74]
+const mark=['M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M7 9v1m10-1v1m-8 3q3 3 6 0','M2 8V5h7l3 3h10v12H2zM2 10h20M10 15h4m-2-2v4','M3 3h18v18H3zM3 8h18M7 5.6h.5M7 12l3 2.5L7 17m6 0h4','M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M11 19h2m-2-14h2M2 8q-2 4 0 8m20-8q2 4 0 8','M12 4a3 3 0 1 0 .01 0M6 20v-2a6 6 0 0 1 12 0v2zM5 6a2.5 2.5 0 0 0 0 5m14-5a2.5 2.5 0 0 1 0 5M5 14q-4 0-4 5h2m16-5q4 0 4 5h-2']
+$('map').innerHTML='<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84Q50 80 100 74C185 64 216 73 300 63S421 61 500 51S621 49 700 39S820 36 900 26Q964 16 1000 17" stroke="#99addf" stroke-width="2" stroke-dasharray="4 7" vector-effect="non-scaling-stroke"/></svg>'+stages.map((x,j)=>'<button onclick="atlas('+j+')" class="stage '+(i===j?'on':'')+'" style="--y:'+ys[j]+'"><span class="badge"><svg viewBox="0 0 24 24"><path d="'+mark[j]+'"/></svg></span><small>'+pad(j+1)+'　'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')
 $('trace').innerHTML='<h3>'+a[3]+'</h3><p>'+a[4]+'</p><p><em>'+(i===4?'接下来':'下一步')+'　</em>'+a[5]+'</p>'
 if(scroll)$('map').parentNode.scrollLeft=$('map').children[i+1].offsetLeft
 }
