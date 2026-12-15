@@ -303,7 +303,7 @@ h:()=>`<div class="kick">第六幕 · 现场案例</div><h2>你正在看的<span
 <div class="card" data-f="1"><h3>我没做什么</h3><div class="sm mu">没写代码，没打开编辑器，没登录服务器，没在 Bot 之间传话。</div></div>
 <div class="card hot" data-f="1"><h3>哪里用到了五个解法</h3><div class="sm mu">岗位分明（管理）· Bot 交接（协作）· 不同机器和模型（切换）· 消息派活（在线）· 对话直通施工（脱节）。</div></div></div>`,
 i:el=>{let k=0;const draw=()=>{$$('#fw .node').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i<=k);n.classList.toggle('cur',i==k)});$('#fn').disabled=k>=4;if(k>=4&&step<1){step=1;frag()}};
-$('#fn').onclick=()=>{k++;draw()};$('#fr').onclick=()=>{k=0;draw()};draw()}},
+$('#fn').onclick=()=>{k++;draw()};$('#fr').onclick=()=>{k=0;step=0;frag();draw()};draw()}},
 
 /* 14 人还做什么 */
 {c:7,note:'收束：四条进化线合起来，是人的位置在变——从操作员，到提问者，到委托人，到带团队的人。留给人的三件事恰好是编剧和总编剧的日常：定目标、给资料、做取舍。提醒边界：Agent 会出错，会自信地出错；涉及发布、付款、删除这类不可逆的事，要让它先问你。',
