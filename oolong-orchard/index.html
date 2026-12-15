@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>风起茶山 · 晨雾采茶</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./pieces.js"></script>
+  <script type="module" src="./game.js"></script>
+  <script defer src="./landscape.js"></script>
+</head>
+<body>
+  <canvas id="hills" aria-hidden="true"></canvas>
+  <svg id="ink" width="0" height="0" aria-hidden="true"></svg>
+  <main aria-label="风起茶山">
+    <header>
+      <h1><img src="./title.svg" alt="风起茶山"></h1>
+      <button id="stage" aria-label="关卡地图"></button>
+      <button id="sound" aria-label="静音">
+        <svg viewBox="0 0 32 32">
+          <path d="M4 12H10L17 6V26L10 20H4Z"/><path class="muted" d="M22 13L28 19M22 19L28 13"/><path class="audible" d="M22 12Q26 16 22 20M26 8Q33 16 26 24"/>
+        </svg>
+      </button>
+      <button id="pause" aria-label="暂停">
+        <svg viewBox="0 0 32 32"><path d="M11 7V25M21 7V25" stroke-width="3.6"/></svg>
+      </button>
+    </header>
+    <section class="goals" aria-label="关卡目标和剩余步数"></section>
+    <section class="frame">
+      <div class="grid" role="group" aria-label="八行八列棋盘"></div>
+    </section>
+    <section class="breeze" aria-label="当前风向与剩余换风次数">
+      <svg class="arrow" viewBox="0 0 86 44" aria-hidden="true">
+        <path fill="#116963" d="M0 26C31 24 26 14 62 17L60 5Q79 18 85 22L62 40L63 28C40 20 21 33 0 26"/>
+        <path fill="none" stroke="#308778" stroke-width="2.5" d="M7 20C19 21 41 9 32 4C27 1 22 6 25 9M26 34C38 29 56 29 50 38C48 41 43 40 43 37"/>
+        <path fill="#84a546" d="M37 15Q45 1 59 5Q52 14 37 15"/>
+      </svg>
+      <div class="compass"><strong></strong><small></small></div>
+      <button class="swap">
+        <svg viewBox="0 0 32 32">
+          <path d="M4 15A12 12 0 0 1 26 10M19 11H27V3M28 17A12 12 0 0 1 6 22M13 21H5V29"/>
+        </svg>
+        换风 <span></span>
+      </button>
+    </section>
+    <aside aria-label="特殊棋子图例" role="button" tabindex="0">
+      <div><svg><use href="#wind"/></svg><strong>山风</strong><small>整行或整列</small></div>
+      <div><svg><use href="#fog"/></svg><strong>茶雾</strong><small>周围 3×3</small></div>
+      <div><svg><use href="#bolt"/></svg><strong>春雷</strong><small>清除同类</small></div>
+    </aside>
+    <output aria-live="polite" hidden></output>
+  </main>
+  <dialog aria-labelledby="heading"></dialog>
+</body>
+</html>
