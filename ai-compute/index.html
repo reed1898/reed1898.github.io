@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海外 AI 算力网络方案</title>
+<meta name="description" content="面向 20 人团队与 50 路独立直播的海外 GPU 租用方案：架构、调度、阶段路线图与可调预算。">
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#16202b;--mu:#5b6877;--line:#dfe4ea;--soft:#eef2f6;
+  --ac:#0b6e6e;--ac-soft:#e2f2f1;--warn:#9a5b00;--warn-soft:#fff3dc;--bad:#a3322b;
+  --b1:#1f6feb;--b2:#0b6e6e;--b3:#8250df;--b4:#b35900;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1418;--card:#171e25;--ink:#e6ebf0;--mu:#9aa7b4;--line:#2a343f;--soft:#1e2730;
+  --ac:#4fc3c0;--ac-soft:#12302f;--warn:#f0b955;--warn-soft:#33270f;--bad:#ff8b82;
+  --b1:#6ea8ff;--b2:#4fc3c0;--b3:#b596ff;--b4:#f0a15a;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1418;--card:#171e25;--ink:#e6ebf0;--mu:#9aa7b4;--line:#2a343f;--soft:#1e2730;
+  --ac:#4fc3c0;--ac-soft:#12302f;--warn:#f0b955;--warn-soft:#33270f;--bad:#ff8b82;
+  --b1:#6ea8ff;--b2:#4fc3c0;--b3:#b596ff;--b4:#f0a15a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--ac)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{padding:44px 0 26px;border-bottom:1px solid var(--line);background:var(--card)}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--ac);font-weight:600;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mu);max-width:46em;margin:0 0 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mu)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;padding-top:28px;padding-bottom:60px}
+nav.toc{position:sticky;top:16px;font-size:14px}
+nav.toc h2{font-size:12px;letter-spacing:.12em;color:var(--mu);margin:0 0 8px;font-weight:600}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc a{display:block;padding:5px 12px;color:var(--mu);text-decoration:none;margin-left:-2px;border-left:2px solid transparent}
+nav.toc a:hover,nav.toc a.on{color:var(--ink);border-left-color:var(--ac)}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 20px}
+section>h2{font-size:23px;line-height:1.3;margin:0 0 6px}
+section>h2 small{font-size:13px;color:var(--ac);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+.mu{color:var(--mu)}.sm{font-size:14px}
+ul.tight{margin:6px 0;padding-left:1.2em}
+ul.tight li{margin:3px 0}
+.note{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:15px}
+.note b{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.box h4{margin:0 0 4px;font-size:15px}
+.box p{margin:4px 0;font-size:14.5px;color:var(--mu)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--ac-soft);color:var(--ac);font-weight:600;margin-right:4px}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.arch{min-width:640px;width:100%;height:auto;display:block}
+.arch text{font-family:inherit;fill:var(--ink)}
+.arch .t{font-size:15px;font-weight:600}.arch .s{font-size:12.5px;fill:var(--mu)}
+.arch .lay{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.arch .hl{fill:var(--ac-soft);stroke:var(--ac);stroke-width:1.5}
+.arch .side{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.arch .arrow{stroke:var(--mu);stroke-width:1.6;fill:none}
+.road{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.road:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.road li{position:relative;padding:0 0 18px 54px}
+.road .dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--card);font-weight:700;font-size:14px;display:grid;place-items:center}
+.road h3{margin:4px 0 2px}
+.road .acc{font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:6px}
+.road .acc b{color:var(--ac)}
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:0 0 12px;min-width:0}
+legend{font-weight:600;font-size:14.5px;padding:0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.row label small{display:block;color:var(--mu);font-size:12.5px;line-height:1.35}
+input[type=number]{width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);text-align:right}
+input[type=number]:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:4px 0 8px}
+.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--ac)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button.on{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:600}
+.out{position:sticky;top:16px;align-self:start;border:1px solid var(--ac);border-radius:12px;padding:16px;background:var(--ac-soft)}
+.out h3{margin:0 0 8px;font-size:15px}
+.out dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14.5px}
+.out dt{color:var(--mu)}.out dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.out .big{margin-top:12px;padding-top:12px;border-top:1px solid var(--ac)}
+.out .big b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.out .big span{font-size:14.5px;color:var(--mu)}
+.src{list-style:none;padding:0;margin:10px 0 0}
+.src li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.src li:last-child{border:0}
+footer{color:var(--mu);font-size:13px;padding:0 0 40px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}
+  nav.toc{position:static;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  nav.toc ol{border:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+  nav.toc a{border:1px solid var(--line);border-radius:99px;padding:3px 11px;margin:0}
+  nav.toc a.on{border-color:var(--ac)}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .out{position:static}
+  section{padding:18px 16px 16px}
+  header.top{padding:28px 0 20px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--mu:#444;--line:#bbb;--soft:#f2f2f2;--ac:#064;--ac-soft:#f2f7f6;--warn-soft:#faf3e3}
+  body{font-size:11.5pt}
+  nav.toc,.btns,.noprint{display:none!important}
+  .layout{display:block;padding:0}
+  section{border:0;border-top:1px solid #999;border-radius:0;padding:14pt 0;margin:0;break-inside:auto}
+  h2,h3,.road li,.box,fieldset,.out,tr{break-inside:avoid}
+  .scroll{overflow:visible}.arch{min-width:0}
+  .calc{grid-template-columns:1fr 1fr}.out{position:static}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;color:#444}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="kicker">技术方案 · 价格基准日 2026-12-16</p>
+  <h1>海外 AI 算力网络方案</h1>
+  <p class="lede">为 20 人团队的日常生成任务和 50 路独立直播搭一套只租不买的海外 GPU 网络：少量常驻机器保证随时可用，其余按需弹性租用，用一个开源控制面统一调度多家云。</p>
+  <ul class="facts">
+    <li><b>20 人</b><span>团队同时使用</span></li>
+    <li><b>50 路</b><span>独立直播峰值</span></li>
+    <li><b>1000 路小时</b><span>每日直播时长</span></li>
+    <li><b>常驻 + 弹性</b><span>只租海外 GPU</span></li>
+  </ul>
+</div></header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#scope">1 目标与边界</a></li>
+    <li><a href="#arch">2 总体架构</a></li>
+    <li><a href="#load">3 工作负载</a></li>
+    <li><a href="#sched">4 调度要点</a></li>
+    <li><a href="#road">5 阶段路线图</a></li>
+    <li><a href="#budget">6 预算</a></li>
+    <li><a href="#calc">7 预算计算器</a></li>
+    <li><a href="#open">8 未确认事项</a></li>
+    <li><a href="#src">9 来源</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="scope">
+  <h2><small>01</small>目标与边界</h2>
+  <p>这份方案回答三个问题：机器从哪里租、怎么统一调度、分几步上线和各花多少钱。</p>
+  <div class="grid2">
+    <div class="box"><h4>要做到的</h4>
+      <ul class="tight sm">
+        <li>20 人团队随时能跑大模型对话、出图出视频、语音合成与识别。</li>
+        <li>50 路直播各自独立，互不抢占，每日合计 1000 路小时。</li>
+        <li>常驻机器保底，高峰和批处理用弹性机器，闲时自动释放。</li>
+        <li>每个人、每个业务的用量和成本都能查到。</li>
+      </ul></div>
+    <div class="box"><h4>不在范围内的</h4>
+      <ul class="tight sm">
+        <li>不采购硬件，不自建机房，只租海外 GPU。</li>
+        <li>Vidu 只按外部 API 调用，私有化部署尚未确认，不计入本方案的算力。</li>
+        <li>本页只是方案，不代表已开通任何算力。</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="arch">
+  <h2><small>02</small>总体架构</h2>
+  <p>自上而下五层。应用不直接碰云厂商，所有请求经统一入口鉴权和记账，再由调度层决定落到哪一类机器。</p>
+  <div class="scroll">
+  <svg class="arch" viewBox="0 0 980 640" role="img" aria-labelledby="archT archD">
+    <title id="archT">算力网络分层架构图</title>
+    <desc id="archD">应用层、统一 API 层、业务队列与会话调度层、dstack 控制面，以及四类算力后端和三项公共支撑。</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mu)"/></marker></defs>
+
+    <rect class="lay" x="20" y="16" width="700" height="78" rx="10"/>
+    <text class="t" x="40" y="46">应用</text>
+    <text class="s" x="40" y="70">对话与写作 · 图片视频生成 · 语音合成与识别 · 直播间</text>
+
+    <path class="arrow" d="M370 94V118" marker-end="url(#ah)"/>
+    <rect class="lay" x="20" y="120" width="700" height="78" rx="10"/>
+    <text class="t" x="40" y="150">统一 API</text>
+    <text class="s" x="40" y="174">身份与权限 · 配额 · 按人按业务记成本</text>
+
+    <path class="arrow" d="M370 198V222" marker-end="url(#ah)"/>
+    <rect class="lay" x="20" y="224" width="700" height="78" rx="10"/>
+    <text class="t" x="40" y="254">业务队列与会话调度</text>
+    <text class="s" x="40" y="278">批处理排队 · 直播会话绑定 · 预热 · 排空 · 故障恢复</text>
+
+    <path class="arrow" d="M370 302V326" marker-end="url(#ah)"/>
+    <rect class="hl" x="20" y="328" width="700" height="78" rx="10"/>
+    <text class="t" x="40" y="358">dstack Server + PostgreSQL</text>
+    <text class="s" x="40" y="382">控制面：Fleet 管机器，Service 管副本，统一对接多家云</text>
+
+    <path class="arrow" d="M107 406V440" marker-end="url(#ah)"/>
+    <path class="arrow" d="M282 406V440" marker-end="url(#ah)"/>
+    <path class="arrow" d="M457 406V440" marker-end="url(#ah)"/>
+    <path class="arrow" d="M632 406V440" marker-end="url(#ah)"/>
+
+    <rect class="lay" x="20" y="442" width="165" height="104" rx="10"/>
+    <text class="t" x="34" y="470">Nebius VM</text>
+    <text class="s" x="34" y="492">固定池</text>
+    <text class="s" x="34" y="512">常驻，保在线服务</text>
+    <text class="s" x="34" y="532">和直播</text>
+
+    <rect class="lay" x="198" y="442" width="165" height="104" rx="10"/>
+    <text class="t" x="212" y="470">Nebius Spot</text>
+    <text class="s" x="212" y="492">批处理</text>
+    <text class="s" x="212" y="512">可被回收，跑可</text>
+    <text class="s" x="212" y="532">重试的任务</text>
+
+    <rect class="lay" x="376" y="442" width="165" height="104" rx="10"/>
+    <text class="t" x="390" y="470">RunPod</text>
+    <text class="s" x="390" y="492">Secure Cloud</text>
+    <text class="s" x="390" y="512">单任务，临时补量</text>
+    <text class="s" x="390" y="532">和特殊显卡</text>
+
+    <rect class="lay" x="554" y="442" width="166" height="104" rx="10"/>
+    <text class="t" x="568" y="470">SSH 裸机</text>
+    <text class="s" x="568" y="492">已有或长租机器</text>
+    <text class="s" x="568" y="512">通过 SSH 纳入</text>
+    <text class="s" x="568" y="532">同一控制面</text>
+
+    <text class="s" x="20" y="576">▲ 四类算力后端，由同一控制面调度</text>
+
+    <rect class="side" x="752" y="16" width="208" height="180" rx="10"/>
+    <text class="t" x="770" y="46">存储</text>
+    <text class="s" x="770" y="70">S3 区域缓存</text>
+    <text class="s" x="770" y="90">模型权重就近存放</text>
+    <text class="s" x="770" y="118">本机 NVMe</text>
+    <text class="s" x="770" y="138">启动后落盘，二次</text>
+    <text class="s" x="770" y="158">加载不再下载</text>
+
+    <rect class="side" x="752" y="212" width="208" height="150" rx="10"/>
+    <text class="t" x="770" y="242">镜像</text>
+    <text class="s" x="770" y="266">每类负载一套固定</text>
+    <text class="s" x="770" y="286">版本的容器镜像</text>
+    <text class="s" x="770" y="314">驱动、框架、依赖</text>
+    <text class="s" x="770" y="334">随镜像一起发布</text>
+
+    <rect class="side" x="752" y="378" width="208" height="168" rx="10"/>
+    <text class="t" x="770" y="408">监控</text>
+    <text class="s" x="770" y="432">Prometheus</text>
+    <text class="s" x="770" y="456">显卡利用率与显存</text>
+    <text class="s" x="770" y="476">队列长度与等待</text>
+    <text class="s" x="770" y="496">直播在线路数</text>
+    <text class="s" x="770" y="516">每小时花费</text>
+
+    <path class="arrow" d="M720 367H750" stroke-dasharray="5 4"/>
+    <text class="s" x="752" y="576">▲ 公共支撑，所有后端共用</text>
+  </svg>
+  </div>
+  <p class="sm mu">手机上可左右滑动查看架构图。</p>
+  <h3>为什么用 dstack 做控制面</h3>
+  <ul class="tight">
+    <li>开源，同一套配置能对接 Nebius、RunPod 和通过 SSH 接入的机器，换云不用改业务。</li>
+    <li>用 Fleet 描述“要几台什么机器”，用 Service 描述“要几个在线副本”，两件事分开管。</li>
+    <li>生产环境的状态放 PostgreSQL，控制面本身可以重启和迁移。</li>
+  </ul>
+</section>
+
+<section id="load">
+  <h2><small>03</small>工作负载</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>负载</th><th>运行方式</th><th>放在哪</th><th>特点</th></tr></thead>
+    <tbody>
+      <tr><td><b>大模型对话</b></td><td>vLLM，轻量场景用 llama.cpp</td><td>固定池，在线服务</td><td>可按请求量扩缩，多人共用一组副本</td></tr>
+      <tr><td><b>图片与视频</b></td><td>ComfyUI 工作流 + MiniMax H3</td><td>固定池出交互，Spot 跑批量</td><td>单次任务长，可排队，可重试</td></tr>
+      <tr><td><b>语音</b></td><td>TTS 合成与 ASR 识别</td><td>固定池，在线服务</td><td>延迟敏感，占用显存小，可与其他负载合卡</td></tr>
+      <tr><td><b>直播</b></td><td>LiveKit 承载实时音视频</td><td>固定池，按会话占用</td><td>一路直播长时间占住一份算力，不能中途换机</td></tr>
+      <tr><td><b>Vidu</b></td><td>外部 API</td><td>不占本方案算力</td><td><span class="tag w">未确认</span>私有化部署尚未确认</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sched">
+  <h2><small>04</small>调度要点</h2>
+  <p>两个容易混淆的概念决定了直播能不能稳。</p>
+  <div class="grid2">
+    <div class="box"><h4>Fleet 的最小值只保机器</h4>
+      <p>Fleet 设了最小节点数，只说明这些机器一直开着。机器开着不等于模型已经加载好，新任务落上去仍要拉镜像、读权重。</p></div>
+    <div class="box"><h4>Service 的副本才保热</h4>
+      <p>要做到“来了就能用”，得让 Service 保持常驻副本，模型留在显存里。常驻副本数就是真正的保底容量。</p></div>
+  </div>
+  <div class="note"><b>每秒请求数不能衡量直播。</b>一路直播是一个持续几小时的会话，请求数很低但一直占着显卡。按请求数自动扩缩会把正在播的机器当成空闲缩掉。直播要按在线会话数来调度。</div>
+  <h3>直播需要的四个机制</h3>
+  <div class="grid2">
+    <div class="box"><h4>会话绑定</h4><p>一路直播从开播到下播固定在同一个副本上，中途不重新分配。</p></div>
+    <div class="box"><h4>预热</h4><p>开播前提前把模型加载进显存，按排期或在线路数的趋势提前加副本。</p></div>
+    <div class="box"><h4>排空</h4><p>缩容时先停止接新会话，等该副本上的直播全部结束再释放机器。</p></div>
+    <div class="box"><h4>故障恢复</h4><p>副本或机器出问题时，把受影响的直播迁到备用副本并恢复状态，同时告警。</p></div>
+  </div>
+</section>
+
+<section id="road">
+  <h2><small>05</small>阶段路线图</h2>
+  <p>五个阶段，每个阶段有明确的验收条件，过了再进下一步。</p>
+  <ol class="road">
+    <li><span class="dot">P0</span>
+      <h3>三张卡各跑 8 小时 <span class="tag">$48.64</span></h3>
+      <p>RTX PRO 6000、RTX 5090、H100 PCIe 各租 8 小时，把四类负载都跑一遍，拿到真实数据。</p>
+      <div class="acc"><b>验收：</b>每张卡上每类负载的速度、显存占用、冷启动时间有记录；测出单卡能带几路直播；实际账单与 $48.64 对得上。</div></li>
+    <li><span class="dot">P1</span>
+      <h3>控制面与扩缩</h3>
+      <p>部署 dstack Server 和 PostgreSQL，接入 Nebius 与 RunPod，建固定池 Fleet 和第一个 Service。</p>
+      <div class="acc"><b>验收：</b>一条命令能在两家云上拉起和释放机器；Service 能按负载加减副本；控制面重启后状态不丢。</div></li>
+    <li><span class="dot">P2</span>
+      <h3>模型镜像与缓存</h3>
+      <p>每类负载做成固定版本的镜像，模型权重放 S3 区域缓存，机器本地用 NVMe 落盘。</p>
+      <div class="acc"><b>验收：</b>新机器从创建到能服务的时间有基线并达标；同一镜像在不同后端结果一致；二次启动不再重新下载权重。</div></li>
+    <li><span class="dot">P3</span>
+      <h3>团队调度与计费</h3>
+      <p>上线统一 API、权限和配额，业务队列接管批处理，成本按人按业务归集。</p>
+      <div class="acc"><b>验收：</b>20 人同时使用不互相阻塞；每人每业务的用量和花费可查；超配额会被拦住并提示。</div></li>
+    <li><span class="dot">P4</span>
+      <h3>直播分级压测</h3>
+      <p>按 1、4、8、16、32、50 路逐级加压，每级稳定后再升，最后做 72 小时连续压力测试。</p>
+      <div class="acc"><b>验收：</b>每一级的延迟、掉线率、显卡占用有记录；会话绑定、预热、排空、故障恢复各演练通过；50 路连续 72 小时无人工干预。</div></li>
+  </ol>
+</section>
+
+<section id="budget">
+  <h2><small>06</small>预算</h2>
+  <p>价格取 2026-12-16 各家官网的按需价，单位是美元每卡每小时。一个月按 720 小时、汇率按 1 美元兑 7 元人民币计。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>厂商</th><th>显卡</th><th class="n">按需单价</th><th class="n">一个月常驻</th></tr></thead>
+    <tbody>
+      <tr><td>Nebius</td><td>RTX PRO 6000</td><td class="n">$1.80</td><td class="n">$1,296</td></tr>
+      <tr><td>Nebius</td><td>L40S</td><td class="n">$1.55</td><td class="n">$1,116</td></tr>
+      <tr><td>RunPod</td><td>RTX 5090</td><td class="n">$1.39</td><td class="n">$1,000.80</td></tr>
+      <tr><td>RunPod</td><td>H100 PCIe</td><td class="n">$2.89</td><td class="n">$2,080.80</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>各阶段的金额不能直接相加。</b>试点和团队是先后两个规模，团队阶段取代试点阶段，不是在试点之上再加。直播是在团队阶段之上新增的。</div>
+
+  <h3>三档月度预算</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>项目</th><th class="n">试点</th><th class="n">团队</th><th class="n">团队 + 直播</th></tr></thead>
+    <tbody>
+      <tr><td>常驻 RTX PRO 6000</td><td class="n">1 张 · $1,296</td><td class="n">4 张 · $5,184</td><td class="n">4 张 · $5,184</td></tr>
+      <tr><td>常驻 L40S</td><td class="n">1 张 · $1,116</td><td class="n">2 张 · $2,232</td><td class="n">2 张 · $2,232</td></tr>
+      <tr><td>管理</td><td class="n">$100</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>存储</td><td class="n">$150</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>弹性</td><td class="n">$500</td><td class="n">$2,000</td><td class="n">$2,000</td></tr>
+      <tr><td>其他</td><td class="n">—</td><td class="n">$600</td><td class="n">$600</td></tr>
+      <tr><td>直播新增 16 张卡</td><td class="n">—</td><td class="n">—</td><td class="n">$20,736</td></tr>
+      <tr class="sum"><td>每月合计</td><td class="n">$3,162</td><td class="n">$10,016</td><td class="n">$30,752</td></tr>
+      <tr><td class="mu">折合人民币</td><td class="n mu">¥22,134</td><td class="n mu">¥70,112</td><td class="n mu">¥215,264</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>直播新增怎么算的</h3>
+  <p>卡数 = 峰值 50 路 × 冗余系数 1.28 ÷ 单卡 4 路，向上取整得 16 张。16 张 × 720 小时 × $1.80 = $20,736 每月。</p>
+  <div class="note"><b>单卡 4 路是假设，未实测。</b>这个数直接决定直播成本：单卡只能带 2 路时是 32 张卡、$41,472 每月；能带 8 路时是 8 张卡、$10,368 每月。要等 P0 和 P4 实测后才能定，可在下面的计算器里调。</div>
+
+  <h3>短剧生成是否额外计费，未确认</h3>
+  <p>每月 1000 小时的短剧生成是不是在上面的预算之外，目前没有确认。如果它能用固定池的空闲时间跑，就不产生新费用；如果要单独租卡，按下面的公式另算，避免和上面重复计。</p>
+  <p class="sm mu">GPU 小时 = 成片小时 × 生成秒比 × 重做倍数；费用 = GPU 小时 × 单价。生成秒比按 12 计，即出 1 秒成片要 12 秒显卡时间。</p>
+</section>
+
+<section id="calc">
+  <h2><small>07</small>预算计算器</h2>
+  <p>改任意一个数，右侧合计实时更新。先选一档作为起点。</p>
+  <div class="btns" role="group" aria-label="预设档位">
+    <button type="button" data-preset="pilot">试点</button>
+    <button type="button" data-preset="team">团队</button>
+    <button type="button" data-preset="live" class="on">团队 + 直播</button>
+    <button type="button" id="reset">重置</button>
+  </div>
+  <div class="calc">
+    <div>
+      <fieldset><legend>常驻机器</legend>
+        <div class="row"><label for="nA">RTX PRO 6000 张数</label><input type="number" id="nA" min="0" step="1" inputmode="numeric"></div>
+        <div class="row"><label for="pA">RTX PRO 6000 单价<small>美元每卡每小时</small></label><input type="number" id="pA" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="row"><label for="nB">L40S 张数</label><input type="number" id="nB" min="0" step="1" inputmode="numeric"></div>
+        <div class="row"><label for="pB">L40S 单价<small>美元每卡每小时</small></label><input type="number" id="pB" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="row"><label for="hrs">每月小时数</label><input type="number" id="hrs" min="0" max="744" step="1" inputmode="numeric"></div>
+      </fieldset>
+      <fieldset><legend>固定月费（美元）</legend>
+        <div class="row"><label for="mgmt">管理</label><input type="number" id="mgmt" min="0" step="10" inputmode="numeric"></div>
+        <div class="row"><label for="stor">存储</label><input type="number" id="stor" min="0" step="10" inputmode="numeric"></div>
+        <div class="row"><label for="elas">弹性</label><input type="number" id="elas" min="0" step="50" inputmode="numeric"></div>
+        <div class="row"><label for="other">其他</label><input type="number" id="other" min="0" step="50" inputmode="numeric"></div>
+      </fieldset>
+      <fieldset><legend>直播新增</legend>
+        <label class="chk"><input type="checkbox" id="liveOn"><span>计入直播</span></label>
+        <div class="row"><label for="peak">峰值路数</label><input type="number" id="peak" min="0" step="1" inputmode="numeric"></div>
+        <div class="row"><label for="red">冗余系数</label><input type="number" id="red" min="1" step="0.01" inputmode="decimal"></div>
+        <div class="row"><label for="per">单卡路数<small>假设值，未实测</small></label><input type="number" id="per" min="1" step="1" inputmode="numeric"></div>
+        <div class="row"><label for="pL">直播卡单价<small>美元每卡每小时</small></label><input type="number" id="pL" min="0" step="0.01" inputmode="decimal"></div>
+      </fieldset>
+      <fieldset><legend>短剧生成（可选，是否额外未确认）</legend>
+        <label class="chk"><input type="checkbox" id="dramaOn"><span>作为额外费用计入。只有确认它不能用固定池空闲时间跑时才勾选，否则会重复计算。</span></label>
+        <div class="row"><label for="dH">每月成片小时</label><input type="number" id="dH" min="0" step="10" inputmode="numeric"></div>
+        <div class="row"><label for="dR">生成秒比<small>出 1 秒成片要几秒显卡时间</small></label><input type="number" id="dR" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="row"><label for="dX">重做倍数<small>1 表示不重做，默认值待实测</small></label><input type="number" id="dX" min="1" step="0.1" inputmode="decimal"></div>
+        <div class="row"><label for="dP">GPU 小时单价<small>美元</small></label><input type="number" id="dP" min="0" step="0.01" inputmode="decimal"></div>
+      </fieldset>
+      <fieldset><legend>汇率</legend>
+        <div class="row"><label for="fx">1 美元兑人民币</label><input type="number" id="fx" min="0" step="0.01" inputmode="decimal"></div>
+      </fieldset>
+    </div>
+    <div class="out" aria-live="polite">
+      <h3>每月费用</h3>
+      <dl>
+        <dt>常驻机器</dt><dd id="oFix">—</dd>
+        <dt>固定月费</dt><dd id="oFee">—</dd>
+        <dt>直播新增 <span id="oCards" class="mu"></span></dt><dd id="oLive">—</dd>
+        <dt>短剧生成 <span id="oGh" class="mu"></span></dt><dd id="oDrama">—</dd>
+      </dl>
+      <div class="big"><b id="oUsd">—</b><span id="oCny">—</span></div>
+      <p class="sm mu" style="margin:10px 0 0">按需价估算，不含税费、流量和预留折扣。</p>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <h2><small>08</small>未确认事项</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>事项</th><th>现状</th><th>怎么确认</th></tr></thead>
+    <tbody>
+      <tr><td><b>单卡能带几路直播</b></td><td>按 4 路假设，未实测</td><td>P0 初测，P4 分级压测定稿</td></tr>
+      <tr><td><b>短剧每月 1000 小时是否额外</b></td><td>未确认</td><td>确认能否用固定池空闲时间跑</td></tr>
+      <tr><td><b>Vidu 私有化</b></td><td>未确认，目前只按外部 API</td><td>与供应方确认是否提供及条件</td></tr>
+      <tr><td><b>重做倍数</b></td><td>无数据，计算器默认 1</td><td>短剧试产后统计</td></tr>
+      <tr><td><b>价格</b></td><td>2026-12-16 的按需价</td><td>下单前以官网当日价为准</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="src">
+  <h2><small>09</small>来源</h2>
+  <ul class="src">
+    <li><a href="https://dstack.ai/docs/" rel="noopener">dstack 文档</a><span class="mu sm">　Fleet、Service、后端配置</span></li>
+    <li><a href="https://github.com/dstackai/dstack/releases" rel="noopener">dstack 版本发布</a><span class="mu sm">　部署前核对当前版本</span></li>
+    <li><a href="https://nebius.com/prices" rel="noopener">Nebius 价格</a><span class="mu sm">　RTX PRO 6000、L40S</span></li>
+    <li><a href="https://www.runpod.io/pricing" rel="noopener">RunPod 价格</a><span class="mu sm">　RTX 5090、H100 PCIe</span></li>
+  </ul>
+</section>
+
+<footer>方案文档 · 价格基准日 2026-12-16 · 金额为估算，实际以各家账单为准。</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var base={pA:1.80,pB:1.55,hrs:720,peak:50,red:1.28,per:4,pL:1.80,dH:1000,dR:12,dX:1,dP:1.80,fx:7,dramaOn:false};
+  var presets={
+    pilot:{nA:1,nB:1,mgmt:100,stor:150,elas:500,other:0,liveOn:false},
+    team:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:false},
+    live:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:true}
+  };
+  var ids=['nA','pA','nB','pB','hrs','mgmt','stor','elas','other','peak','red','per','pL','dH','dR','dX','dP','fx'];
+  var $=function(i){return document.getElementById(i)};
+  function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+  function usd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
+  function cny(v){return '¥'+Math.round(v).toLocaleString('en-US')}
+  function calc(){
+    var hrs=num('hrs');
+    var fix=(num('nA')*num('pA')+num('nB')*num('pB'))*hrs;
+    var fee=num('mgmt')+num('stor')+num('elas')+num('other');
+    var per=Math.max(num('per'),0);
+    var cards=per>0?Math.ceil(Math.round(num('peak')*Math.max(num('red'),0)*1e6)/1e6/per):0;
+    var live=$('liveOn').checked?cards*hrs*num('pL'):0;
+    var gh=num('dH')*num('dR')*Math.max(num('dX'),1);
+    var drama=$('dramaOn').checked?gh*num('dP'):0;
+    var total=Math.round((fix+fee+live+drama)*100)/100;
+    $('oFix').textContent=usd(Math.round(fix*100)/100);
+    $('oFee').textContent=usd(fee);
+    $('oLive').textContent=$('liveOn').checked?usd(Math.round(live*100)/100):'未计入';
+    $('oCards').textContent=$('liveOn').checked?'· '+cards+' 张卡':'';
+    $('oDrama').textContent=$('dramaOn').checked?usd(Math.round(drama*100)/100):'未计入';
+    $('oGh').textContent=$('dramaOn').checked?'· '+Math.round(gh).toLocaleString('en-US')+' GPU 小时':'';
+    $('oUsd').textContent=usd(total)+' / 月';
+    $('oCny').textContent='约 '+cny(total*num('fx'))+' / 月';
+  }
+  function apply(name){
+    var p=presets[name],k;
+    for(k in base){if(k==='dramaOn')$('dramaOn').checked=base[k];else $(k).value=base[k]}
+    for(k in p){if(k==='liveOn')$('liveOn').checked=p[k];else $(k).value=p[k]}
+    document.querySelectorAll('[data-preset]').forEach(function(b){b.classList.toggle('on',b.dataset.preset===name)});
+    calc();
+  }
+  var current='live';
+  document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){current=b.dataset.preset;apply(current)})});
+  $('reset').addEventListener('click',function(){current='live';apply(current)});
+  ids.forEach(function(i){$(i).addEventListener('input',calc)});
+  $('liveOn').addEventListener('change',calc);$('dramaOn').addEventListener('change',calc);
+  apply(current);
+
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
