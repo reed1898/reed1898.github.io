@@ -163,6 +163,7 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
       <ul class="tight sm">
         <li>20 人团队随时能跑大模型对话、出图出视频、语音合成与识别。</li>
         <li>50 路直播各自独立，互不抢占，每日合计 1000 路小时。</li>
+        <li>每月另外产出 1,000 小时短剧最终成片，算力单独计。</li>
         <li>常驻机器保底，高峰和批处理用弹性机器，闲时自动释放。</li>
         <li>每个人、每个业务的用量和成本都能查到。</li>
       </ul></div>
@@ -279,6 +280,7 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
       <tr><td><b>图片与视频</b></td><td>ComfyUI 工作流 + MiniMax H3</td><td>固定池出交互，Spot 跑批量</td><td>单次任务长，可排队，可重试</td></tr>
       <tr><td><b>语音</b></td><td>TTS 合成与 ASR 识别</td><td>固定池，在线服务</td><td>延迟敏感，占用显存小，可与其他负载合卡</td></tr>
       <tr><td><b>直播</b></td><td>LiveKit 承载实时音视频</td><td>固定池，按会话占用</td><td>一路直播长时间占住一份算力，不能中途换机</td></tr>
+      <tr><td><b>短剧成片</b></td><td>视频生成批量任务</td><td>单独租用的弹性卡，批量队列</td><td>每月 1,000 小时最终成片，算力在固定池和弹性预算之外另计</td></tr>
       <tr><td><b>Vidu</b></td><td>外部 API</td><td>不占本方案算力</td><td><span class="tag w">未确认</span>私有化部署尚未确认</td></tr>
     </tbody>
   </table></div>
@@ -343,7 +345,7 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
     </tbody>
   </table></div>
 
-  <div class="note"><b>各阶段的金额不能直接相加。</b>试点和团队是先后两个规模，团队阶段取代试点阶段，不是在试点之上再加。直播是在团队阶段之上新增的。</div>
+  <div class="note"><b>各阶段的金额不能直接相加。</b>试点和团队是先后两个规模，团队阶段取代试点阶段，不是在试点之上再加。直播是在团队阶段之上新增的，短剧成片又是在“团队 + 直播”之上另加的。</div>
 
   <h3>三档月度预算</h3>
   <div class="scroll"><table>
@@ -365,9 +367,18 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
   <p>卡数 = 峰值 50 路 × 冗余系数 1.28 ÷ 单卡 4 路，向上取整得 16 张。16 张 × 720 小时 × $1.80 = $20,736 每月。</p>
   <div class="note"><b>单卡 4 路是假设，未实测。</b>这个数直接决定直播成本：单卡只能带 2 路时是 32 张卡、$41,472 每月；能带 8 路时是 8 张卡、$10,368 每月。要等 P0 和 P4 实测后才能定，可在下面的计算器里调。</div>
 
-  <h3>短剧生成是否额外计费，未确认</h3>
-  <p>每月 1000 小时的短剧生成是不是在上面的预算之外，目前没有确认。如果它能用固定池的空闲时间跑，就不产生新费用；如果要单独租卡，按下面的公式另算，避免和上面重复计。</p>
-  <p class="sm mu">GPU 小时 = 成片小时 × 生成秒比 × 重做倍数；费用 = GPU 小时 × 单价。生成秒比按 12 计，即出 1 秒成片要 12 秒显卡时间。</p>
+  <h3>完整生产档：再加每月 1,000 小时短剧成片</h3>
+  <p>短剧已确认另计：每月 1,000 小时最终成片，在“团队 + 直播”的 $30,752 之上另加。这里假设全部成片都要单独生成，算力完全额外租用，不拿固定池的空闲时间或弹性预算去抵，所以和上面三档不重复，也不互相抵扣。</p>
+  <p class="sm mu">GPU 小时 = 成片小时 × 生成秒比 × 平均生成次数；费用 = GPU 小时 × 单价。生成秒比按 12 计，即出 1 秒成片要 12 秒显卡时间；单价按 $1.80 每 GPU 小时。1,000 小时 × 12 = 12,000 GPU 小时。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>平均生成次数（含首轮）</th><th class="n">GPU 小时</th><th class="n">短剧每月</th><th class="n">完整生产档每月合计</th><th class="n">折合人民币</th></tr></thead>
+    <tbody>
+      <tr class="sum"><td>1 次（没有废片的下限）</td><td class="n">12,000</td><td class="n">$21,600</td><td class="n">$52,352</td><td class="n">¥366,464</td></tr>
+      <tr><td>3 次</td><td class="n">36,000</td><td class="n">$64,800</td><td class="n">$95,552</td><td class="n">¥668,864</td></tr>
+      <tr><td>5 次</td><td class="n">60,000</td><td class="n">$108,000</td><td class="n">$138,752</td><td class="n">¥971,264</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>平均生成次数和生成秒比都没有实测。</b>1 次是每段一次就用上、没有废片的下限，实际一定更高；3 次和 5 次只是用来看量级。这笔钱只算自租显卡的生成算力，不含 Vidu 等外部 API 的费用，也不含剪辑、配音和存储。</div>
 </section>
 
 <section id="calc">
@@ -376,7 +387,8 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
   <div class="btns" role="group" aria-label="预设档位">
     <button type="button" data-preset="pilot">试点</button>
     <button type="button" data-preset="team">团队</button>
-    <button type="button" data-preset="live" class="on">团队 + 直播</button>
+    <button type="button" data-preset="live">团队 + 直播</button>
+    <button type="button" data-preset="full" class="on">完整生产</button>
     <button type="button" id="reset">重置</button>
   </div>
   <div class="calc">
@@ -401,11 +413,11 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
         <div class="row"><label for="per">单卡路数<small>假设值，未实测</small></label><input type="number" id="per" min="1" step="1" inputmode="numeric"></div>
         <div class="row"><label for="pL">直播卡单价<small>美元每卡每小时</small></label><input type="number" id="pL" min="0" step="0.01" inputmode="decimal"></div>
       </fieldset>
-      <fieldset><legend>短剧生成（可选，是否额外未确认）</legend>
-        <label class="chk"><input type="checkbox" id="dramaOn"><span>作为额外费用计入。只有确认它不能用固定池空闲时间跑时才勾选，否则会重复计算。</span></label>
+      <fieldset><legend>短剧成片（另计）</legend>
+        <label class="chk"><input type="checkbox" id="dramaOn"><span>计入短剧成片。按完全额外的算力算，取消勾选可以对比不含短剧的金额。</span></label>
         <div class="row"><label for="dH">每月成片小时</label><input type="number" id="dH" min="0" step="10" inputmode="numeric"></div>
         <div class="row"><label for="dR">生成秒比<small>出 1 秒成片要几秒显卡时间</small></label><input type="number" id="dR" min="0" step="0.5" inputmode="decimal"></div>
-        <div class="row"><label for="dX">重做倍数<small>1 表示不重做，默认值待实测</small></label><input type="number" id="dX" min="1" step="0.1" inputmode="decimal"></div>
+        <div class="row"><label for="dX">平均生成次数<small>含首轮，1 是没有废片的下限，未实测</small></label><input type="number" id="dX" min="1" step="0.1" inputmode="decimal"></div>
         <div class="row"><label for="dP">GPU 小时单价<small>美元</small></label><input type="number" id="dP" min="0" step="0.01" inputmode="decimal"></div>
       </fieldset>
       <fieldset><legend>汇率</legend>
@@ -418,7 +430,7 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
         <dt>常驻机器</dt><dd id="oFix">—</dd>
         <dt>固定月费</dt><dd id="oFee">—</dd>
         <dt>直播新增 <span id="oCards" class="mu"></span></dt><dd id="oLive">—</dd>
-        <dt>短剧生成 <span id="oGh" class="mu"></span></dt><dd id="oDrama">—</dd>
+        <dt>短剧成片 <span id="oGh" class="mu"></span></dt><dd id="oDrama">—</dd>
       </dl>
       <div class="big"><b id="oUsd">—</b><span id="oCny">—</span></div>
       <p class="sm mu" style="margin:10px 0 0">按需价估算，不含税费、流量和预留折扣。</p>
@@ -432,9 +444,9 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
     <thead><tr><th>事项</th><th>现状</th><th>怎么确认</th></tr></thead>
     <tbody>
       <tr><td><b>单卡能带几路直播</b></td><td>按 4 路假设，未实测</td><td>P0 初测，P4 分级压测定稿</td></tr>
-      <tr><td><b>短剧每月 1000 小时是否额外</b></td><td>未确认</td><td>确认能否用固定池空闲时间跑</td></tr>
+      <tr><td><b>短剧的生成秒比</b></td><td>按 12 GPU 秒出 1 秒成片假设，未实测</td><td>短剧试产时实测</td></tr>
       <tr><td><b>Vidu 私有化</b></td><td>未确认，目前只按外部 API</td><td>与供应方确认是否提供及条件</td></tr>
-      <tr><td><b>重做倍数</b></td><td>无数据，计算器默认 1</td><td>短剧试产后统计</td></tr>
+      <tr><td><b>短剧平均生成次数</b></td><td>无数据，计算器默认 1（下限）</td><td>短剧试产后统计</td></tr>
       <tr><td><b>价格</b></td><td>2026-12-16 的按需价</td><td>下单前以官网当日价为准</td></tr>
     </tbody>
   </table></div>
@@ -460,7 +472,8 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
   var presets={
     pilot:{nA:1,nB:1,mgmt:100,stor:150,elas:500,other:0,liveOn:false},
     team:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:false},
-    live:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:true}
+    live:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:true},
+    full:{nA:4,nB:2,mgmt:0,stor:0,elas:2000,other:600,liveOn:true,dramaOn:true}
   };
   var ids=['nA','pA','nB','pB','hrs','mgmt','stor','elas','other','peak','red','per','pL','dH','dR','dX','dP','fx'];
   var $=function(i){return document.getElementById(i)};
@@ -489,13 +502,13 @@ footer{color:var(--mu);font-size:13px;padding:0 0 40px}
   function apply(name){
     var p=presets[name],k;
     for(k in base){if(k==='dramaOn')$('dramaOn').checked=base[k];else $(k).value=base[k]}
-    for(k in p){if(k==='liveOn')$('liveOn').checked=p[k];else $(k).value=p[k]}
+    for(k in p){if(k==='liveOn'||k==='dramaOn')$(k).checked=p[k];else $(k).value=p[k]}
     document.querySelectorAll('[data-preset]').forEach(function(b){b.classList.toggle('on',b.dataset.preset===name)});
     calc();
   }
-  var current='live';
+  var current='full';
   document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){current=b.dataset.preset;apply(current)})});
-  $('reset').addEventListener('click',function(){current='live';apply(current)});
+  $('reset').addEventListener('click',function(){current='full';apply(current)});
   ids.forEach(function(i){$(i).addEventListener('input',calc)});
   $('liveOn').addEventListener('change',calc);$('dramaOn').addEventListener('change',calc);
   apply(current);
