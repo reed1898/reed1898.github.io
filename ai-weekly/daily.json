@@ -2,6 +2,211 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-16",
+      "cutoff": "2026-12-16T16:30:00Z",
+      "intro": "截至美西 12 月 16 日 08:30。火山引擎发布 Seedance 2.6，并对实时交互世界模型 Seed-World 开放邀测。Google 发布可对音视频和 PDF 做结构化判断的 Gemini Decision 2，以及支持局部编辑的音乐模型 Lyria 4。",
+      "stories": [
+        {
+          "id": "seedance-26-force",
+          "date": "2026-12-15",
+          "tags": [
+            "视频生成",
+            "API",
+            "定价"
+          ],
+          "status": "大会已发布，API 待开放",
+          "title": "火山引擎发布 Seedance 2.6，旗舰版最高支持 4K",
+          "summary": "火山引擎在北京时间 12 月 16 日的 FORCE 大会上发布 Seedance 2.6。BytePlus 列出旗舰和 Flash 两档，单次生成 4–30 秒，旗舰版最高 4K，Flash 支持 720p 和 1080p。模型支持图像、视频或音频参考，以及已有视频的编辑与延长。",
+          "impact": "BytePlus 亚太东南区给出的估算示例为 16:9、生成 5 秒 1080p 且无视频输入时，旗舰约 3.013 美元，Flash 约 1.993 美元。现阶段可用示例估算创作成本，API 仍待开放。",
+          "sources": [
+            {
+              "label": "火山引擎官方发布演示",
+              "url": "https://www.sina.cn/news/detail/5376746356737213.html"
+            },
+            {
+              "label": "BytePlus ModelArk 模型详情",
+              "url": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/model/detail?Id=dreamina-seedance-2-6-flash"
+            },
+            {
+              "label": "BytePlus API 计费示例",
+              "url": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-pricing?lang=en"
+            }
+          ]
+        },
+        {
+          "id": "seed-world-10-preview",
+          "date": "2026-12-15",
+          "tags": [
+            "实时视频",
+            "世界模型",
+            "API"
+          ],
+          "status": "预览邀测",
+          "title": "Seed-World 1.0 邀测，支持边生成边控制场景",
+          "summary": "火山引擎在北京时间 12 月 16 日推出 Seed-World 1.0 Preview。可用文字或一张首帧图创建场景，再在实时视频流里通过键鼠、文字或拖拽控制视角与物体。单次交互最长 60 秒，会话结束后可取得 720p、24 fps 的录制视频和事件记录。",
+          "impact": "同一初始场景可复用来启动多次独立会话，适合互动叙事、虚拟导览和玩法原型。Web SDK 和服务端接入文档已公布，API 权限需向火山引擎客户经理申请。",
+          "metric": {
+            "value": "60 秒",
+            "label": "单次实时交互上限",
+            "note": "Seed-World 1.0 邀测规格"
+          },
+          "sources": [
+            {
+              "label": "火山方舟发布公告",
+              "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+            },
+            {
+              "label": "Seed-World 官方接入指南",
+              "url": "https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh"
+            }
+          ]
+        },
+        {
+          "id": "gemini-decision-2",
+          "date": "2026-12-15",
+          "tags": [
+            "Agent",
+            "API",
+            "定价"
+          ],
+          "status": "AI Studio 可用，企业版公测",
+          "title": "Gemini Decision 2 为图像、音视频和 PDF 返回结构化判断",
+          "summary": "Google 发布 Gemini Decision 2，接受文本、图像、音频、视频或 PDF，以及调用方提供的固定问题。它直接返回选项概率，可对同一份输入做多项判断。Gemini Decisions API 已可在 AI Studio 使用，Gemini 企业版为公开预览。",
+          "impact": "可用于工单路由、影音分类和文档规则校验。标准付费价为每百万输入 token 0.10 美元，输出免费，同一请求的共享输入只计费一次，问题自身的提示词仍计入输入。",
+          "metric": {
+            "value": "$0.10",
+            "label": "每百万输入 token",
+            "note": "Gemini Decision 2 标准付费档"
+          },
+          "sources": [
+            {
+              "label": "Google 官方公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            },
+            {
+              "label": "Gemini Cloud 模型文档",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
+            },
+            {
+              "label": "API 价目表",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-decision-2"
+            }
+          ]
+        },
+        {
+          "id": "lyria-4-editing",
+          "date": "2026-12-15",
+          "tags": [
+            "音频",
+            "API",
+            "定价"
+          ],
+          "status": "开始推出",
+          "title": "Google Lyria 4 支持编辑歌曲片段与独立音轨",
+          "summary": "Google DeepMind 推出 Lyria 4，可生成最长 5 分钟的 48 kHz 立体声歌曲，并修改歌词、片段和乐器音轨。首批覆盖 Flow Music、Gemini API 和 AI Studio，Gemini 应用先向符合条件的 AI Ultra 订阅者推出。",
+          "impact": "API 付费档每次请求 0.10 美元，每轮编辑单独计费，目前仅支持器乐音频参考。同日，面向流式音乐生成的 Lyria RealTime 和 Live Music API 按公告停用。",
+          "sources": [
+            {
+              "label": "Google DeepMind 发布公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+            },
+            {
+              "label": "Lyria 4 API 价目表",
+              "url": "https://aistudio.google.com/docs/pricing#lyria-4"
+            },
+            {
+              "label": "Gemini API 更新记录",
+              "url": "https://aistudio.google.com/docs/changelog#12-15-2026"
+            }
+          ]
+        },
+        {
+          "id": "doubao-coze-22-turbo",
+          "date": "2026-12-15",
+          "tags": [
+            "Agent",
+            "API",
+            "定价"
+          ],
+          "status": "方舟 API 发布",
+          "title": "火山方舟发布 Seed 2.2 Turbo 和 Coze 2.2 Turbo",
+          "summary": "火山方舟在北京时间 12 月 16 日公布两款可处理文本、图片、视频和音频的推理模型，支持工具调用，上下文窗口为 1,024K token。官方文档列出每分钟最高 30,000 请求和 500 万 token 的模型限流。",
+          "impact": "北京区两款模型按同一价格计费，每百万 token 非音频输入 1.50 元、音频输入 22.50 元、输出 7.50 元。非音频和音频输入命中缓存分别为 0.15 和 2.25 元。限流口径可用于估算多步骤 Agent 的吞吐。",
+          "sources": [
+            {
+              "label": "火山方舟 2.2 Turbo 模型文档",
+              "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/coze-seed-2-2-turbo"
+            },
+            {
+              "label": "火山方舟北京区价目表",
+              "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+            }
+          ]
+        },
+        {
+          "id": "vapi-sapien",
+          "date": "2026-12-15",
+          "tags": [
+            "实时语音",
+            "Agent",
+            "开发工具"
+          ],
+          "status": "向 Vapi 客户正式上线",
+          "title": "Vapi 推出面向电话 Agent 的 Sapien 语言模型",
+          "summary": "Sapien 负责在收到转写后判断如何回复、调用工具或转接。所有 Vapi 客户均可在控制台和 API 中选择它，并沿用现有的转写、语音、工具及提示词配置。Vapi 在约 1 万 token 提示词的自测中报告首 token 延迟中位数约 240 毫秒。",
+          "impact": "客服团队可独立更换对话模型，观察预约、分流和转人工的成功率，并用实际通话测量从用户说完到听到回复的时延。",
+          "sources": [
+            {
+              "label": "Vapi 官方发布公告",
+              "url": "https://vapi.ai/blog/introducing-vapi-sapien"
+            }
+          ]
+        },
+        {
+          "id": "google-flow-agent-preview",
+          "date": "2026-12-15",
+          "tags": [
+            "视频生成",
+            "Agent",
+            "AI 产品"
+          ],
+          "status": "早期预览",
+          "title": "Google Flow Agent 可在一段对话中规划和剪辑多镜头视频",
+          "summary": "Google 为 Flow 推出新版创作 Agent，可拆分镜头、生成素材、评价并剪辑最长 60 秒的多镜头视频。符合条件的 Google AI Ultra 订阅者可在桌面网页端参与预览，年龄须满 18 岁。",
+          "impact": "试用期间 Agent 制订计划和执行代码免额外费用，生成图像和视频仍使用标准 Flow 点数。创作者可在同一项目内检查和修改镜头顺序。",
+          "sources": [
+            {
+              "label": "Google Labs 官方发布公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+            }
+          ]
+        },
+        {
+          "id": "jina-decision-v1-report",
+          "date": "2026-12-15",
+          "tags": [
+            "自部署",
+            "Agent",
+            "API"
+          ],
+          "status": "实验版，权重与报告公开",
+          "title": "Jina 公布决策模型的 API 与本地部署选项",
+          "summary": "Jina AI 公布基于 Gemma 4 的 jina-decision-v1，可对调用方限定的选项做二分类、多选项判断或分档评分，并返回概率。官方提供 BF16、MXFP8 和 NVFP4 权重，采用 CC BY-NC 4.0 许可。",
+          "impact": "权重许可允许非商业自部署。托管版每百万输入 token 收费 0.02 美元（Jina API）或 0.03 美元（Elastic Inference Service），输出免费，可用于分类和路由。",
+          "sources": [
+            {
+              "label": "Jina 模型与定价说明",
+              "url": "https://jina.ai/models/jina-decision-v1"
+            },
+            {
+              "label": "原始技术报告",
+              "url": "https://arxiv.org/abs/2612.23866"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "cutoff": "2026-12-15T16:30:00Z",
       "intro": "截至美西 12 月 15 日 08:30。OpenAI 开始推送可实时操控 Mac 的 Skydive，Google 的个人版 Gemini Agent 开始免费推出。中国大陆 Apple 智能随系统更新开放，可选接入千问。",
