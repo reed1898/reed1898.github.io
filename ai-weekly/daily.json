@@ -2,6 +2,165 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-17",
+      "cutoff": "2026-12-17T16:30:00Z",
+      "intro": "Gemini 把边听边说带进实时 API，首批费率按连接时长计算。LangChain 则发布了专门评估 Agent 执行轨迹的 Raven‑1。本期覆盖美西 12 月 16 日 08:30 至 12 月 17 日 08:30。",
+      "stories": [
+        {
+          "id": "gemini-live-duplex-1",
+          "date": "2026-12-16",
+          "tags": [
+            "实时语音",
+            "API 定价"
+          ],
+          "status": "预览 / 正式上线",
+          "title": "Gemini Live Duplex 1 支持边听边说，按连接时长计费",
+          "summary": "Google 发布 Gemini Live Duplex 1 和 Gemini Live 1。Duplex 1 通过 Live Interactions API 预览，支持同时听、说、理解传入视频和异步调用工具。Gemini Live 1 正式上线，支持 70 多种语言和 2,000 多种预设声音。",
+          "impact": "Duplex 1 付费档纯音频每分钟 0.09 美元，音频加每秒 1 帧的视频输入每分钟 0.105 美元，按连接秒数计费，静默时段也计入，后台推理另计。免费档可同时运行 1 个会话，付费三档分别为 10、25 和 50 个，以项目实际额度为准。Google 将该模型定位于交互会话，常开场景需另选方案。",
+          "metric": {
+            "value": "$0.105",
+            "label": "音频 + 视频每分钟",
+            "note": "Duplex 1 付费档，视频输入每秒 1 帧，后台推理另计。"
+          },
+          "sources": [
+            {
+              "label": "Google 发布公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+            },
+            {
+              "label": "Google AI Studio 定价",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+            },
+            {
+              "label": "Google AI Studio 并发限制",
+              "url": "https://aistudio.google.com/docs/rate-limits#gemini-live-duplex-1"
+            }
+          ]
+        },
+        {
+          "id": "langchain-raven-1",
+          "date": "2026-12-16",
+          "tags": [
+            "Agent",
+            "评估"
+          ],
+          "status": "已发布",
+          "title": "LangChain 发布 Raven‑1，给 Agent 评估结果标出证据",
+          "summary": "Raven‑1 面向长 Agent 轨迹，输出评估标签、概率和对应的证据片段，可定位到具体消息或工具调用。OpenRouter 模型页列出 500 万 token 上下文。",
+          "impact": "评估失败时可以回查是哪段对话或哪次工具调用出了问题。LangSmith 在线评估免费开放至 12 月 31 日。LangChain 公布的标价是每请求 0.00075 美元，加每百万输入 token 0.0025 美元，超过 20 万 token 的部分按该 token 费率的 20% 计。",
+          "metric": {
+            "value": "500 万",
+            "label": "上下文 token",
+            "note": "OpenRouter 模型页列出的 Raven‑1 上下文规格。"
+          },
+          "sources": [
+            {
+              "label": "LangChain 发布公告",
+              "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+            },
+            {
+              "label": "OpenRouter 模型页",
+              "url": "https://openrouter.ai/langchain/raven-1:free"
+            }
+          ]
+        },
+        {
+          "id": "opencode-2-6",
+          "date": "2026-12-17",
+          "tags": [
+            "开发工具",
+            "开源"
+          ],
+          "status": "正式上线",
+          "title": "OpenCode 2.6 迁移桌面端架构，GUI 插件需适配",
+          "summary": "OpenCode 2.6.0 将桌面应用和嵌入式 Web UI 迁移到 Rust 与 Rune 架构。随后发出的 2.6.1 修复了升级时的 Web 标签页和设置问题。",
+          "impact": "依赖现有 GUI 插件的团队需要适配实验性的 Psychoscript 插件入口。桌面应用覆盖 macOS、Windows 和 Linux。",
+          "sources": [
+            {
+              "label": "OpenCode 2.6.0 发布记录",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+            },
+            {
+              "label": "OpenCode 2.6.1 发布记录",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.1"
+            }
+          ]
+        },
+        {
+          "id": "antigravity-team-swarm-orchestrator",
+          "date": "2026-12-16",
+          "tags": [
+            "Agent",
+            "开发工具"
+          ],
+          "status": "企业开放",
+          "title": "Google Antigravity 向企业团队开放 Swarm 和 Orchestrator",
+          "summary": "Swarm 让多个 Agent 在独立 Git worktree 中并行工作。Orchestrator 用 Gemini 4 Carbon 在只读模式下制定计划，再由 Gemini 4 Hydrogen 执行，必要时返回重新规划。",
+          "impact": "团队可以并行拆分代码任务，并在修改前审查计划。已有 Google Cloud 客户可接入，管理员需要授权两个模型。Standard 和 Plus 团队使用共享周配额，可按成员设置额度。",
+          "sources": [
+            {
+              "label": "Google Cloud 发布公告",
+              "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0-30-5",
+          "date": "2026-12-16",
+          "tags": [
+            "Agent",
+            "开发工具"
+          ],
+          "status": "正式上线",
+          "title": "Qwen Code 将 PR 操作纳入 Web Shell，并新增只读规划入口",
+          "summary": "v0.30.5 的 Web Shell 可查看 PR 文件和 CI 状态，也可创建草稿、创建 PR 或设置合并。任务范围不清楚时，Agent 可以先进入只读 Plan 模式，计划获批后再恢复原权限。",
+          "impact": "从规划、修改到 PR 检查可以在同一个界面操作。只读规划让团队能先审查改动范围，再决定是否放行。",
+          "sources": [
+            {
+              "label": "Qwen Code v0.30.5 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5"
+            }
+          ]
+        },
+        {
+          "id": "gemini-notebook-immersive-audio",
+          "date": "2026-12-16",
+          "tags": [
+            "语音",
+            "AI 产品"
+          ],
+          "status": "Beta",
+          "title": "Gemini Notebook 测试多角色、多语言音频概览",
+          "summary": "Immersive Audio Overviews 支持多位讲述者、多种语言和口音，以及音乐、音效和自定义节目形式。功能将在未来数周逐步向符合条件的 18 岁及以上个人、Workspace 和教育用户开放，覆盖网页和应用。",
+          "impact": "同一组资料可以生成跨语言的音频简报或对谈，可用于制作教学材料及面向不同地区的内容。",
+          "sources": [
+            {
+              "label": "Google 产品公告",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+            }
+          ]
+        },
+        {
+          "id": "google-vids-25-clips-offer",
+          "date": "2026-12-16",
+          "tags": [
+            "视频生成",
+            "价格"
+          ],
+          "status": "限时开放",
+          "title": "Google Vids 限时将免费视频片段额度提至 25 条",
+          "summary": "Google 把个人和 Workspace 账号的免费视频生成额度从通常每月 4 条临时提高到 25 条，活动截止 2027 年 1 月 31 日。Vids 使用 Gemini Omni 2.1 Flash 生成片段，并提供 Lyria 3.5 音乐生成。",
+          "impact": "个人和团队可以用更多免费额度测试提示词、镜头和素材组合，便于在购买更高额度前估算正式制作需要生成多少次。",
+          "sources": [
+            {
+              "label": "Google Workspace 活动公告",
+              "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "cutoff": "2026-12-16T16:30:00Z",
       "intro": "截至美西 12 月 16 日 08:30。火山引擎发布 Seedance 2.6，并对实时交互世界模型 Seed-World 开放邀测。Google 发布可对音视频和 PDF 做结构化判断的 Gemini Decision 2，以及支持局部编辑的音乐模型 Lyria 4。",
