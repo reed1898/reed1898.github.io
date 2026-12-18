@@ -2,6 +2,176 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-18",
+      "cutoff": "2026-12-18T16:30:00Z",
+      "intro": "Thinking Machines 把实时语音、视频和屏幕共享放进同一个交互模型，Mistral 公开预览两款可自部署模型，Meta 则把实时语音 API 定价为每分钟 0.02 美元。本期覆盖美西 12 月 17 日 08:30 至 12 月 18 日 08:30。",
+      "stories": [
+        {
+          "id": "inkling-interaction-preview",
+          "date": "2026-12-17",
+          "tags": [
+            "实时视频",
+            "语音",
+            "Agent"
+          ],
+          "status": "限量预览",
+          "title": "Inkling Interaction 开放美国预览，可边看屏幕边对话",
+          "summary": "Thinking Machines Lab 的实时交互模型能持续接收语音、摄像头和屏幕共享，自行判断何时插话或保持安静，也能在对话继续时并行运行搜索等工具任务。",
+          "impact": "对实时助手而言，查询或生成内容可以在后台完成，对话可以继续。美国 18 岁以上用户可免费体验，每天最多 15 次、每次最多 6 分钟，须验证支付方式。Interaction API 目前面向少数设计合作伙伴，其他开发者可登记候补。",
+          "metric": {
+            "value": "6 分钟",
+            "label": "免费预览单次上限",
+            "note": "美国 18 岁以上用户每天最多 15 次，须验证支付方式。"
+          },
+          "sources": [
+            {
+              "label": "Thinking Machines Lab 公告",
+              "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+            }
+          ]
+        },
+        {
+          "id": "mistral-5-nano-flash-preview",
+          "date": "2026-12-17",
+          "tags": [
+            "可自部署模型",
+            "API 定价"
+          ],
+          "status": "公开预览",
+          "title": "Mistral 5 Nano 和 Flash 开放权重，Nano 可在单张 H100 或 H200 上运行",
+          "summary": "两款混合专家模型均支持文本和图像输入及 100 万 token 上下文。Nano 约 950 亿总参数、67 亿激活，Flash 约 4,220 亿总参数、241 亿激活。两款均提供 API 和可下载权重。",
+          "impact": "Nano 可在单张 H100 或 H200 上部署。Mistral API 的 Nano 输入和输出分别为每百万 token 0.105 和 0.30 美元，Flash 分别为 0.21 和 0.60 美元。权重采用 Mistral 5 Ecosystem Open-Weight License，商用须遵守该许可的条款。",
+          "metric": {
+            "value": "1 张",
+            "label": "Nano 可用的 GPU 数",
+            "note": "官方模型卡列出单张 NVIDIA H100 或 H200。"
+          },
+          "sources": [
+            {
+              "label": "Mistral 发布公告",
+              "url": "https://mistral.ai/news/mistral-5/"
+            },
+            {
+              "label": "Mistral API 发布说明与定价",
+              "url": "https://docs.mistral.ai/fr/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+            },
+            {
+              "label": "Nano 官方模型卡",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            }
+          ]
+        },
+        {
+          "id": "meta-muse-realtime-voice-api",
+          "date": "2026-12-17",
+          "tags": [
+            "实时语音",
+            "API 定价",
+            "Agent"
+          ],
+          "status": "API 上线",
+          "title": "Meta 开放 Muse Realtime Voice，连接每分钟 0.02 美元",
+          "summary": "Muse Realtime Voice 通过 Meta Model API 提供实时语音对话，支持 11 种语言和 200 多种声音。复杂请求可异步交给既有 Agent 或 Muse 文本模型处理，会话最长 60 分钟。",
+          "impact": "语音服务可接上已有工具与工作流。API 按连接秒数计费，静默时段计入，委派给推理模型产生的 token 另计。Meta Model API 的受限地区包含中国大陆、香港和澳门。",
+          "metric": {
+            "value": "$0.02",
+            "label": "实时语音每分钟",
+            "note": "Meta 直连 API，按秒计费，委派推理另计。"
+          },
+          "sources": [
+            {
+              "label": "Meta 开发者公告",
+              "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice"
+            },
+            {
+              "label": "Meta API 定价",
+              "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+            },
+            {
+              "label": "Meta API 地区政策",
+              "url": "https://dev.meta.ai/legal/geographic-use-policy"
+            }
+          ]
+        },
+        {
+          "id": "claude-quick-write-live-translation",
+          "date": "2026-12-17",
+          "tags": [
+            "语音",
+            "AI 产品"
+          ],
+          "status": "Beta",
+          "title": "Claude 测试跨应用听写和手机实时口译",
+          "summary": "桌面版 Quick Write 可在多数应用的光标位置输入听写，也可改写选中文本。Claude 听写覆盖 60 种语言，语音模式覆盖 50 种。iPhone 和 Android 的实时口译可让两人共用一部手机对话。",
+          "impact": "桌面听写可用于邮件和文档，支持 macOS、Windows、Linux，面向 Free、Pro、Max 和 Ultra。手机实时口译面向 Pro、Max 和 Ultra。",
+          "sources": [
+            {
+              "label": "Claude 功能公告",
+              "url": "https://claude.com/resources/articles/talk-instead-of-type"
+            },
+            {
+              "label": "Claude 更新日志",
+              "url": "https://claude.com/changelog/dictate-with-quick-write"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-stacked-review-21352",
+          "date": "2026-12-17",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "Claude Code 支持一次审查一整组堆叠分支",
+          "summary": "Claude Code 2.1.352 的堆叠审查功能可一并检查当前分支及它依赖的分支，按分支归类发现的问题。选择发布评论时，各条发现会写入对应分支的 PR。",
+          "impact": "依赖多层 PR 的团队可以在一次审查中查看跨分支影响，并把反馈落到具体变更。该版本还修复了工作流 Agent 在额度重置或恢复后从头执行的问题。",
+          "sources": [
+            {
+              "label": "Claude Code 2.1.352 发布记录",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+            }
+          ]
+        },
+        {
+          "id": "codex-cli-0179",
+          "date": "2026-12-17",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "Codex CLI 0.179 支持固定云任务，修复重连后的重复回复",
+          "summary": "OpenAI 为终端界面新增专注模式、Vim 风格的会话文本选择，以及在 Agent 总览中固定云任务的功能。macOS 和 Linux 可从终端侧栏在系统文件管理器中打开文件。",
+          "impact": "多任务开发时更容易找回正在关注的云端任务。该版本还修复了重新连接云会话后出现重复或不完整回复的问题。",
+          "sources": [
+            {
+              "label": "OpenAI Codex 0.179.0 发布记录",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0306-subsessions-usage",
+          "date": "2026-12-17",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "Qwen Code 新增子会话管理和分小时用量视图",
+          "summary": "Qwen Code v0.30.6 可按工作区和父会话查看子会话，将会话活动与任务状态分开显示，并支持确认后批量跟进或停止。用量页新增 24 小时图，支持按请求或 token 查看。",
+          "impact": "并行运行多个开发任务时，团队可以从同一界面核对任务状态和不同模型的用量峰值。",
+          "sources": [
+            {
+              "label": "Qwen Code v0.30.6 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "cutoff": "2026-12-17T16:30:00Z",
       "intro": "Gemini 把边听边说带进实时 API，首批费率按连接时长计算。LangChain 则发布了专门评估 Agent 执行轨迹的 Raven‑1。本期覆盖美西 12 月 16 日 08:30 至 12 月 17 日 08:30。",
