@@ -2,6 +2,148 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-19",
+      "cutoff": "2026-12-19T16:30:00Z",
+      "intro": "Meta 发布可在消费级硬件上运行的多模态模型，GitHub Copilot 将 Gemini Helium 加入按量计费的套餐。本期覆盖美西 12 月 18 日 08:30 至 12 月 19 日 08:30。",
+      "stories": [
+        {
+          "id": "meta-muse-glimmer-15",
+          "date": "2026-12-18",
+          "tags": [
+            "可自部署模型",
+            "多模态",
+            "Agent"
+          ],
+          "status": "权重已发布",
+          "title": "Meta 开放 Muse Glimmer 1.5 权重，30B 模型支持图像和视频输入",
+          "summary": "Muse Glimmer 1.5 是一款约 300 亿参数的稠密模型，可接收文本、图像和视频，支持约 100 万 token 的上下文。Meta 以 Apache 2.0 发布全精度权重和 INT4、NVFP4 量化版本。",
+          "impact": "官方列出的本地硬件包括 24 GB 显存的 RTX 4090。Meta 称量化权重配合 4 位 KV 缓存时，32 GB 内存可以容纳约 100 万 token 的上下文。视频理解和代码任务因此有了在本机处理的选择。",
+          "sources": [
+            {
+              "label": "Meta 发布公告",
+              "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "label": "Meta 官方模型卡",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            },
+            {
+              "label": "官方 GGUF 发布记录",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/commits/main"
+            }
+          ],
+          "metric": {
+            "value": "30B",
+            "label": "模型参数量",
+            "note": "稠密多模态模型，权重采用 Apache 2.0 许可。"
+          }
+        },
+        {
+          "id": "github-copilot-gemini-helium",
+          "date": "2026-12-18",
+          "tags": [
+            "Agent",
+            "开发工具",
+            "API 定价"
+          ],
+          "status": "正式上线",
+          "title": "GitHub Copilot 正式接入 Gemini Helium，面向多步工具调用",
+          "summary": "GitHub 将 Google 的 Gemini Helium 加入 Copilot 应用、CLI 和 VS Code，适用于需要连续调用多种工具的编程任务。",
+          "impact": "该模型在启用按量计费的 Pro、Pro+、Max、Business 和 Enterprise 套餐中可用，按供应商公开价格计费。仍使用高级请求额度的年度订阅没有该模型。Google API 标价每百万输入和输出 token 分别为 1.50 和 7.50 美元。",
+          "sources": [
+            {
+              "label": "GitHub 上线公告",
+              "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+            },
+            {
+              "label": "Google API 公开定价",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-helium"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-mcp-skills-ga",
+          "date": "2026-12-18",
+          "tags": [
+            "Agent",
+            "开发工具"
+          ],
+          "status": "正式上线",
+          "title": "Claude Code 正式开放由 MCP 服务器提供的 Skills",
+          "summary": "Claude Code 2.1.353 将来自 MCP 服务器的 Skills 转为正式可用。该版还更新了命令行 JSON 输出，可在后台工作触发新一轮时返回先前轮次的答案。",
+          "impact": "团队可以从同一个 MCP 服务分发工作流程，使用结构化输出的自动化也更容易保留前几轮答复。",
+          "sources": [
+            {
+              "label": "Claude Code 2.1.353 发布记录",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+            }
+          ]
+        },
+        {
+          "id": "github-copilot-kimi-k3-mai-retirement",
+          "date": "2026-12-18",
+          "tags": [
+            "开发工具",
+            "模型下线"
+          ],
+          "status": "已下线",
+          "title": "GitHub Copilot 下线 Kimi K3 和 MAI-Code-1.1-Flash",
+          "summary": "GitHub 确认两款模型已从 Copilot 聊天、内联编辑、Agent 模式和代码补全中下线，分别建议改用 Kimi K3.1 Pro 和 MAI Code 2 Flash。",
+          "impact": "依赖旧模型的工作流和集成需要切换模型。Business 和 Enterprise 管理员可以在 Copilot 策略里核对替代模型的访问权限。",
+          "sources": [
+            {
+              "label": "GitHub 下线公告",
+              "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+            }
+          ]
+        },
+        {
+          "id": "vercel-token-pass-holiday-bundle",
+          "date": "2026-12-18",
+          "tags": [
+            "API 定价",
+            "开发工具"
+          ],
+          "status": "限时上线",
+          "title": "Vercel 将 Pro 与 Token Pass 的首月合计定为 10 美元",
+          "summary": "美西 12 月 18 日 13:30 起，首次使用 Pro 和 Token Pass 的团队可用 10 美元订阅首月，含最多 100 美元适用模型额度和 20 美元 Pro 基础设施额度。活动截至美西 2027 年 1 月 3 日 23:59。",
+          "impact": "适合在 AI Gateway 上试跑模型接入。首月后自动按每月 25 美元续费，超额用量、席位与附加项目单独收费。",
+          "sources": [
+            {
+              "label": "Vercel 活动公告",
+              "url": "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass"
+            },
+            {
+              "label": "套餐规则",
+              "url": "https://vercel.com/docs/plans/pro-plan/holiday-bundle"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-inkling2-b13519",
+          "date": "2026-12-19",
+          "tags": [
+            "可自部署模型",
+            "推理工具"
+          ],
+          "status": "预发布",
+          "title": "llama.cpp 减少 Inkling 2 滑动窗口注意力的重复复制",
+          "summary": "llama.cpp 的 b13519 预发布版合入 Inkling 2 推理优化，减少滑动窗口注意力层中重复的数据复制。",
+          "impact": "贡献者在 RTX 5090 上进行了有限测试。128 token 前缀的预填充中位吞吐量提升约 5%，解码提升约 1%，其他长度的预填充结果随场景变化。",
+          "sources": [
+            {
+              "label": "llama.cpp b13519 发布记录",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13519"
+            },
+            {
+              "label": "改动和测试记录",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/35177"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "cutoff": "2026-12-18T16:30:00Z",
       "intro": "Thinking Machines 把实时语音、视频和屏幕共享放进同一个交互模型，Mistral 公开预览两款可自部署模型，Meta 则把实时语音 API 定价为每分钟 0.02 美元。本期覆盖美西 12 月 17 日 08:30 至 12 月 18 日 08:30。",
