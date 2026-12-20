@@ -2,6 +2,107 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-20",
+      "cutoff": "2026-12-20T16:30:00Z",
+      "intro": "LiveKit 的语音 Agent 测试版恢复电话答录检测和菜单导航，Qwen Code 增加 Java 嵌入式 Agent 支持。本期覆盖美西 12 月 19 日 08:30 至 12 月 20 日 08:30。",
+      "stories": [
+        {
+          "id": "livekit-agents-2-beta3-ivr",
+          "date": "2026-12-19",
+          "tags": [
+            "实时语音",
+            "Agent"
+          ],
+          "status": "Beta",
+          "title": "LiveKit Agents 2.0 Beta 恢复答录检测和电话菜单导航",
+          "summary": "2.0.0b3 恢复了在语音 Agent 开口前识别外呼 SIP 电话首段问候的功能。识别到自动语音菜单（IVR）时，默认进入导航，也可单独启动菜单导航。",
+          "impact": "语音 Agent 可先处理电话菜单，再与接听人对话。该版本还修复了语音任务结束却没有播报时未返回监听状态的问题。",
+          "sources": [
+            {
+              "label": "LiveKit 2.0.0b3 发布记录",
+              "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%402.0.0b3"
+            },
+            {
+              "label": "LiveKit 答录与 IVR 文档",
+              "url": "https://docs.livekit.io/telephony/features/answering-machine-detection/"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0308-managed-spring-boot",
+          "date": "2026-12-19",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "Qwen Code 新增 Spring Boot Starter，托管本地运行时有升级问题",
+          "summary": "v0.30.8 新增可选启用的 Spring Boot Starter，支持在 Java 应用中嵌入 Managed Agent，也支持在注册的外部工作区执行指定版本的 Agent 定义。",
+          "impact": "Java 团队获得了直接集成 Agent 的入口。官方指出，该版本缺少 Managed 运行时下载产物，旧版 Managed 本地数据库升级也会遇到校验失败，依赖这些功能的部署需要核对版本。",
+          "sources": [
+            {
+              "label": "Qwen Code v0.30.8 发布说明",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8"
+            }
+          ]
+        },
+        {
+          "id": "hermes-agent-108-scheduling",
+          "date": "2026-12-20",
+          "tags": [
+            "Agent",
+            "自动化"
+          ],
+          "status": "正式发布",
+          "title": "Hermes Agent 支持错峰排程和合并处理 Webhook 事件",
+          "summary": "v1.0.8 允许定时任务错开启动时间，同一轮执行可以处理多条不同的 Webhook 事件，并支持不同 Agent 共享项目。桌面安装包覆盖 Apple Silicon Mac、Windows 和 Linux。",
+          "impact": "同时排程的任务可以减少集中启动，短时间内收到多条事件时也可以合并处理。",
+          "sources": [
+            {
+              "label": "Hermes Agent v1.0.8 发布说明",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"
+            }
+          ]
+        },
+        {
+          "id": "opencode-266-remote-web-gui-plugins",
+          "date": "2026-12-19",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布 · 插件功能实验性",
+          "title": "OpenCode 将实验性 GUI 插件扩展到 Web 和远程服务器",
+          "summary": "OpenCode 2.6.6 的 Web 界面可以加载实验性第三方 GUI 插件，桌面端连接远程 OpenCode 服务器时也能加载。插件按服务器分别管理。",
+          "impact": "把开发环境放在远程机器上的团队，可在同一客户端使用远程环境对应的图形插件。插件支持仍处实验阶段。",
+          "sources": [
+            {
+              "label": "OpenCode v2.6.6 发布说明",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6"
+            }
+          ]
+        },
+        {
+          "id": "opensandbox-132-rc1-runtime-metrics",
+          "date": "2026-12-20",
+          "tags": [
+            "开发工具",
+            "Agent 基础设施"
+          ],
+          "status": "候选版",
+          "title": "OpenSandbox 候选版加入文件变更流和资源压力指标",
+          "summary": "OpenSandbox 1.3.2-rc.1 可在服务端实时输出 Linux 文件变更，并提供可选的 cgroup v2 CPU、内存和 I/O 压力指标。Fast Sandbox 新增独立的暂停保留期限。",
+          "impact": "运营多组 Agent 时，可以追踪工作区发生的变化，并区分资源不足和任务本身耗时。候选版已提供容器镜像，独立服务端、CLI 和 SDK 软件包列入 1.3.2 稳定版发布。",
+          "sources": [
+            {
+              "label": "OpenSandbox 1.3.2-rc.1 发布说明",
+              "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "cutoff": "2026-12-19T16:30:00Z",
       "intro": "Meta 发布可在消费级硬件上运行的多模态模型，GitHub Copilot 将 Gemini Helium 加入按量计费的套餐。本期覆盖美西 12 月 18 日 08:30 至 12 月 19 日 08:30。",
