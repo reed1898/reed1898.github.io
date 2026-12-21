@@ -2,6 +2,366 @@
   "version": 1,
   "issues": [
     {
+      "start": "2026-12-12",
+      "end": "2026-12-18",
+      "lead": "openai-gpt-live-12",
+      "intro": "本周 OpenAI、Google、Meta 和 Thinking Machines 相继更新实时语音或视频能力。OpenAI 与 Google 已列出视频会话费率，Meta 公布的是语音连接费率。视频生成方面，Seedance 2.6 旗舰版支持 4K。开发者侧，Cline 被 Replit 收购，多款开放权重模型降低了本地部署门槛。",
+      "stories": [
+        {
+          "id": "openai-gpt-live-12",
+          "date": "2026-12-18",
+          "tags": [
+            "实时语音与视频",
+            "API 定价"
+          ],
+          "status": "正式上线",
+          "title": "OpenAI 上线 GPT‑Live‑1.2，可边听、边说、边看共享视频",
+          "summary": "GPT‑Live‑1.2 在对话中可处理手机摄像头或共享屏幕。ChatGPT 的 iOS 和 Android 端向 Plus、Pro、Business、Enterprise 开放视频和屏幕共享，Free 与 Go 默认使用语音版 Quip。",
+          "impact": "API 活跃会话纯音频每分钟 0.05 美元，分享视频时每分钟 0.07 美元，委派模型和工具另计。摄像头导览和实时客服可以用一套会话理解画面并回应。",
+          "sources": [
+            {
+              "label": "OpenAI 发布公告",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            },
+            {
+              "label": "OpenAI 模型页与费率",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+            }
+          ],
+          "metric": {
+            "value": "$0.07",
+            "label": "视频会话每分钟",
+            "note": "GPT‑Live‑1.2 API 活跃会话，委派模型与工具另计。"
+          }
+        },
+        {
+          "id": "seedance-26-force-api",
+          "date": "2026-12-15",
+          "tags": [
+            "视频生成",
+            "API 定价"
+          ],
+          "status": "大会发布 · 旗舰 API 开放",
+          "title": "Seedance 2.6 旗舰版支持原生 4K，Flash 版面向高频创作",
+          "summary": "火山引擎在上海 FORCE 大会发布旗舰版和 Flash 版。旗舰支持 720p、1080p 和 4K，Flash 最高 1080p。模型支持用图像、视频或音频作参考，也能编辑和延长已有视频，单次可生成 4 至 30 秒。",
+          "impact": "截至本周末，旗舰版已提供 API，Flash 的 API 尚待开放。火山方舟估价示例中，16:9、5 秒、无视频输入的旗舰版 1080p 输出约 18.71 元，4K 约 30.13 元。",
+          "sources": [
+            {
+              "label": "火山引擎发布演示",
+              "url": "https://www.sina.cn/news/detail/5376746356737213.html"
+            },
+            {
+              "label": "火山方舟调用说明",
+              "url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh"
+            },
+            {
+              "label": "火山方舟定价",
+              "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+            }
+          ],
+          "metric": {
+            "value": "¥30.13",
+            "label": "5 秒 4K 视频估价",
+            "note": "火山方舟旗舰版，16:9，无视频输入。"
+          }
+        },
+        {
+          "id": "four-states-ai-safety-lawsuit",
+          "date": "2026-12-16",
+          "tags": [
+            "行业事件",
+            "监管"
+          ],
+          "status": "已起诉",
+          "title": "美国四州起诉多家前沿 AI 公司，要求独立安全监督",
+          "summary": "罗得岛、肯塔基、新墨西哥和新罕布什尔州总检察长在罗得岛联邦地区法院起诉多家 AI 公司。诉方要求任命独立监督人员，并在安全条件满足之前限制新的高风险模型开发或部署。被告包括 OpenAI、Anthropic、Google、Meta、阿里巴巴和 DeepSeek 等相关实体。",
+          "impact": "诉请若获准，可能影响部分新模型的发布流程和时间。本周的事实进展是诉状已提交。",
+          "sources": [
+            {
+              "label": "新墨西哥州司法部公布的诉状",
+              "url": "https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf#page=10"
+            }
+          ]
+        },
+        {
+          "id": "gemini-live-duplex-1",
+          "date": "2026-12-16",
+          "tags": [
+            "实时语音与视频",
+            "并发",
+            "API 定价"
+          ],
+          "status": "Duplex 预览 · Live 1 正式上线",
+          "title": "Gemini Live Duplex 1 支持全双工互动，付费档上限 10 至 50 路",
+          "summary": "Duplex 1 支持同时听、说和理解视频输入，还能异步调用工具。同期正式上线的 Gemini Live 1 提供 70 多种语言和 2,000 多种预设声音。",
+          "impact": "Duplex 1 付费档纯音频每分钟 0.09 美元，加每秒 1 帧的视频输入为 0.105 美元，后台推理另计。公布的免费档为 1 路，付费三档为 10、25、50 路，以项目实际配额为准。",
+          "sources": [
+            {
+              "label": "Google 发布公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+            },
+            {
+              "label": "Gemini API 定价",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+            },
+            {
+              "label": "Gemini API 并发限制",
+              "url": "https://aistudio.google.com/docs/rate-limits#gemini-live-duplex-1"
+            }
+          ],
+          "metric": {
+            "value": "50 路",
+            "label": "Duplex 1 公布的最高并发档",
+            "note": "付费 Tier 3 会话上限，实际额度按项目核对。"
+          }
+        },
+        {
+          "id": "meta-muse-realtime-voice",
+          "date": "2026-12-17",
+          "tags": [
+            "实时语音与视频",
+            "API 定价"
+          ],
+          "status": "API 上线",
+          "title": "Meta 上线 Muse Realtime Voice，语音连接每分钟 0.02 美元",
+          "summary": "Muse Realtime Voice 支持 11 种语言和 200 多种声音，会话最长 60 分钟。复杂任务可以交给已有 Agent 或 Muse 文本模型处理。",
+          "impact": "按实际连接秒数收费，静默计入，委派推理另计。Meta Model API 的受限地区包括中国大陆、香港和澳门。",
+          "sources": [
+            {
+              "label": "Meta 开发者公告",
+              "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice"
+            },
+            {
+              "label": "Meta API 定价",
+              "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+            },
+            {
+              "label": "Meta 地区政策",
+              "url": "https://dev.meta.ai/legal/geographic-use-policy"
+            }
+          ]
+        },
+        {
+          "id": "inkling-interaction-preview",
+          "date": "2026-12-17",
+          "tags": [
+            "实时语音与视频",
+            "Agent"
+          ],
+          "status": "美国预览",
+          "title": "Inkling Interaction 可边看共享屏幕边对话",
+          "summary": "Thinking Machines Lab 的模型持续接收语音、摄像头或屏幕共享，可判断何时插话，也能在对话继续时并行处理工具任务。",
+          "impact": "美国 18 岁及以上用户可免费体验，每天最多 15 次、每次最多 6 分钟，须验证支付方式。开发者 API 当前面向少数合作伙伴，其他开发者可登记候补。",
+          "sources": [
+            {
+              "label": "Thinking Machines Lab 发布公告",
+              "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+            }
+          ]
+        },
+        {
+          "id": "google-flow-agent-preview",
+          "date": "2026-12-15",
+          "tags": [
+            "视频生成",
+            "Agent"
+          ],
+          "status": "早期预览",
+          "title": "Google Flow Agent 能在同一对话中制作 60 秒多镜头视频",
+          "summary": "Flow 可拆解镜头、生成画面和旁白、对齐配乐，再修改单独片段。早期预览面向符合条件的 Google AI Ultra 订阅者，限桌面网页端。",
+          "impact": "创作者可以保留已完成的镜头，集中修改不满意的片段。预览期间规划和执行代码免额外费用，生成图像和视频仍消耗标准 Flow 点数。",
+          "sources": [
+            {
+              "label": "Google Flow 公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+            }
+          ]
+        },
+        {
+          "id": "apple-intelligence-mainland-qwen",
+          "date": "2026-12-14",
+          "tags": [
+            "AI 产品",
+            "千问"
+          ],
+          "status": "随系统更新上线",
+          "title": "Apple 智能在中国大陆上线，Siri 等入口可选用千问",
+          "summary": "Apple 随 iOS、iPadOS 和 macOS 27.3 在中国大陆开放多项 Apple 智能功能。Siri、写作工具和视觉智能可选接入千问。",
+          "impact": "千问进入系统级入口。支持机型包括 iPhone 15 Pro 系列、iPhone 16 及更新机型，以及符合条件的 iPad 和 Mac。系统语言与 Siri 需用英语或简体中文，至少预留 7 GB 存储空间。",
+          "sources": [
+            {
+              "label": "Apple 中国支持说明",
+              "url": "https://support.apple.com/zh-cn/127035"
+            },
+            {
+              "label": "Apple 系统发布公告",
+              "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/"
+            }
+          ]
+        },
+        {
+          "id": "openai-skydive-macos",
+          "date": "2026-12-14",
+          "tags": [
+            "AI 产品",
+            "Agent"
+          ],
+          "status": "开始推送",
+          "title": "OpenAI 推出 Skydive，可用语音实时操控 Mac",
+          "summary": "Skydive 在 ChatGPT 的 macOS 应用中读取屏幕并执行点击、输入和导航，用户可在运行中介入。首批面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户。",
+          "impact": "电脑操作开始与实时语音结合。听取语音和执行动作会消耗 ChatGPT 与 Codex 的共享额度。Pro 用户用加购点数时，默认速度每分钟 50 点。",
+          "sources": [
+            {
+              "label": "OpenAI Skydive 公告",
+              "url": "https://openai.com/index/meet-skydive/"
+            },
+            {
+              "label": "OpenAI Plus 与 Pro 用量表",
+              "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans"
+            }
+          ]
+        },
+        {
+          "id": "replit-acquires-cline",
+          "date": "2026-12-16",
+          "tags": [
+            "开发工具",
+            "行业事件"
+          ],
+          "status": "已宣布收购",
+          "title": "Replit 收购开源编程 Agent Cline",
+          "summary": "Replit 宣布收购 Cline 团队和技术，计划把 Cline 的本地及企业内部部署能力与 Replit 云端产品结合。公告确认 Cline 继续采用 Apache 2.0 许可。",
+          "impact": "企业开发团队可以关注两家产品在本地模型、内部部署和管理能力上的衔接。",
+          "sources": [
+            {
+              "label": "Replit 收购公告",
+              "url": "https://replit.com/news/replit-acquires-cline"
+            },
+            {
+              "label": "Cline 官方公告",
+              "url": "https://cline.bot/announcement"
+            }
+          ]
+        },
+        {
+          "id": "langchain-raven-1",
+          "date": "2026-12-16",
+          "tags": [
+            "开发工具",
+            "Agent 评估"
+          ],
+          "status": "已发布",
+          "title": "LangChain 发布 Raven‑1，可追溯 Agent 的评估依据",
+          "summary": "Raven‑1 针对长 Agent 轨迹，给出评估标签、概率及证据片段，可定位到支撑结论的具体消息和工具调用。",
+          "impact": "上线后的 Agent 可以按执行记录做抽查。LangSmith 在线评估免费至 12 月 31 日。公开标价为每请求 0.00075 美元，加每百万输入 token 0.0025 美元，超过 20 万 token 的部分按输入价的 20% 计。",
+          "sources": [
+            {
+              "label": "LangChain 发布公告",
+              "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+            }
+          ]
+        },
+        {
+          "id": "deepseek-v41-flash-1214",
+          "date": "2026-12-14",
+          "tags": [
+            "可自部署模型",
+            "API 定价",
+            "并发"
+          ],
+          "status": "正式上线 · 权重公开",
+          "title": "DeepSeek 更新 Flash，强化长程任务与并行工具调用",
+          "summary": "DeepSeek-V4.1-Flash-1214 更新了网页、App 和 API，兼容现有 deepseek-flash 模型名，同时以 MIT 许可发布权重。",
+          "impact": "官方列出普通账户 Flash 上限为 2,500 并发，提额账户另有按 user_id 上限。高峰每百万输入 token 缓存命中 0.04 元、未命中 2 元，输出 8 元，空闲时段半价。",
+          "sources": [
+            {
+              "label": "DeepSeek 更新日志",
+              "url": "https://api-docs.deepseek.com/updates/"
+            },
+            {
+              "label": "DeepSeek 官方模型卡",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            },
+            {
+              "label": "DeepSeek API 价格",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+            },
+            {
+              "label": "DeepSeek API 并发说明",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/"
+            }
+          ]
+        },
+        {
+          "id": "mistral-5-open-preview",
+          "date": "2026-12-17",
+          "tags": [
+            "可自部署模型",
+            "API 定价"
+          ],
+          "status": "公开预览",
+          "title": "Mistral 5 发布 Nano 与 Flash 开放权重预览",
+          "summary": "两款模型均支持图像输入和 100 万 token 上下文。Nano 约 950 亿总参数、67 亿激活，官方模型卡列出单张 H100 或 H200 的部署配置。",
+          "impact": "Mistral API 每百万 token 的输入和输出价，Nano 为 0.105 和 0.30 美元，Flash 为 0.21 和 0.60 美元。自部署和商用须遵守 Mistral 5 Ecosystem Open-Weight License。",
+          "sources": [
+            {
+              "label": "Mistral 发布与定价公告",
+              "url": "https://mistral.ai/news/mistral-5/"
+            },
+            {
+              "label": "Mistral 官方 Nano 模型卡",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            }
+          ]
+        },
+        {
+          "id": "meta-muse-glimmer-15",
+          "date": "2026-12-18",
+          "tags": [
+            "可自部署模型",
+            "多模态"
+          ],
+          "status": "权重公开",
+          "title": "Meta 开放 Muse Glimmer 1.5，30B 模型支持图像和视频输入",
+          "summary": "Meta 以 Apache 2.0 许可发布 Muse Glimmer 1.5 的全精度及量化权重，模型支持约 100 万 token 上下文。",
+          "impact": "官方列出的本地部署硬件包括 24 GB 显存的 RTX 4090。量化版本让视频理解与开发工具有了消费级硬件上的本地选项，实际可用上下文取决于内存和量化配置。",
+          "sources": [
+            {
+              "label": "Meta 模型公告",
+              "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "label": "Meta 官方模型卡",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            }
+          ]
+        },
+        {
+          "id": "huggingface-diffusers-js",
+          "date": "2026-12-15",
+          "tags": [
+            "可自部署模型",
+            "浏览器",
+            "视频生成"
+          ],
+          "status": "预览",
+          "title": "Hugging Face 用 Diffusers.js 把图片、视频和音乐生成带进浏览器",
+          "summary": "Diffusers.js 用 WebGPU 在本地运行扩散模型，支持图像生成和编辑、短视频和音乐等任务。",
+          "impact": "支持 WebGPU 的浏览器可以直接运行，首次通常需要下载数 GB 权重。适合验证本地生成流程，预览接口和各模型的许可需分别核对。",
+          "sources": [
+            {
+              "label": "Hugging Face 发布公告",
+              "url": "https://huggingface.co/blog/diffusersjs"
+            },
+            {
+              "label": "官方代码库",
+              "url": "https://github.com/huggingface/diffusers.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "start": "2026-12-05",
       "end": "2026-12-11",
       "lead": "gemini-agent",
@@ -10,66 +370,114 @@
         {
           "id": "gemini-agent",
           "date": "2026-12-09",
-          "tags": ["Agent", "企业软件"],
+          "tags": [
+            "Agent",
+            "企业软件"
+          ],
           "status": "扩大开放",
           "title": "Gemini 企业 Agent 进入 Workspace",
           "summary": "Google 在全球扩大企业访问，把 Gemini Agent 接入 Gmail 和 Sheets，可在获得权限后拟回复、整理数据或协调日程。可配置的专用 Agent「minis」进入预览。管理员当天可选用 Claude Opus 5.5 和 Sonnet 5.5，OpenAI 模型预览则计划于随后一周推出。",
           "impact": "团队可以从每周管道报告这类可复核的任务开始试用。团队 minis 拥有独立 Workspace 账户，管理员需要为它们单独设置访问权限。",
           "sources": [
-            {"label": "Google 官方公告", "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"}
+            {
+              "label": "Google 官方公告",
+              "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+            }
           ]
         },
         {
           "id": "gemini-transcribe",
           "date": "2026-12-10",
-          "tags": ["语音", "API"],
+          "tags": [
+            "语音",
+            "API"
+          ],
           "status": "开始推出",
           "title": "Google 发布实时与批量语音转写模型",
           "summary": "Gemini Transcribe Live 1 支持 88 种语言，面向实时语音 Agent 和 8 kHz 电话音频。批量版 Gemini Transcribe 1 支持最长 8 小时录音和词级时间戳。两者开始通过 Gemini API 和 AI Studio 提供。",
           "impact": "语音 Agent 可用实时版接收通话输入，字幕和录音归档可使用带时间戳的批量版。两款模型均支持自定义词表，便于识别行业术语。",
-          "metric": {"value": "88", "label": "种语言", "note": "Gemini Transcribe Live 1 实时转写"},
+          "metric": {
+            "value": "88",
+            "label": "种语言",
+            "note": "Gemini Transcribe Live 1 实时转写"
+          },
           "sources": [
-            {"label": "Google 官方发布", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}
+            {
+              "label": "Google 官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+            }
           ]
         },
         {
           "id": "anthropic-risk",
           "date": "2026-12-10",
-          "tags": ["行业", "AI 治理"],
+          "tags": [
+            "行业",
+            "AI 治理"
+          ],
           "status": "报告已发布",
           "title": "Anthropic 更新风险评估，推迟前沿模型预训练",
           "summary": "Anthropic 将自动化 AI 研发的灾难性风险评估从「低」更新为「不确定」。公司称下一次前沿模型预训练推迟至 2027 年 1 月，以加强权重安全与模型对齐。",
           "impact": "这个案例显示风险评估可以直接改变研发排期。Anthropic 也保留了较小规模研发、实验性预训练和现有基础模型的后训练。",
           "sources": [
-            {"label": "Anthropic 风险评估更新", "url": "https://www.anthropic.com/news/risk-report-updates"}
+            {
+              "label": "Anthropic 风险评估更新",
+              "url": "https://www.anthropic.com/news/risk-report-updates"
+            }
           ]
         },
         {
           "id": "happywan",
           "date": "2026-12-08",
-          "tags": ["视频", "API 价格"],
+          "tags": [
+            "视频",
+            "API 价格"
+          ],
           "status": "已上线",
           "title": "HappyWan 单次可生成 45 秒视频",
           "summary": "阿里巴巴发布 HappyWan，单次最多生成 45 秒，可使用最多 70 项多模态参考。阿里云百炼已提供 API。以北京地域标准版 happywan 为例，480P、720P、1080P 的输入和输出视频分别计费，对应单价均为每秒 0.30、0.60、1.20 元。",
           "impact": "更长的单次输出给连续镜头留出更多空间。按上述价格，生成 45 秒 1080P 视频且未传入视频素材时，输出费用为 54 元。",
-          "metric": {"value": "45", "label": "秒", "note": "HappyWan 单次生成上限"},
+          "metric": {
+            "value": "45",
+            "label": "秒",
+            "note": "HappyWan 单次生成上限"
+          },
           "sources": [
-            {"label": "阿里云发布公告", "url": "https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855"},
-            {"label": "百炼官方价目表", "url": "https://help.aliyun.com/zh/model-studio/model-pricing"}
+            {
+              "label": "阿里云发布公告",
+              "url": "https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855"
+            },
+            {
+              "label": "百炼官方价目表",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
           ]
         },
         {
           "id": "ling-flash",
           "date": "2026-12-07",
-          "tags": ["开放权重", "自部署"],
+          "tags": [
+            "开放权重",
+            "自部署"
+          ],
           "status": "权重已公开",
           "title": "Ling-3.2-flash 开放多模态模型权重",
           "summary": "inclusionAI 在 Hugging Face 以 MIT 许可证公布权重。模型卡标注总参数 5600 亿、每个 token 激活约 250 亿，支持文本、图像和视频输入。官方提供 SGLang 与 vLLM 推理方案。",
           "impact": "适合评估长文档和多模态问答的自托管方案。官方百万 token 上下文配置需要多张数据中心 GPU，容量规划仍需考虑总权重和上下文长度。",
-          "metric": {"value": "100 万", "label": "token", "note": "Ling-3.2-flash 上下文窗口"},
+          "metric": {
+            "value": "100 万",
+            "label": "token",
+            "note": "Ling-3.2-flash 上下文窗口"
+          },
           "sources": [
-            {"label": "inclusionAI 模型卡", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"},
-            {"label": "权重发布记录", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main"}
+            {
+              "label": "inclusionAI 模型卡",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+            },
+            {
+              "label": "权重发布记录",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main"
+            }
           ]
         },
         {
