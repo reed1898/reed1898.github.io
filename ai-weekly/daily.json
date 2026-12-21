@@ -2,6 +2,123 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-21",
+      "cutoff": "2026-12-21T16:30:00Z",
+      "intro": "OpenAI 向部分合作伙伴开放 GPT-Ada，Anthropic 纳入纳斯达克 100 指数生效。自部署方面，llama.cpp 开始支持用磁盘承载部分长上下文缓存。本期覆盖美西 12 月 20 日 08:30 至 12 月 21 日 08:30。",
+      "stories": [
+        {
+          "id": "openai-voyager-gpt-ada",
+          "date": "2026-12-21",
+          "tags": [
+            "AI 产品",
+            "Agent",
+            "开发工具"
+          ],
+          "status": "合作伙伴开放",
+          "title": "OpenAI 推出 Voyager，向部分机构开放 GPT-Ada",
+          "summary": "Voyager 面向选定企业和研究机构，按具体用途授予新模型访问权限。首个模型为 GPT-Ada，合作方可通过 Codex、OpenAI API 或合作伙伴平台使用。OpenAI 同期展示了用该模型制作的可编辑 Unreal Engine 游戏场景。",
+          "impact": "开发团队可以观察高能力模型如何进入 3D 资产制作、代码和工程工作流。公开公告列出机构申请入口，未公布通用 API 价格。",
+          "sources": [
+            {
+              "label": "OpenAI Voyager 公告",
+              "url": "https://openai.com/index/voyager/"
+            },
+            {
+              "label": "OpenAI 游戏制作案例",
+              "url": "https://openai.com/index/next-generation-game-development/"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-nasdaq-100-effective",
+          "date": "2026-12-21",
+          "tags": [
+            "行业事件",
+            "指数"
+          ],
+          "status": "已生效",
+          "title": "Anthropic 正式纳入纳斯达克 100 指数",
+          "summary": "纳入安排于美国市场 12 月 21 日开盘前生效。纳斯达克此前公告，Anthropic（ANT）通过新上市公司快速纳入条款，在年度调整中加入指数。",
+          "impact": "Anthropic 由此进入跟踪 Nasdaq-100 的投资产品所跟踪的一篮子股票。生效日为 12 月 21 日，最初公告发布于 12 月 3 日。",
+          "sources": [
+            {
+              "label": "纳斯达克原始公告（Stockwatch 刊载）",
+              "url": "https://www.stockwatch.com/News/Item/U-z9889708-U%21NDAQ-20261203/U/NDAQ"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-sparse-kv-cache-disk",
+          "date": "2026-12-21",
+          "tags": [
+            "可自部署模型",
+            "推理工具"
+          ],
+          "status": "预发布",
+          "title": "llama.cpp 允许部分稀疏注意力模型把 KV 缓存放到磁盘",
+          "summary": "b13576 预发布版可以把稀疏注意力层的键值缓存放进内存映射文件，常用数据由操作系统缓存。更新涵盖 Qwen4、部分 DeepSeek 架构及 Mistral NemoChonk 等受支持的稀疏架构。",
+          "impact": "长上下文超出显存时，可以用磁盘和系统内存分担缓存。项目在 RTX PRO 6000 的单项 Qwen4 测试中观察到较慢的预填充和解码，因此需要在上下文容量与速度之间取舍。",
+          "sources": [
+            {
+              "label": "llama.cpp b13576 发布记录",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13576"
+            },
+            {
+              "label": "支持范围与测试记录",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/34174"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0309-dingtalk-prewarm",
+          "date": "2026-12-20",
+          "tags": [
+            "开发工具",
+            "Agent",
+            "并发"
+          ],
+          "status": "正式发布",
+          "title": "Qwen Code 接入钉钉登录，并可给本地 Agent 预热工作进程",
+          "summary": "v0.30.9 为 Web Shell 加入钉钉 OAuth 2.0 登录，并为本地进程模式的 Managed Agent 增加按需启用的预热进程池。该版还修复了上一版本遇到 HTTP 429 时重试等待过长的问题。",
+          "impact": "团队可用钉钉作为登录入口，预热池可减少本地任务启动等待。项目公布的测试中，预热进程交接中位数为 13.2 毫秒，同一测试的冷启动为 780 毫秒。",
+          "metric": {
+            "value": "13.2 ms",
+            "label": "预热交接中位数",
+            "note": "Qwen Code 项目测试，本地进程模式，冷启动为 780 ms。"
+          },
+          "sources": [
+            {
+              "label": "Qwen Code v0.30.9 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-20261217-quota-fallback-fal",
+          "date": "2026-12-21",
+          "tags": [
+            "Agent",
+            "视频生成",
+            "开发工具"
+          ],
+          "status": "正式发布",
+          "title": "OpenClaw 支持在模型额度耗尽后接续任务，并修正 FAL 视频参数",
+          "summary": "OpenClaw 稳定版 v2026.12.17 于美西 12 月 21 日公开发布。模型额度耗尽时，符合条件的轮次可换备用模型接着跑。FAL 视频生成也会在支持的模型上按请求使用分辨率和时长。",
+          "impact": "长任务可以保留已完成的工作。视频流程可以按所选模型的支持范围指定输出规格。该版本还修复了网关重启后逾期的单次提醒可能重复触发的问题。",
+          "sources": [
+            {
+              "label": "OpenClaw GitHub 发布记录",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.17"
+            },
+            {
+              "label": "OpenClaw 完整变更说明",
+              "url": "https://docs.openclaw.ai/releases/2026.12.17"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "cutoff": "2026-12-20T16:30:00Z",
       "intro": "LiveKit 的语音 Agent 测试版恢复电话答录检测和菜单导航，Qwen Code 增加 Java 嵌入式 Agent 支持。本期覆盖美西 12 月 19 日 08:30 至 12 月 20 日 08:30。",
