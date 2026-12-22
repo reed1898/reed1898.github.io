@@ -2,6 +2,175 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-22",
+      "cutoff": "2026-12-22T16:30:00Z",
+      "intro": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 并维持原价，OpenAI 在 Daybreak 中推出受控安全模型 GPT-6.2 Cyber，月之暗面发布首个轻量模型 Kimi K3.2 Flash。政策方面，美国国会高票通过《2026 年出口管制现代化法案》待总统签署。本期覆盖美西 12 月 21 日 08:30 至 12 月 22 日 08:30。",
+      "stories": [
+        {
+          "id": "anthropic-claude-5-6",
+          "date": "2026-12-21",
+          "tags": [
+            "AI 产品",
+            "模型发布",
+            "API 定价",
+            "开发工具"
+          ],
+          "status": "正式上线",
+          "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，维持原价并上线 3D Builds",
+          "summary": "两款模型均支持 1M 上下文并默认开启思考模式，定价与上一代相同：Opus 5.6（claude-opus-5-6）输入 $4 / 输出 $20（每百万 Token），Sonnet 5.6（claude-sonnet-5-6）输入 $2 / 输出 $10。Opus 5.6 重点强化复杂编程、视觉与空间理解，并新增可交互 3D 模型制品 Claude 3D Builds；Sonnet 5.6 成为 claude.ai 免费版默认模型。12 月 21 日至 1 月 3 日，符合条件的付费套餐额度最高提升至 2 倍。",
+          "impact": "已上线 Claude 平台、AWS（Claude Code 注明暂未接入 bedrock-mantle）、Google Cloud 及 Microsoft Foundry。两款模型对生物、网络安全、密码学及 LLM 预训练研究等高风险请求设有保守拦截并可能自动回退至旧版模型；在 Claude Code v2.1.354 中，Enterprise 套餐默认关闭 5.6，需管理员手动开启。",
+          "metric": {
+            "value": "$4/$20",
+            "label": "Opus 5.6 百万 Token 价",
+            "note": "输入/输出与上代同价，Sonnet 5.6 为 $2/$10；均支持 1M 上下文。"
+          },
+          "sources": [
+            {
+              "label": "Anthropic 官方公告",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "label": "Claude Code v2.1.354 发布记录",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+            }
+          ]
+        },
+        {
+          "id": "openai-gpt-6-2-cyber-daybreak",
+          "date": "2026-12-21",
+          "tags": [
+            "模型发布",
+            "网络安全",
+            "API 定价"
+          ],
+          "status": "受控开放",
+          "title": "OpenAI 发布安全模型 GPT-6.2 Cyber，扩展 Daybreak 受控访问",
+          "summary": "GPT-6.2 Cyber 面向漏洞挖掘、无源码二进制与固件分析、直接打补丁及自我红队验证。在 Chrome 渲染器漏洞基准 ExploitBench Plus 中，该模型实现 82.7% 的任意代码执行率（Gemini Titanium 为 63.5%，Mythos 5.2 为 36.5%），输出 Token 用量较 Gemini 少 5 倍以上。OpenAI 同步向全部 Daybreak Red 客户开放拒答更少的 GPT-6.3 Astra，并扩大 Daybreak Blue 测试范围。",
+          "impact": "仅限通过审核的 Daybreak Red 机构访问（含 Amazon Bedrock 渠道）。官方定价页显示 gpt-6.2-cyber 短上下文输入 $40 / 输出 $200 / 缓存读取 $2（每百万 Token），长上下文为 $80 / $300 / $4，30 分钟与 12 小时缓存写入另计。安全与固件团队可重点关注其无源码分析能力。",
+          "metric": {
+            "value": "82.7%",
+            "label": "ExploitBench Plus 得分",
+            "note": "Chrome 渲染器任意代码执行率，对比 Gemini Titanium 63.5%。"
+          },
+          "sources": [
+            {
+              "label": "OpenAI GPT-6.2 Cyber 公告",
+              "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+            },
+            {
+              "label": "OpenAI API 定价文档",
+              "url": "https://developers.openai.com/api/docs/pricing"
+            }
+          ]
+        },
+        {
+          "id": "kimi-k3-2-flash",
+          "date": "2026-12-22",
+          "tags": [
+            "模型发布",
+            "API 定价",
+            "可自部署模型",
+            "Agent"
+          ],
+          "status": "产品端上线 · API 与权重即将开放",
+          "title": "月之暗面发布首个轻量模型 Kimi K3.2 Flash，支持 1M 上下文与图片视频输入",
+          "summary": "Kimi K3.2 Flash 是 Kimi 序列首个聚焦速度与成本的 Flash 模型，支持 100 万 Token 上下文及原生图片、视频输入，定位于文档处理、信息抽取、低延迟应用以及配合 K3.1 Pro 运行的并行子 Agent。该模型于 12 月 22 日起在 Kimi.ai、移动端、Kimi Work 和 Kimi Code 分批上线（预计 12 小时内覆盖全部用户）。",
+          "impact": "官方公布的 API 计划定价为每百万 Token 输入 $0.30、输出 $1.20，缓存读取 $0.006（较未缓存低 98%）。API 与开源模型权重将在未来数周开放；该模型已完成华为昇腾 950DT 和平头哥真武 M890 等芯片的适配优化。",
+          "metric": {
+            "value": "$0.30/$1.20",
+            "label": "K3.2 Flash 百万 Token 价",
+            "note": "计划中的 API 输入/输出价，缓存输入为 $0.006/百万 Token。"
+          },
+          "sources": [
+            {
+              "label": "Kimi K3.2 Flash 技术博客",
+              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+            }
+          ]
+        },
+        {
+          "id": "us-congress-export-controls-s6088",
+          "date": "2026-12-21",
+          "tags": [
+            "行业事件",
+            "政策监管",
+            "AI 芯片"
+          ],
+          "status": "国会通过 · 待总统签署",
+          "title": "美国国会通过《2026 年出口管制现代化法案》，待总统签署",
+          "summary": "美国众议院于美东 12 月 21 日 16:33（美西 13:33）以 331 票赞成、0 票反对、101 票未投票通过 S. 6088（此前参议院已一致通过）。法案成文内容要求对向受关注国家出口受控集成电路实行许可制度并涵盖远程访问限制，要求商务部与国务院在生效后 150 天内认证半导体制造设备多边管制进展，推进包含可信定位服务器验证机制在内的芯片安全措施，并纳入针对大规模对抗性模型蒸馏的条款。",
+          "impact": "法案还将《2018 年出口管制改革法》民事罚款上限由 30 万美元提高至 120 万美元、交易额罚倍由 2 倍提高至 4 倍，追诉时效延长至 10 年。法案已送交总统等待签署，生效后将直接影响跨境 AI 芯片供应、云端远程算力访问及模型蒸馏合规。",
+          "sources": [
+            {
+              "label": "美国众议院书记处第 382 号唱名投票记录",
+              "url": "https://clerk.house.gov/Votes/2026382"
+            },
+            {
+              "label": "GovInfo S. 6088 最终法案文本",
+              "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr"
+            }
+          ]
+        },
+        {
+          "id": "sglang-v1-0-1-release",
+          "date": "2026-12-21",
+          "tags": [
+            "可自部署模型",
+            "推理工具",
+            "视频生成",
+            "数字人"
+          ],
+          "status": "正式发布",
+          "title": "SGLang 1.0.1 发布：支持 Qwen4、Vidu S3 并升级至 PyTorch 2.15",
+          "summary": "v1.0.1（发布于 UTC 12 月 22 日 05:08 / 美西 12 月 21 日 21:08）汇总了 485 位贡献者的 2256 个 PR，新增支持 Qwen4-35B-A3B、Mistral-Large-4、Hy4 / Hy4-flash、Nemotron 3.5（Decision / Parse / Rerank）以及扩散视频与数字人模型 Vidu S3（Avatar、Editing）等。运行时升级至适配 CUDA 13.4 的 PyTorch 2.15，同一份 NVIDIA 镜像可覆盖 Blackwell 与 Rubin。",
+          "impact": "性能方面，DeepSeek-V4.1-Flash 在 AMD MI355X 上 128K 提示预填充提速约 2 倍，Muse Spark Open 在 8×H200 多轮 Agent 场景吞吐提升 1.8 至 2.2 倍；新增 --quantization nvfp4_online 免离线转换，Qwen3.6-27B 在单张 B300 上显存由 51 GB 降至 19 GB、解码快 1.8 倍。升级时需注意 Docker Hub 镜像仓库结构已拆分为平台独立仓库。",
+          "sources": [
+            {
+              "label": "SGLang v1.0.1 发布记录",
+              "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-v0-31-0",
+          "date": "2026-12-21",
+          "tags": [
+            "开发工具",
+            "Agent",
+            "并发"
+          ],
+          "status": "正式发布",
+          "title": "Qwen Code 0.31.0 解除 64 个工作进程上限并支持 MySQL",
+          "summary": "v0.31.0（发布于 UTC 12 月 22 日 05:29 / 美西 12 月 21 日 21:29）将 Managed Agent 的协调与本地运行时读取迁移至虚拟线程，取消原有 64 个工作进程上限并缓解探测饥饿。同时，qwen serve --managed 新增可选 MySQL 8+ 数据库支持（默认仍为内嵌 H2），托管通道接入 Aone 与 Microsoft Teams，并新增会话全文检索接口。",
+          "impact": "高并发托管部署不再受 64 个本地工作进程瓶颈限制。安全性上，AUTO 审批模式下读取当前工作区之外的路径现需人工确认，非交互运行会自动拒绝。",
+          "sources": [
+            {
+              "label": "Qwen Code v0.31.0 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0"
+            }
+          ]
+        },
+        {
+          "id": "opencode-v2-6-7",
+          "date": "2026-12-22",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "OpenCode 2.6.7 扩展 Persistent 模式，支持导出 Markdown 会话",
+          "summary": "v2.6.7（发布于 UTC 12 月 22 日 10:06 / 美西 02:06）将 Persistent 变体扩展到支持的 Responses API 模型，使 Agent 持续推进任务直到得出验证结果；桌面端与 Web 端均支持将完整会话导出为 Markdown 或 JSON，桌面端文件面板新增带 CSS/JS 的内联 HTML 实时预览。",
+          "impact": "对于需要留档排查的长程编码任务，Markdown 导出和内联 HTML 预览减少了来回切换工具的开销；新版本同时加入了面向读屏软件的 Screen-reader 模式。",
+          "sources": [
+            {
+              "label": "OpenCode v2.6.7 发布记录",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "cutoff": "2026-12-21T16:30:00Z",
       "intro": "OpenAI 向部分合作伙伴开放 GPT-Ada，Anthropic 纳入纳斯达克 100 指数生效。自部署方面，llama.cpp 开始支持用磁盘承载部分长上下文缓存。本期覆盖美西 12 月 20 日 08:30 至 12 月 21 日 08:30。",
