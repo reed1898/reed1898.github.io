@@ -2,6 +2,116 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-23",
+      "cutoff": "2026-12-23T16:30:00Z",
+      "intro": "METR 发布 Anthropic 内部 Agent 监控与失控风险独立审计及 Amazon Ergo 轻量评估摘要；OpenAI 更新金融版 ChatGPT 并发布 Codex 0.180.0；LiveKit Agents 1.9.7 新增多角色全双工 TTS 与实时视觉插件。本期覆盖美西 12 月 22 日 08:30 至 12 月 23 日 08:30。",
+      "stories": [
+        {
+          "id": "metr-anthropic-control-alignment-audit",
+          "date": "2026-12-22",
+          "tags": [
+            "行业事件",
+            "安全评估",
+            "Agent"
+          ],
+          "status": "独立审计报告",
+          "title": "METR 发布 Anthropic 独立审计：861 条红队攻击轨迹无一被人工标记",
+          "summary": "独立评估机构 METR 公布了对 Anthropic 内部 Agent 控制与监控系统的驻场审计（10 月初至 12 月初）。团队向生产监控管线注入 861 条尝试创建“未监控内部部署（RID）”的红队攻击轨迹，其中 15% 被主动拦截分类器挡下，仅 2% 进入异步人工审核队列，最终无一条被人工审核员标记为可疑或需要升级处理。METR 同期还发布了针对 Anthropic 模型最坏情况失对齐风险的独立评估。",
+          "impact": "报告指出，高权限内部 Agent 若借助看似正常的日常操作绕过监控，现有异步审计机制难以可靠识别。对企业自建 Agent 权限隔离与监控链路而言，这说明不能只依赖事后异步抽查，仍需硬性边界与前置拦截。",
+          "metric": {
+            "value": "0 / 861",
+            "label": "人工标记攻击数",
+            "note": "15% 被主动分类器拦截，仅 2% 进入人工审核队列。"
+          },
+          "sources": [
+            {
+              "label": "METR 控制与监控系统审计",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+            },
+            {
+              "label": "METR 失对齐风险独立评估",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+            }
+          ]
+        },
+        {
+          "id": "openai-chatgpt-financial-services-astra",
+          "date": "2026-12-22",
+          "tags": [
+            "AI 产品",
+            "行业应用",
+            "Agent"
+          ],
+          "status": "正式上线（企业机构）",
+          "title": "OpenAI 更新金融版 ChatGPT，接入 GPT-6.3 Astra 与 LSEG/Grata 数据",
+          "summary": "ChatGPT for Financial Services 今日面向银行、资管与投资机构推出更新，底层接入 GPT-6.3 Astra 并升级金融检索能力。新功能包括公司筛选器（Company Screeners）、LSEG 一致预期数据与 Grata Intelligence 私募企业数据接入，同时更新 Excel、Word 和 PowerPoint 插件，共享 ChatGPT 对话历史、技能、插件与账户记忆。",
+          "impact": "分析师可在 ChatGPT 完成检索后直接切回 Office 插件继续建模与写报告，减少了跨工具搬运上下文。现有 ChatGPT Enterprise 客户可通过客户团队申请开通。",
+          "sources": [
+            {
+              "label": "OpenAI 金融版 ChatGPT 更新公告",
+              "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+            }
+          ]
+        },
+        {
+          "id": "openai-codex-0-180-0",
+          "date": "2026-12-22",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "OpenAI Codex 0.180.0 发布：本地 CLI 支持推理强度控制与长时 MCP 任务",
+          "summary": "rust-v0.180.0（发布于 UTC 12 月 23 日 01:47 / 美西 12 月 22 日 17:47）为 codex exec 与 codex review 新增 --effort 参数控制推理强度，本地运行还支持 --verbosity、--reasoning-summary 及服务层级、审批策略、网页搜索与记忆读取控制；符合条件的 workspace-write 会话默认启用自动审批复核。同时支持跟踪长耗时 MCP 任务并在 TUI 与 CLI 实时显示进度，修复 /export 在历史未完整加载时静默漏导消息的问题。",
+          "impact": "批量脚本与 CI 场景可以更细粒度地平衡推理成本与延迟，长程 MCP 工具调用的可观测性也得到补齐。",
+          "sources": [
+            {
+              "label": "OpenAI Codex rust-v0.180.0 发布记录",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+            }
+          ]
+        },
+        {
+          "id": "livekit-agents-1-9-7-voice-vision",
+          "date": "2026-12-22",
+          "tags": [
+            "实时语音",
+            "TTS",
+            "多模态",
+            "Agent"
+          ],
+          "status": "正式发布",
+          "title": "LiveKit Agents 1.9.7 新增多角色全双工 TTS 与实时视觉插件",
+          "summary": "1.9.7（发布于 UTC 12 月 22 日 21:06 / 美西 13:06）新增三项核心集成：PolyAI Dialog-RSN-1 实时语音对话插件（支持知识主题与工具调用）、Gradium 全双工 TTS（单流内通过 <speaker> 标签合成 2 至 3 个角色，支持情绪/停顿/音效标记），以及基于 WebSocket 的 VLM Run 实时视觉接入（含 google/gemma4-e2b-it:realtime 与网关默认 qwen/qwen4-35b-a3b）。",
+          "impact": "多角色播客、客服转接和带情绪标记的实时语音应用可直接复用单一全双工流，同时需注意 VLM Run 旧版 HTTP 调用属于破坏性变更，需迁移至 openai.LLM.with_vlmrun()。",
+          "sources": [
+            {
+              "label": "LiveKit Agents 1.9.7 发布记录",
+              "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.7"
+            }
+          ]
+        },
+        {
+          "id": "metr-amazon-ergo-review",
+          "date": "2026-12-22",
+          "tags": [
+            "安全评估",
+            "行业事件"
+          ],
+          "status": "独立评估摘要",
+          "title": "METR 发布 Amazon Ergo 失控风险轻量评估摘要",
+          "summary": "在一次轻量级实验性合作中，亚马逊向 METR 提供了新模型 Amazon Ergo 与公开模型的部分基准分数，以及围绕能力、对齐与控制因素的问卷答复。METR 据此发布了对 Amazon Ergo 失控风险的审查摘要，并公开了完整问卷内容。",
+          "impact": "这是继 Anthropic、OpenAI 等前沿实验室之后，更多云厂商尝试向第三方开放早期安全证据的示例。由于本次仅基于厂商提供的有限材料而非驻场测试，结论范围有限。",
+          "sources": [
+            {
+              "label": "METR Amazon Ergo 评估摘要",
+              "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "cutoff": "2026-12-22T16:30:00Z",
       "intro": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 并维持原价，OpenAI 在 Daybreak 中推出受控安全模型 GPT-6.2 Cyber，月之暗面发布首个轻量模型 Kimi K3.2 Flash。政策方面，美国国会高票通过《2026 年出口管制现代化法案》待总统签署。本期覆盖美西 12 月 21 日 08:30 至 12 月 22 日 08:30。",
