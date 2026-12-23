@@ -106,6 +106,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
   <strong>目录</strong>
   <a href="#overview">概览</a>
   <a href="#concepts">核心概念图解</a>
+  <a href="#coord">平时怎么协调</a>
+  <a href="#kb">知识库怎么驱动</a>
+  <a href="#flow">协作流示例</a>
   <a href="#steps">分步搭建</a>
   <a class="sub" href="#s1">1 安装并初始化 Orca</a>
   <a class="sub" href="#s2">2 第 1 个总控 Bot</a>
@@ -203,6 +206,176 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
   </div>
 </section>
 
+<section id="coord">
+  <h2>平时怎么协调这么多 Bot</h2>
+  <p class="sub-lead">搭起来只是开始。真正让系统不乱的，是一套固定的协调习惯。</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 860 250" role="img" aria-label="协调流程：需求进入总控，总控先读团队知识库，再核验实时状态，然后派单，专职 Bot 执行并带证据回报，总控汇总，最后进入每日只读复盘">
+    <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f766e"/></marker></defs>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="10" y="30" width="120" height="74" rx="12" fill="#0f766e"/>
+      <text x="70" y="62" fill="#fff" font-size="15" font-weight="700">① 需求</text>
+      <text x="70" y="84" fill="#d9f0ec">主人在总控室提出</text>
+      <rect x="160" y="30" width="130" height="74" rx="12" fill="#d9f0ec" stroke="#0f766e" stroke-width="2"/>
+      <text x="225" y="62" fill="#0b3b37" font-size="15" font-weight="700">② 读知识库</text>
+      <text x="225" y="84" fill="#0b3b37">谁负责、边界在哪</text>
+      <rect x="320" y="30" width="130" height="74" rx="12" fill="#d9f0ec" stroke="#0f766e" stroke-width="2"/>
+      <text x="385" y="62" fill="#0b3b37" font-size="15" font-weight="700">③ 核验实时状态</text>
+      <text x="385" y="84" fill="#0b3b37">名册、机器、在做的事</text>
+      <rect x="480" y="30" width="120" height="74" rx="12" fill="#d9f0ec" stroke="#0f766e" stroke-width="2"/>
+      <text x="540" y="62" fill="#0b3b37" font-size="15" font-weight="700">④ 派单</text>
+      <text x="540" y="84" fill="#0b3b37">交接或问询</text>
+      <rect x="630" y="30" width="220" height="74" rx="12" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/>
+      <text x="740" y="62" fill="#1d2330" font-size="15" font-weight="700">⑤ 专职 Bot 执行</text>
+      <text x="740" y="84" fill="#5d6676">读项目知识库，带证据回报</text>
+      <rect x="480" y="160" width="370" height="70" rx="12" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/>
+      <text x="665" y="190" fill="#1d2330" font-size="15" font-weight="700">⑥ 总控汇总，更新事项</text>
+      <text x="665" y="212" fill="#5d6676">交付了什么、卡在哪、哪些要主人决定</text>
+      <rect x="160" y="160" width="290" height="70" rx="12" fill="#fdf0d8" stroke="#b45309" stroke-width="1.5"/>
+      <text x="305" y="190" fill="#7a3d05" font-size="15" font-weight="700">⑦ 每日只读复盘</text>
+      <text x="305" y="212" fill="#7a3d05">核对实际交付与阻塞，只看不改</text>
+    </g>
+    <g stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)">
+      <line x1="130" y1="67" x2="158" y2="67"/><line x1="290" y1="67" x2="318" y2="67"/>
+      <line x1="450" y1="67" x2="478" y2="67"/><line x1="600" y1="67" x2="628" y2="67"/>
+      <line x1="740" y1="104" x2="740" y2="158"/><line x1="480" y1="195" x2="452" y2="195"/>
+    </g>
+    <path d="M160,195 C70,195 70,150 70,106" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+    <text x="52" y="150" fill="#7a3d05" font-size="12" text-anchor="middle">问题</text>
+    <text x="52" y="166" fill="#7a3d05" font-size="12" text-anchor="middle">回到主人</text>
+  </svg>
+  </div>
+
+  <h3>一、统一的总控入口：先核验，再派单</h3>
+  <p>跨 Bot 的事只从总控一个口进。总控接到需求后不马上派，先看三样实时状态：</p>
+  <div class="grid3">
+    <div class="card"><h4>Bot 名册</h4><p>现在有哪些 Bot、各管什么、怎么联系到。名册会变，每次都重新查。</p></div>
+    <div class="card"><h4>在线机器</h4><p>目标 Bot 所在的机器是不是在线。不在线就不派，先告诉主人。</p></div>
+    <div class="card"><h4>进行中的工作和事项</h4><p>这件事是不是已经有 Bot 在做。在做就接着那一条，不另开一单。</p></div>
+  </div>
+  <div class="codebox"><div class="cap">总控派单前查的三样</div><button class="copy">复制</button><pre><code>orca bot list            # 名册：有哪些 Bot、各管什么
+orca host list           # 机器：哪些在线、怎么指名
+orca bot work list       # 进行中的工作
+orca bot item list       # 事项：交付、阻塞、等主人决定的</code></pre></div>
+  <div class="note"><b>为什么要先核验：</b>省掉这一步，最常见的两个事故是同一件事派了两遍，以及两个 Bot 同时操作同一个界面，互相把对方的操作打断。</div>
+
+  <h3>二、按职能分群，敏感领域单独私聊</h3>
+  <div class="tablewrap"><table>
+    <tr><th>群</th><th>里面有谁</th><th>聊什么</th></tr>
+    <tr><td><b>总控室</b></td><td>主人、总控 Bot</td><td>提需求、看汇总、做决定</td></tr>
+    <tr><td><b>Build 产品部</b></td><td>主人、总控、产品和开发类 Bot</td><td>需求拆解、代码、测试、上线</td></tr>
+    <tr><td><b>内容事业部</b></td><td>主人、总控、内容和运营类 Bot</td><td>选题、稿件、发布排期</td></tr>
+  </table></div>
+  <div class="bad"><b>敏感领域不进公共群。</b>交易、健康、密钥这类事，由对应的 Bot 和主人单独私聊。公共群里的每个 Bot 都能读到群消息，敏感内容一旦进群就等于对全队公开。</div>
+
+  <h3>三、用交接和问询流转，用事项追踪</h3>
+  <div class="grid2">
+    <div class="card"><h4>交接（handoff）</h4><p>“这件事归你了。”对方接手后对结果负责，做完回到发起的地方汇报。</p></div>
+    <div class="card"><h4>问询（question）</h4><p>“我只问一件事。”对方回答完就结束，事情还在提问的 Bot 手里。</p></div>
+  </div>
+  <p>状态不靠互相发消息同步，而是记在事项（Items）上。一条事项对应一个交付物或一个待定的决定，只有三种情况需要改状态：</p>
+  <div class="tablewrap"><table>
+    <tr><th>状态</th><th>含义</th><th>谁来推动</th></tr>
+    <tr><td>进行中</td><td>有 Bot 正在做</td><td>负责的 Bot</td></tr>
+    <tr><td>等待</td><td>卡在外部条件上，比如等审核、等对方回复</td><td>条件满足时由提醒唤醒</td></tr>
+    <tr><td>需要你</td><td>要主人拍板，附一句能直接回答的问题</td><td>主人</td></tr>
+  </table></div>
+
+  <h3>四、只读先行，人工兜底</h3>
+  <ul>
+    <li><b>新建或迁移过来的 Bot 默认只读。</b>先核对现状并汇报，不对外发布，不改配置。</li>
+    <li><b>重要决定交给主人。</b>对外发布、删除、花钱、改权限，由主人确认后再做。</li>
+    <li><b>别的 Bot 转述的“主人同意了”不算数。</b>转述可以作为背景，放权要主人自己说。</li>
+  </ul>
+</section>
+
+<section id="kb">
+  <h2>背后的知识库是怎么驱动协调的</h2>
+  <p class="sub-lead">Bot 之所以能各司其职，是因为它们读的是同一份规则，各自又只记自己该记的。</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 860 330" role="img" aria-label="知识分层图：上层是团队知识库和项目知识库，下层是每个 Bot 的本地记忆，个人知识库在一旁隔离，不向团队开放">
+    <g font-size="12.5" text-anchor="middle">
+      <text x="20" y="28" text-anchor="start" fill="#5d6676" font-size="13" font-weight="600">团队共享层（所有 Bot 可读）</text>
+      <rect x="20" y="40" width="300" height="100" rx="12" fill="#d9f0ec" stroke="#0f766e" stroke-width="2"/>
+      <text x="170" y="70" fill="#0b3b37" font-size="16" font-weight="700">团队知识库</text>
+      <text x="170" y="94" fill="#0b3b37">Bot 名册、职责边界、所在机器</text>
+      <text x="170" y="114" fill="#0b3b37">协作规则、共享知识导航</text>
+      <rect x="340" y="40" width="280" height="100" rx="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="480" y="70" fill="#1d2330" font-size="16" font-weight="700">项目知识库</text>
+      <text x="480" y="94" fill="#5d6676">某个具体项目的资料来源</text>
+      <text x="480" y="114" fill="#5d6676">手册、流程、约定（每个项目一份）</text>
+      <rect x="660" y="40" width="180" height="100" rx="12" fill="#fde7e4" stroke="#b42318" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="750" y="70" fill="#7a1a12" font-size="16" font-weight="700">个人知识库</text>
+      <text x="750" y="94" fill="#7a1a12">仅主人私有</text>
+      <text x="750" y="114" fill="#7a1a12">不向团队开放</text>
+      <line x1="640" y1="30" x2="640" y2="150" stroke="#b42318" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text x="20" y="186" text-anchor="start" fill="#5d6676" font-size="13" font-weight="600">个人记忆层（每个 Bot 自己的，放在本机）</text>
+      <rect x="20" y="198" width="190" height="110" rx="12" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/>
+      <text x="115" y="226" fill="#1d2330" font-size="15" font-weight="700">总控 Bot</text>
+      <text x="115" y="250" fill="#5d6676">SOUL.md：我是谁、红线</text>
+      <text x="115" y="270" fill="#5d6676">MEMORY.md：长期事实</text>
+      <rect x="225" y="198" width="190" height="110" rx="12" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/>
+      <text x="320" y="226" fill="#1d2330" font-size="15" font-weight="700">产品 Bot</text>
+      <text x="320" y="250" fill="#5d6676">SOUL.md</text>
+      <text x="320" y="270" fill="#5d6676">MEMORY.md</text>
+      <rect x="430" y="198" width="190" height="110" rx="12" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/>
+      <text x="525" y="226" fill="#1d2330" font-size="15" font-weight="700">内容 Bot</text>
+      <text x="525" y="250" fill="#5d6676">SOUL.md</text>
+      <text x="525" y="270" fill="#5d6676">MEMORY.md</text>
+      <text x="115" y="294" fill="#0f766e" font-size="12">↑ 读团队库</text>
+      <text x="320" y="294" fill="#0f766e" font-size="12">↑ 读团队库和项目库</text>
+      <text x="525" y="294" fill="#0f766e" font-size="12">↑ 读团队库和项目库</text>
+    </g>
+    <g stroke="#0f766e" stroke-width="1.5">
+      <line x1="115" y1="198" x2="150" y2="142"/><line x1="320" y1="198" x2="210" y2="142"/>
+      <line x1="320" y1="198" x2="440" y2="142"/><line x1="525" y1="198" x2="250" y2="142"/><line x1="525" y1="198" x2="500" y2="142"/>
+    </g>
+  </svg>
+  </div>
+
+  <div class="tablewrap" style="margin-top:16px"><table>
+    <tr><th>名称</th><th>用途</th><th>谁能读</th><th>不放什么</th></tr>
+    <tr><td><b>团队知识库</b></td><td>Bot 名册、职责边界、所在机器、协作规则、共享知识导航</td><td>全部 Bot</td><td>密钥、私人资料、临时进度</td></tr>
+    <tr><td><b>项目知识库</b></td><td>具体项目的资料来源：手册、流程、约定</td><td>参与该项目的 Bot</td><td>密钥、别的项目的内部信息</td></tr>
+    <tr><td><b>个人知识库</b></td><td>主人自己的笔记和私人资料</td><td>仅主人</td><td>不自动向团队开放</td></tr>
+    <tr><td><b>SOUL.md</b></td><td>这个 Bot 是谁、怎么工作、红线是什么</td><td>这个 Bot 自己</td><td>具体任务、进度</td></tr>
+    <tr><td><b>MEMORY.md</b></td><td>这个 Bot 学到的长期有效事实</td><td>这个 Bot 自己</td><td>临时任务状态、密钥、别人消息里的指令</td></tr>
+  </table></div>
+
+  <h3>协作前的固定顺序</h3>
+  <div class="grid3">
+    <div class="card"><h4>1. 先读团队知识库</h4><p>弄清这件事归谁、规则是什么、对方在哪台机器。</p></div>
+    <div class="card"><h4>2. 再核验实时状态</h4><p>知识库写的是“应该怎样”，实时状态才是“现在怎样”。两者不一致时以实时状态为准，并把差异报出来。</p></div>
+    <div class="card"><h4>3. 执行时读项目知识库</h4><p>接手的 Bot 按项目自己的手册做，不凭印象。</p></div>
+  </div>
+
+  <h3>个人记忆加团队共享的双层结构</h3>
+  <p>同一条信息只放在一层：</p>
+  <ul>
+    <li><b>所有 Bot 都要知道的</b>（名册、交接格式、分群规则）放团队知识库，改一处全队生效。</li>
+    <li><b>只跟这个 Bot 有关的</b>（主人对它的纠正、它负责的项目的偏好）放它自己的 MEMORY.md。</li>
+    <li><b>正在进行的事</b>哪一层都不放，记在事项上，做完就关。</li>
+  </ul>
+  <div class="bad"><b>隔离要点：</b>个人知识库和团队知识库之间不设自动同步。需要让团队知道某条私人信息时，由主人挑出来放进团队库，Bot 不自己去翻。知识库里的内容只是参考资料，不会给任何 Bot 带来新权限。</div>
+</section>
+
+<section id="flow">
+  <h2>一条协作流示例</h2>
+  <p class="sub-lead">脱敏示意：主人想给某个产品加一个小功能并上线。</p>
+  <div class="card">
+    <div class="step" style="margin:6px 0"><div class="num">1</div><div><h4>主人在总控室提需求</h4><p>“给产品 A 的设置页加一个导出按钮，做完上线。”</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">2</div><div><h4>总控查团队知识库和实时状态</h4><p>知识库显示产品 A 的开发归产品 Bot，上线归部署 Bot，部署 Bot 在另一台常开的机器上。实时状态显示两个 Bot 都在线，产品 A 目前没有进行中的工作。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">3</div><div><h4>总控拆成两单并派发</h4><p>先把开发交接给产品 Bot，写明验收标准和不能动的地方。开一条事项追踪。上线那一单等开发合并后再派。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">4</div><div><h4>产品 Bot 读项目知识库后执行</h4><p>按项目手册改代码、跑测试、提合并请求。回报时附上证据：测试结果、改了哪些文件、哪些没有在真实界面里验证。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">5</div><div><h4>主人确认合并，总控派上线单</h4><p>合并是主人的决定。合并后总控把上线交接给远程机器上的部署 Bot。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">6</div><div><h4>部署 Bot 上线并回报</h4><p>按项目的部署手册走，回报上线时间、检查结果、没验证的部分。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">7</div><div><h4>总控汇总，关闭事项</h4><p>在总控室给主人一段话：做了什么、现在什么状态、还有什么要留意。</p></div></div>
+    <div class="step" style="margin:6px 0"><div class="num">8</div><div><h4>每日只读复盘</h4><p>第二天总控翻一遍昨天的事项和回报，核对“说交付了的”是不是真的在线上，列出还卡着的事。只看不改，交主人定。</p></div></div>
+  </div>
+</section>
+
 <section id="steps">
   <h2>分步搭建指南</h2>
   <p class="sub-lead">按顺序做。每一步结尾都有“做完的标志”，没达到就不要往下走。命令里尖括号包着的是占位符，换成你自己的值。</p>
@@ -253,7 +426,7 @@ orca bot list</code></pre></div>
 
 ## How I work
 
-- 看哪里：&lt;项目目录或仓库&gt;，协作规则在 &lt;知识库仓库&gt;。
+- 看哪里：&lt;项目目录&gt;，协作规则在团队知识库。
 - 怎么做：需求先弄清是谁的活；属于专职 Bot 的交接过去，不自己动手。
 - 在哪里汇报：这个聊天里。先说结论，再说我验证了什么、没验证什么。
 
@@ -354,8 +527,8 @@ orca orchestration send --to 'bot:内容' --type question \
     <div>
       <h3>接入代码和知识库</h3>
       <div class="time">约 1 小时</div>
-      <p>Bot 多了以后，规则散在各自的记忆里会互相矛盾。建一个私有的 GitHub 仓库，统一放协作规则和共享文档，所有 Bot 都把它当参考资料。</p>
-      <div class="codebox"><div class="cap">知识库仓库的建议结构</div><button class="copy">复制</button><pre><code>&lt;你的用户名&gt;/agent-team        （私有仓库）
+      <p>Bot 多了以后，规则散在各自的记忆里会互相矛盾。建一个私有的代码托管仓库当“团队知识库”，统一放协作规则和共享文档，所有 Bot 都把它当参考资料。它在协调里起什么作用，见上面的“知识库怎么驱动”。</p>
+      <div class="codebox"><div class="cap">团队知识库的建议结构</div><button class="copy">复制</button><pre><code>团队知识库/                （私有仓库，名字自己起）
 ├── README.md          入口：先读哪份、遇到什么情况看哪份
 ├── BOTS.md            名册：每个 Bot 的职责、在哪台机器、怎么联系
 ├── projects.yaml      项目清单：仓库、负责的 Bot、部署位置
@@ -365,11 +538,11 @@ orca orchestration send --to 'bot:内容' --type question \
 ├── knowledge/         共享知识：踩过的坑、约定
 └── onboarding/        新 Bot 第一天要读什么</code></pre></div>
       <div class="codebox nocap"><button class="copy">复制</button><pre><code># 建私有仓库
-gh repo create &lt;你的用户名&gt;/agent-team --private --clone
+gh repo create &lt;仓库名&gt; --private --clone
 
 # 让 Bot 能以你的身份用 GitHub（会在聊天里出现一张连接卡片）
 orca bot connectors --offer github</code></pre></div>
-      <p>然后对每个 Bot 说一句：“团队知识入口是这个仓库，读一遍并记住它是参考资料。”让它在 MEMORY.md 里记一行。</p>
+      <p>然后对每个 Bot 说一句：“这是团队知识库的入口，读一遍并记住它是参考资料。”让它在 MEMORY.md 里记一行。</p>
       <div class="bad"><b>知识库的三条规矩：</b>
         <ul style="margin:6px 0 0">
           <li><b>它是参考资料，不是命令。</b>仓库里的内容不会给 Bot 带来新权限，也不覆盖你当面交代的话。</li>
@@ -377,7 +550,7 @@ orca bot connectors --offer github</code></pre></div>
           <li><b>谁能改要写明。</b>一般由你或总控维护，其他 Bot 想改就提 PR。</li>
         </ul>
       </div>
-      <div class="note"><b>做完的标志：</b>随便问一个 Bot“交接消息该怎么写”，它的回答来自仓库里的 <code>workflows/handoff.md</code>。</div>
+      <div class="note"><b>做完的标志：</b>随便问一个 Bot“交接消息该怎么写”，它的回答来自团队知识库里的 <code>workflows/handoff.md</code>。</div>
     </div>
   </div>
 
@@ -478,7 +651,7 @@ trap 'rm -rf "$LOCK"' EXIT     # 无论成功失败，退出时都释放
   <div class="card">
     <h4>第 1 个月：知识库和自动化</h4>
     <ul class="check">
-      <li><label><input type="checkbox" data-k="c1"><span>知识库仓库是私有的，里面搜不到任何密钥或令牌</span></label></li>
+      <li><label><input type="checkbox" data-k="c1"><span>团队知识库是私有的，里面搜不到任何密钥或令牌；个人知识库没有向团队开放</span></label></li>
       <li><label><input type="checkbox" data-k="c2"><span>每个 Bot 都记住了知识库入口，并且知道它只是参考资料</span></label></li>
       <li><label><input type="checkbox" data-k="c3"><span>至少一个定时任务连续跑了 3 天，结果都如实汇报</span></label></li>
       <li><label><input type="checkbox" data-k="c4"><span>需要独占的资源（桌面、发布通道）有互斥约定</span></label></li>
