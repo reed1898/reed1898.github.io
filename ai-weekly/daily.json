@@ -2,6 +2,115 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-24",
+      "cutoff": "2026-12-24T16:30:00Z",
+      "intro": "OpenAI 让开发者统一流式与非流式请求的输入检查，OpenClaw 可在限流后沿用已完成的工具结果。另有 Qwen Code、ComfyUI 和 LiteLLM 的更新。本期覆盖美西 12 月 23 日 08:30 至 24 日 08:30。",
+      "stories": [
+        {
+          "id": "openai-agents-python-0300",
+          "date": "2026-12-24",
+          "tags": [
+            "OpenAI",
+            "Agent",
+            "开发工具"
+          ],
+          "status": "正式版",
+          "title": "OpenAI Agents Python 0.30.0 可统一两种运行模式的输入检查",
+          "summary": "开发者可将 RunConfig.input_guardrail_input_format 设为 preserve，让流式与非流式运行的初始检查都能收到原始字符串。为兼容现有代码，SDK 保留了原来的默认行为。",
+          "impact": "同一条关键词规则在字符串中查找子串，在消息列表中却可能漏掉它。使用 Python SDK 的团队需要显式选择格式，并用相同的输入测试两条路径。",
+          "sources": [
+            {
+              "label": "OpenAI 版本说明",
+              "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+            },
+            {
+              "label": "输入格式示例及默认行为",
+              "url": "https://github.com/openai/openai-agents-python/pull/6951"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-gateway-restart-retry",
+          "date": "2026-12-24",
+          "tags": [
+            "Agent",
+            "自部署"
+          ],
+          "status": "正式版",
+          "title": "OpenClaw 支持网关重启后继续排队，限流重试可复用工具结果",
+          "summary": "美西 12 月 24 日发布的 2026.12.20 版可在 Gateway 重启后保留排队消息和待处理的命令结果。若一轮任务被限流打断，Agent 可带着原请求和已完成的工具结果重试。",
+          "impact": "长任务中途遇到限流时，可以减少重复查询和计算。此功能改善了任务恢复流程，服务商的并发和速率上限仍然适用。",
+          "sources": [
+            {
+              "label": "OpenClaw 发布记录",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.20"
+            },
+            {
+              "label": "该版本更新日志",
+              "url": "https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.20/CHANGELOG/2026.12.20.md"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0311",
+          "date": "2026-12-24",
+          "tags": [
+            "Qwen",
+            "Agent",
+            "开发工具"
+          ],
+          "status": "正式版",
+          "title": "Qwen Code 0.31.1 支持恢复本地会话并查询排队消息状态",
+          "summary": "守护进程可以导入本地会话历史并继续执行。新接口可按消息 ID 查询消息是否已被消费或撤回，查询本身不会改变队列。ACP 会话也能接收 MCP 事件。",
+          "impact": "IDE 和聊天客户端在断线重连后可以先确认请求是否已处理，再决定是否重发，减少同一任务重复执行的机会。",
+          "sources": [
+            {
+              "label": "Qwen Code 发布说明",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1"
+            }
+          ]
+        },
+        {
+          "id": "comfyui-0500",
+          "date": "2026-12-23",
+          "tags": [
+            "自部署",
+            "图像",
+            "音频"
+          ],
+          "status": "正式版",
+          "title": "ComfyUI 0.50.0 接入 Kandinsky ImageSR 2.0，新增 Yue2 音频节点",
+          "summary": "本地工作流可调用 Kandinsky ImageSR 2.0 做图像超分辨率处理，也可通过新节点把 ACE Music 的音频编码传给 Yue2。部分网格运算现在可在 HIP 和 CUDA 上使用。",
+          "impact": "创作者可直接在工作流里衔接两种音乐工具。HIP 支持限于此次列出的网格运算，发布说明未给出所有模型通用的最低显存要求。",
+          "sources": [
+            {
+              "label": "ComfyUI 发布说明",
+              "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+            }
+          ]
+        },
+        {
+          "id": "litellm-110835",
+          "date": "2026-12-23",
+          "tags": [
+            "API",
+            "网关",
+            "成本管理"
+          ],
+          "status": "LTS 补丁",
+          "title": "LiteLLM 修复部分请求的费用漏记和 Claude Code 请求报错",
+          "summary": "1.108.35 修复了从 1.108.34 开始出现的两项问题。开启提示词存储后，部分透传请求未计入费用日志和密钥用量；启用防护规则时，Claude Code 的计费请求头可能导致 /v1/messages 返回 400。",
+          "impact": "按密钥核算费用的团队可复查受影响时段。若同时使用费用日志采集边车和内置 PgBouncer，升级前需确认数据库已设密码且连接地址包含密码。默认部署不受该密码要求变动影响。",
+          "sources": [
+            {
+              "label": "LiteLLM LTS 更新说明",
+              "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "cutoff": "2026-12-23T16:30:00Z",
       "intro": "METR 发布 Anthropic 内部 Agent 监控与失控风险独立审计及 Amazon Ergo 轻量评估摘要；OpenAI 更新金融版 ChatGPT 并发布 Codex 0.180.0；LiveKit Agents 1.9.7 新增多角色全双工 TTS 与实时视觉插件。本期覆盖美西 12 月 22 日 08:30 至 12 月 23 日 08:30。",
