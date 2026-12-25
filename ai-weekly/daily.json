@@ -2,6 +2,111 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-25",
+      "cutoff": "2026-12-25T16:30:00Z",
+      "intro": "DeepSeek 让开发者能圈选图片局部发起搜索，vLLM 把 Qwen4 MoE 的部署选择扩展到三类硬件。另有 Dify、LiteLLM 和 Qwen Code 的更新。本期覆盖美西 12 月 24 日 08:30 至 25 日 08:30。",
+      "stories": [
+        {
+          "id": "deepseek-search-image",
+          "date": "2026-12-25",
+          "tags": [
+            "DeepSeek",
+            "图片搜索",
+            "API"
+          ],
+          "status": "正式上线",
+          "title": "DeepSeek 开放以图搜图，图文搜索共用每秒 100 次额度",
+          "summary": "12 月 25 日，DeepSeek 宣布 Search API 支持用文字、整张图片或选定区域找图，还能附加文字缩小范围。直接调用每千次成功请求 5 元，仅 HTTP 200 且结果非空时收费。",
+          "impact": "同一账号下的所有密钥共享搜索额度，模型并发另算。若由模型通过服务端联网工具搜索，只收模型用量费。估算成本时要先区分调用方式。",
+          "sources": [
+            {
+              "label": "DeepSeek 更新日志",
+              "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+            },
+            {
+              "label": "搜索指南与计费",
+              "url": "https://api-docs.deepseek.com/zh-cn/guides/search/"
+            }
+          ]
+        },
+        {
+          "id": "vllm-0360-qwen4",
+          "date": "2026-12-25",
+          "tags": [
+            "自部署",
+            "Qwen",
+            "语音"
+          ],
+          "status": "正式版",
+          "title": "vLLM 0.36.0 支持在三类硬件上运行 Qwen4 MoE",
+          "summary": "新版推理引擎为 Qwen4 混合专家模型加入 NVIDIA GPU、AMD ROCm 和 Intel XPU 支持，同时接入 Cohere Transcribe 2.0 和 Sirocco-ASR-v1 两款语音识别模型。",
+          "impact": "已有不同品牌加速卡的团队可以用同一套服务接口测试 Qwen4。选型时还需固定模型精度、上下文长度和请求量，分别测量显存占用与首字延迟。",
+          "sources": [
+            {
+              "label": "vLLM 0.36.0 发布说明",
+              "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+            }
+          ]
+        },
+        {
+          "id": "dify-1211-mcp",
+          "date": "2026-12-24",
+          "tags": [
+            "Agent",
+            "工作流",
+            "开发工具"
+          ],
+          "status": "正式版",
+          "title": "Dify 1.21.1 允许 Claude Code 和 Codex 构建、测试应用",
+          "summary": "开发者可为每个通过 MCP 接入的智能体分别设置访问范围。在工作流画布上，用户也可以用语音或文字描述修改需求，由 Point and Talk 执行编辑。",
+          "impact": "滚动升级要先更新负责恢复工作流的进程，回滚时最后撤回这些进程。旧版 1.21.0 无法读取新版暂停任务时写入的 v4 检查点。",
+          "sources": [
+            {
+              "label": "Dify 1.21.1 升级说明",
+              "url": "https://github.com/langgenius/dify/releases/tag/1.21.1"
+            }
+          ]
+        },
+        {
+          "id": "litellm-1151-claude",
+          "date": "2026-12-24",
+          "tags": [
+            "Claude",
+            "API",
+            "Agent"
+          ],
+          "status": "正式版",
+          "title": "LiteLLM 修复 Claude 多步调用工具时的签名错误",
+          "summary": "Claude 输出文字后再次推理、随后调用工具时，部分请求会因推理内容签名无效返回 400。LiteLLM 1.115.1 和 1.114.3 修复了这一问题，也覆盖 Claude 5.6 经由 /v1/responses 多次调用工具的场景。",
+          "impact": "只测试单轮问答很难发现这类故障。通过网关接入 Claude 的团队可用包含中间文字和多次工具调用的任务验证升级效果。",
+          "sources": [
+            {
+              "label": "LiteLLM 1.115.1 发布说明",
+              "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-bun-aot-0311",
+          "date": "2026-12-25",
+          "tags": [
+            "Qwen",
+            "编程工具"
+          ],
+          "status": "预览版",
+          "title": "Qwen Code 的 Bun 预编译版新增 Linux 和 Mac 的 Arm 安装包",
+          "summary": "0.31.1 预览包在 Linux x64 之外增加了 Linux arm64 和 macOS arm64。两种 Linux 构建都要求 glibc，Mac 版已签名并通过苹果公证。",
+          "impact": "使用 Apple 芯片的 Mac 和 Arm Linux 主机可以直接试用。预览版从独立的 GitHub 发布渠道更新，现有 npm 和 Node.js 安装不受影响。",
+          "sources": [
+            {
+              "label": "Qwen Code Bun AOT 预览公告",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "cutoff": "2026-12-24T16:30:00Z",
       "intro": "OpenAI 让开发者统一流式与非流式请求的输入检查，OpenClaw 可在限流后沿用已完成的工具结果。另有 Qwen Code、ComfyUI 和 LiteLLM 的更新。本期覆盖美西 12 月 23 日 08:30 至 24 日 08:30。",
