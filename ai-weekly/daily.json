@@ -2,6 +2,121 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-26",
+      "cutoff": "2026-12-26T16:30:00Z",
+      "intro": "OpenClaw 让手机用户在对话中共享实时画面，Qwen Code 让开发者直接看到多智能体任务卡在哪一步。另有本地推理、定时任务和终端工具的三项预览更新。报道窗口为美西 12 月 25 日 08:30 至 26 日 08:30。",
+      "stories": [
+        {
+          "id": "openclaw-live-camera",
+          "date": "2026-12-25",
+          "tags": [
+            "OpenClaw",
+            "实时视频",
+            "语音"
+          ],
+          "status": "正式发布",
+          "title": "OpenClaw 支持边通话边共享手机摄像头画面",
+          "summary": "美西 12 月 25 日发布的 v2026.12.21 支持在 iOS、Android 对话和浏览器中的 Gemini Duplex 通话里共享实时画面。使用 Gemini Live Duplex 1 时，用户可以先开口，无需等待问候。",
+          "impact": "例如排查设备故障时，用户可以一边移动镜头展示指示灯，一边追问下一步。浏览器端公布的适用范围限于 Gemini Duplex 通话。",
+          "sources": [
+            {
+              "label": "OpenClaw 正式版记录",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21"
+            },
+            {
+              "label": "该版本功能说明",
+              "url": "https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.21/CHANGELOG/2026.12.21.md"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-team-panel",
+          "date": "2026-12-25",
+          "tags": [
+            "Qwen",
+            "Code",
+            "多智能体",
+            "开发工具"
+          ],
+          "status": "正式发布",
+          "title": "Qwen Code 新增团队任务面板，按会话显示分工与阻塞原因",
+          "summary": "12 月 25 日，Qwen Code 0.32.0 在 Web Shell 加入实时面板。创建智能体团队后，可从创建结果打开面板，查看各项任务的进度、负责人和阻塞原因。",
+          "impact": "升级还会改变技能的运行位置。qwen serve 直接从安装目录加载技能，保留相对导入、权限和钩子。依赖每轮临时副本的脚本需要检查写入路径。",
+          "sources": [
+            {
+              "label": "Qwen Code 0.32.0 更新日志",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-qwen4-adreno",
+          "date": "2026-12-25",
+          "tags": [
+            "本地推理",
+            "Qwen4",
+            "Adreno"
+          ],
+          "status": "预览版",
+          "title": "llama.cpp 优化 Adreno 上的 Qwen4 推理，实测提示词处理提速 24.5%",
+          "summary": "12 月 25 日的 b13714 预览版调整了 OpenCL 矩阵运算。在 Adreno X2-90 上运行 Qwen4-35B-A3B 的 Q4_0 量化版，处理 512 个输入词元时，三轮测试中位速度从每秒 409.7 升至 510 个词元。",
+          "impact": "收益主要在读取输入时。相同设备生成 128 个词元的速度仅提升 2.2%，评估端侧对话延迟时要分开看输入和输出。",
+          "sources": [
+            {
+              "label": "llama.cpp b13714",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714"
+            },
+            {
+              "label": "测试配置与结果",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/35464"
+            }
+          ]
+        },
+        {
+          "id": "hermes-routine-offer",
+          "date": "2026-12-25",
+          "tags": [
+            "Hermes",
+            "Agent",
+            "自动化"
+          ],
+          "status": "小范围预览",
+          "title": "Hermes Agent 测试在任务完成后询问是否定期重跑",
+          "summary": "12 月 25 日，Nous Research 在 Hermes Agent 1.1.1 的 Canary 构建中加入定期执行建议。任务完成后，用户可以接受或拒绝把它设为例行任务。",
+          "impact": "例如第一次汇总周报后，就有机会直接设定重复执行。只有开启指标共享且被分入实验组的新安装设备才会看到提示。",
+          "sources": [
+            {
+              "label": "Hermes Canary 发布记录",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T064437Z-v1.1.1"
+            },
+            {
+              "label": "实验分组说明",
+              "url": "https://github.com/NousResearch/hermes-agent/commit/02200f9bb20ddaea6a3d39c42f8c80e640cfb59b"
+            }
+          ]
+        },
+        {
+          "id": "opencode-native-acp",
+          "date": "2026-12-26",
+          "tags": [
+            "OpenCode",
+            "终端",
+            "ACP"
+          ],
+          "status": "预览版",
+          "title": "OpenCode 原生终端修复部分智能体回复缺失问题",
+          "summary": "12 月 26 日，Rust 终端客户端 opencode-native 发布 0.1.0-preview.10。通过 ACP 协议接入时，即使正文和推理内容只出现在结束事件中，客户端也会转发。",
+          "impact": "这减少了任务已结束却看不到最后答复的情况。该版仍附带 2.6.7 服务端，团队已在 Linux x64 上运行客户端，尚未逐一交互测试所有平台。",
+          "sources": [
+            {
+              "label": "OpenCode 原生终端预览版说明",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "cutoff": "2026-12-25T16:30:00Z",
       "intro": "DeepSeek 让开发者能圈选图片局部发起搜索，vLLM 把 Qwen4 MoE 的部署选择扩展到三类硬件。另有 Dify、LiteLLM 和 Qwen Code 的更新。本期覆盖美西 12 月 24 日 08:30 至 25 日 08:30。",
