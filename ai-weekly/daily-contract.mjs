@@ -1,13 +1,19 @@
 import { validateStories } from './contract.mjs';
 
 const timeZone = 'America/Los_Angeles';
-const formatter = new Intl.DateTimeFormat('en-CA', {
+const makeFormatter = timeZone => new Intl.DateTimeFormat('en-CA', {
   timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 });
+const formatter = makeFormatter(timeZone);
+const beijing = makeFormatter('Asia/Shanghai');
 const day = 86_400_000;
 
 export function pacificTime(instant) {
+  return localTime(instant, formatter);
+}
+
+function localTime(instant, formatter) {
   const parts = Object.fromEntries(formatter.formatToParts(new Date(instant)).map(({ type, value }) => [type, value]));
   return { date: parts.year + '-' + parts.month + '-' + parts.day, time: parts.hour + ':' + parts.minute };
 }
@@ -28,8 +34,14 @@ export function validateDaily(data) {
       throw new Error('cutoff 须为有效 UTC 时间，格式 YYYY-MM-DDTHH:MM:00Z');
     }
     const [start, end] = dailyWindow(cutoff);
-    if (edition.date !== end.date || end.time > '08:30' || dates.has(edition.date)) {
-      throw new Error('日报日期须唯一且与美西截止日一致，截止时间不得晚于美西 08:30');
+    // Keep Pacific archive keys across the schedule change.
+    const china = localTime(cutoff, beijing);
+    const nextDate = new Date(Date.parse(end.date) + day).toISOString().slice(0, 10);
+    const onTime = end.date < '2026-12-27'
+      ? end.time <= '08:30'
+      : china.date === nextDate && china.time <= '07:13';
+    if (edition.date !== end.date || !onTime || dates.has(edition.date)) {
+      throw new Error('日报日期须唯一且与美西截止日一致，历史截止不晚于美西 08:30，自美西 2026-12-27 起须为北京次日 00:00 至 07:13');
     }
     dates.add(edition.date);
     if (typeof edition.intro !== 'string' || !edition.intro.trim()
