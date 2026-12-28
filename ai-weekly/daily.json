@@ -2,6 +2,142 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-27",
+      "cutoff": "2026-12-27T23:13:00Z",
+      "intro": "北京时间 12 月 28 日补发｜主窗口为 12 月 27 日 07:13 至 28 日 07:13，共 5 条。Qwen Code 可直接选取远端工作目录，Claude Code UI 允许用户拒绝工具时给出替代方案。末条单列换档空档（12 月 27 日 00:30 至 07:13），补录 1 条。下文发布时刻均为北京时间，归档日期沿用美西时间。",
+      "stories": [
+        {
+          "id": "qwen-worker-directory",
+          "date": "2026-12-27",
+          "title": "Qwen Code 创建工作区时可直接浏览远端目录",
+          "status": "夜间版",
+          "tags": [
+            "编程助手",
+            "千问"
+          ],
+          "summary": "12 月 28 日 06:03，Qwen Code 夜间版在网页端创建工作区的对话框中加入已配对的在线 Personal Worker。用户可以在设备允许的目录范围内逐层浏览，选定文件夹后直接绑定。",
+          "impact": "项目放在另一台机器上时，开发者不用先登录那台机器查找并复制完整路径。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/QwenLM/qwen-code/pull/22632"
+            }
+          ]
+        },
+        {
+          "id": "claude-ui-denial-feedback",
+          "date": "2026-12-27",
+          "title": "Claude Code UI 支持在拒绝工具调用时说明下一步",
+          "status": "已发布",
+          "tags": [
+            "编程助手"
+          ],
+          "summary": "12 月 27 日 20:50，第三方界面 Claude Code UI 发布 1.37.15。用户拒绝 Claude 的工具请求时，可以附上一段说明，内容会随拒绝结果一并交给模型。OpenCode 仍只支持拒绝。",
+          "impact": "例如，用户可以在拒绝修改文件时要求“先给我看差异”，让助手知道该如何继续。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.15"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/siteboon/claudecodeui/pull/2076"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-bf16-activations",
+          "date": "2026-12-27",
+          "title": "llama.cpp 增加 BF16 选项，可降低部分中间结果的精度",
+          "status": "可选功能",
+          "tags": [
+            "本地推理"
+          ],
+          "summary": "12 月 27 日 22:53，llama.cpp 发布 b13733。使用 --act-type bf16 可以让部分模型以 BF16 保存残差流和矩阵乘法结果。默认仍用 F32，模型或设备不符合条件时也会回退到 F32。",
+          "impact": "使用 CUDA 的团队可以保持模型权重不变，单独比较两种计算精度下的显存占用、速度与输出差异。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/33975"
+            }
+          ]
+        },
+        {
+          "id": "hermes-inbox-batch",
+          "date": "2026-12-26",
+          "title": "Hermes Agent 批量读取会话摘要，缩短收件箱等待时间",
+          "status": "预览版",
+          "tags": [
+            "智能体"
+          ],
+          "summary": "12 月 27 日 15:22，Hermes Agent 的 Canary 版将收件箱逐条读取会话摘要改为批量查询。在维护者的 103 条记录测试中，数据库查询从 207 次减至 2 次。",
+          "impact": "维护者在低负载下测得列表读取耗时从约 23 毫秒降至 7.7 毫秒。这项优化影响收件箱刷新，模型生成回复的速度仍需另测。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/NousResearch/hermes-agent/commit/10751c14c760eb7035419059509bb2c66d6c668d"
+            }
+          ]
+        },
+        {
+          "id": "deepagents-context-first",
+          "date": "2026-12-26",
+          "title": "Deep Agents 调整记忆提示，先查已有信息再向用户提问",
+          "status": "已发布",
+          "tags": [
+            "智能体",
+            "开发工具"
+          ],
+          "summary": "12 月 27 日 07:43，LangChain 发布 Deep Agents 0.7.57。新版 SDK 调整记忆提示词，要求助手遇到缺失信息时先判断已有上下文能否回答。",
+          "impact": "如果用户在前文已经说过项目要求，助手有机会直接沿用，减少重复确认。实际表现仍取决于模型和可见上下文。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.57"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/langchain-ai/deepagents/pull/8889"
+            }
+          ]
+        },
+        {
+          "id": "hermes-machine-profiles",
+          "date": "2026-12-26",
+          "title": "空档补录｜Hermes Agent 可参考硬件和用途选择运行任务的机器",
+          "status": "预览版",
+          "tags": [
+            "空档补录",
+            "智能体"
+          ],
+          "summary": "12 月 27 日 05:33，Hermes Agent 的 Canary 版向助手提供已连接机器的处理器、内存、显卡等信息。用户还可以为 SSH 主机写下用途说明。",
+          "impact": "同时使用笔记本和 GPU 工作站的人，可以注明哪台机器留给推理任务，帮助助手在执行前选择合适的设备。",
+          "sources": [
+            {
+              "label": "版本发布记录",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T205946Z-v1.1.1"
+            },
+            {
+              "label": "变更说明",
+              "url": "https://github.com/NousResearch/hermes-agent/commit/4eb13f66cb9731b852b08bdeb9de5442ab3e91e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "cutoff": "2026-12-26T16:30:00Z",
       "intro": "OpenClaw 让手机用户在对话中共享实时画面，Qwen Code 让开发者直接看到多智能体任务卡在哪一步。另有本地推理、定时任务和终端工具的三项预览更新。报道窗口为美西 12 月 25 日 08:30 至 26 日 08:30。",
