@@ -2,6 +2,252 @@
   "version": 1,
   "issues": [
     {
+      "start": "2026-12-19",
+      "end": "2026-12-25",
+      "intro": "本周重点看三件事。Claude 升级后维持单价，DeepSeek 图片搜索与文字搜索共享额度，METR 则追踪了模拟风险从自动监控到人工处置的全过程。另有多角色语音、数字人部署和开发工具更新。",
+      "lead": "claude-56",
+      "stories": [
+        {
+          "id": "claude-56",
+          "date": "2026-12-21",
+          "tags": [
+            "AI 产品",
+            "API 定价"
+          ],
+          "status": "已上线",
+          "title": "Claude 两款 5.6 模型沿用前代价格，新增 3D 设计工具",
+          "summary": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6。Claude Platform 标准价按每百万输入、输出 token 分别计费，Opus 为 4、20 美元，Sonnet 为 2、10 美元。Claude 3D Builds 支持用文字修改并导出三维模型。",
+          "impact": "前端团队可以用同一批设计稿比较两款模型，把修订轮数和输出用量一起计入交付成本。",
+          "sources": [
+            {
+              "label": "Anthropic 发布公告",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            }
+          ]
+        },
+        {
+          "id": "deepseek-search",
+          "date": "2026-12-25",
+          "tags": [
+            "开发工具",
+            "并发",
+            "API 定价"
+          ],
+          "status": "已上线",
+          "title": "DeepSeek Search 可按图片局部搜索，图文共用限额",
+          "summary": "图片可单独提交，也可指定区域或补充文字。图片与文本搜索按同一标准计费，每个账号合计每秒最多 100 次请求。",
+          "impact": "多个 API Key 也共享账号额度。图片检索和文字问答共用服务时，应统一限流，避免互相挤占。",
+          "sources": [
+            {
+              "label": "DeepSeek 更新日志",
+              "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+            },
+            {
+              "label": "搜索计费与限流",
+              "url": "https://api-docs.deepseek.com/zh-cn/guides/search/"
+            }
+          ],
+          "metric": {
+            "value": "100 QPS",
+            "label": "DeepSeek Search 账号限额",
+            "note": "图片与文本搜索合计，独立于模型并发限制。"
+          }
+        },
+        {
+          "id": "metr-monitoring",
+          "date": "2026-12-22",
+          "tags": [
+            "行业事件",
+            "Agent"
+          ],
+          "status": "独立评估",
+          "title": "METR 测试 Anthropic 内部监控，17 次模拟事件进入人工审阅报告",
+          "summary": "第一轮测试将 490 条不同的模拟轨迹重复或单次注入，共计 861 次。异步监控报告提及其中 17 次，人工审阅后均未启动调查。",
+          "impact": "结果反映测试期内的内部流程。评估 Agent 监控时，应分开记录自动拦截、送审和最终处置。",
+          "sources": [
+            {
+              "label": "METR 评估报告",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+            }
+          ],
+          "metric": {
+            "value": "17 / 861",
+            "label": "首轮进入人工审阅报告的注入次数",
+            "note": "含重复注入，仅统计异步监控环节。"
+          }
+        },
+        {
+          "id": "kimi-flash",
+          "date": "2026-12-21",
+          "tags": [
+            "AI 产品",
+            "多模态"
+          ],
+          "status": "分批上线",
+          "title": "Kimi K3.2 Flash 支持百万 token 上下文和视频输入",
+          "summary": "月之暗面在 Kimi 应用、网页、Work 和 Code 分批开放首款 Flash 模型，原生接受图片与视频。北京时间 12 月 22 日上午已有发布报道，折合美西 21 日。",
+          "impact": "可以先用长视频和文档试跑。按发布时的安排，API 和模型权重仍需等待。",
+          "sources": [
+            {
+              "label": "Kimi 技术博客",
+              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+            },
+            {
+              "label": "IT之家发布报道",
+              "url": "https://www.ithome.com/1/045/486.htm"
+            }
+          ]
+        },
+        {
+          "id": "chatgpt-finance",
+          "date": "2026-12-22",
+          "tags": [
+            "AI 产品"
+          ],
+          "status": "产品更新",
+          "title": "ChatGPT 金融版扩充公司检索数据",
+          "summary": "OpenAI 更新搭载 GPT-6.3 Astra 的金融版 ChatGPT，加入 LSEG 一致预期和 Grata 私营企业数据。",
+          "impact": "分析师可在筛选公司后对照市场预期和实际业绩，减少在多个数据源之间切换。",
+          "sources": [
+            {
+              "label": "OpenAI 产品公告",
+              "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+            }
+          ]
+        },
+        {
+          "id": "livekit-voices",
+          "date": "2026-12-22",
+          "tags": [
+            "实时语音与视频"
+          ],
+          "status": "版本发布",
+          "title": "LiveKit Agents 可在一条音频流中合成多角色对话",
+          "summary": "1.9.7 的 Gradium 全双工语音合成接口支持两到三位说话人，可标注情绪、停顿和重音。VLM Run 插件也接入实时视觉。",
+          "impact": "制作对话节目时可减少分轨拼接。已有视觉应用升级前要检查 WebSocket 接入。",
+          "sources": [
+            {
+              "label": "LiveKit 1.9.7",
+              "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.7"
+            }
+          ],
+          "metric": {
+            "value": "2–3 人",
+            "label": "单条语音流的说话人数",
+            "note": "适用于 Gradium FullDuplexTTS 接口。"
+          }
+        },
+        {
+          "id": "sglang-vidu",
+          "date": "2026-12-21",
+          "tags": [
+            "视频生成",
+            "自部署"
+          ],
+          "status": "框架支持",
+          "title": "SGLang 新增 Vidu S3 数字人与视频编辑支持",
+          "summary": "SGLang 1.0.1 将 Vidu S3 Avatar 和 Editing 列入扩散模型支持清单。",
+          "impact": "部署团队可据此核对运行环境。模型权重的获取条件和在线 API 并发额度仍需单独确认。",
+          "sources": [
+            {
+              "label": "SGLang 1.0.1",
+              "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+            }
+          ]
+        },
+        {
+          "id": "vllm-qwen",
+          "date": "2026-12-25",
+          "tags": [
+            "自部署",
+            "千问"
+          ],
+          "status": "版本发布",
+          "title": "vLLM 扩展 Qwen4 MoE 的硬件选择",
+          "summary": "vLLM 0.36.0 支持在 NVIDIA、AMD ROCm 和 Intel XPU 平台运行 Qwen4 混合专家模型。",
+          "impact": "有多种加速卡的团队可以统一推理框架，再按实际上下文长度比较显存占用和吞吐量。",
+          "sources": [
+            {
+              "label": "vLLM 0.36.0",
+              "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+            }
+          ]
+        },
+        {
+          "id": "codex-mcp",
+          "date": "2026-12-22",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "版本发布",
+          "title": "Codex 可持续跟踪长时间运行的 MCP 任务",
+          "summary": "0.180.0 能跟进任务直至完成，在终端界面和 codex exec 中显示实时进度。",
+          "impact": "执行长测试或批处理时，开发者可以直接判断任务是否还在推进。",
+          "sources": [
+            {
+              "label": "Codex 0.180.0",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+            }
+          ]
+        },
+        {
+          "id": "dify-plugin",
+          "date": "2026-12-24",
+          "tags": [
+            "开发工具",
+            "Agent"
+          ],
+          "status": "插件测试版",
+          "title": "Dify 允许 Claude Code 和 Codex 构建并测试工作流",
+          "summary": "Dify 1.21.1 的测试版插件可连接自托管工作区，按描述生成 Workflow 或 Chatflow，供用户检查草稿、测试并批准发布。",
+          "impact": "团队可以在本地编码环境中迭代工作流，保留上线前的人工确认。",
+          "sources": [
+            {
+              "label": "Dify 1.21.1",
+              "url": "https://github.com/langgenius/dify/releases/tag/1.21.1"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-workers",
+          "date": "2026-12-21",
+          "tags": [
+            "开发工具",
+            "并发"
+          ],
+          "status": "版本发布",
+          "title": "Qwen Code 移除本地运行时的 64 个工作进程上限",
+          "summary": "0.31.0 调整托管 Agent 的协调方式，以虚拟线程处理阻塞工作，并改造本地运行时的读取机制。",
+          "impact": "扩大本地任务池后仍需测量内存和排队时间，云端模型配额独立计算。",
+          "sources": [
+            {
+              "label": "Qwen Code 0.31.0",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0"
+            }
+          ]
+        },
+        {
+          "id": "smat-teams",
+          "date": "2026-12-21",
+          "tags": [
+            "Agent",
+            "研究"
+          ],
+          "status": "预印本",
+          "title": "SMAT 让每个 Agent 都能调整团队分工",
+          "summary": "研究团队允许成员决定何时增员、暂停或恢复工作，并共同维护上下文。作者报告，该方法在三项编程基准的综合表现优于固定规模团队。",
+          "impact": "评估多 Agent 方案时，可以在相同预算下对比动态组队与固定分工，观察协调成本。",
+          "sources": [
+            {
+              "label": "arXiv 论文",
+              "url": "https://arxiv.org/abs/2612.34628"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "start": "2026-12-12",
       "end": "2026-12-18",
       "lead": "openai-gpt-live-12",
