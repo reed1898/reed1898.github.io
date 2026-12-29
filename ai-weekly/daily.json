@@ -2,6 +2,134 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-29",
+      "cutoff": "2026-12-29T23:13:00Z",
+      "intro": "北京时间 12 月 29 日 07:13 至 30 日 07:13，共 6 条。MAGI-2 接入两套推理框架，Qwen Code 开始试验多智能体协作面板。条目日期按美西时间标注，框架和工具更新以主线合入为准。",
+      "stories": [
+        {
+          "id": "magi-2-serving",
+          "date": "2026-12-29",
+          "title": "MAGI-2 接入两套推理框架，可一次生成画面和立体声",
+          "status": "主线已合入",
+          "tags": [
+            "视频生成",
+            "自部署"
+          ],
+          "summary": "北京时间 12 月 29 日，vLLM-Omni 和 SGLang Diffusion 先后合入 MAGI-2 支持。这个 4820 亿参数模型可根据文字、首帧或多组图像、视频和音频参考素材，同步生成最高 720p 的视频和 44.1 kHz 立体声。",
+          "impact": "团队可在现有推理服务中测试声画同步。SGLang 在 4 张 H200 上验证了 2 秒 720p 样片。仅 BF16 扩散模型权重就约 965 GB，营利机构即使只做内部评估，也须另获书面许可。",
+          "sources": [
+            {
+              "label": "Sand AI 模型卡及许可说明",
+              "url": "https://huggingface.co/sand-ai/MAGI-2"
+            },
+            {
+              "label": "vLLM-Omni 合入记录（美西 12 月 28 日）",
+              "url": "https://github.com/vllm-project/vllm-omni/pull/13235"
+            },
+            {
+              "label": "SGLang 合入及实测（美西 12 月 29 日）",
+              "url": "https://github.com/sgl-project/sglang/pull/62561"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-swarm",
+          "date": "2026-12-29",
+          "title": "Qwen Code 新增 Swarm 面板，可追踪多个智能体的分工",
+          "status": "实验功能，默认关闭",
+          "tags": [
+            "编程助手",
+            "多智能体"
+          ],
+          "summary": "Qwen Code 在 Web Shell 中加入 Swarm 面板。启用 experimental.swarm 后，用户可以在当前会话中启动协作，查看共享消息板、成员和任务关系图。后台服务会保存计划和消息顺序。",
+          "impact": "多个智能体同时改代码时，可为各自分配独立的 Git 工作树，减少相互覆盖。开启设置后仍需在运行中的会话里主动启动协作，无需重启后台服务。",
+          "sources": [
+            {
+              "label": "Qwen Code 功能说明与合入记录",
+              "url": "https://github.com/QwenLM/qwen-code/pull/22615"
+            }
+          ]
+        },
+        {
+          "id": "minicpm-duplex-default",
+          "date": "2026-12-28",
+          "title": "MiniCPM-o 5.5 在 vLLM-Omni 默认开启双向实时语音",
+          "status": "主线已合入",
+          "tags": [
+            "实时语音",
+            "自部署"
+          ],
+          "summary": "未指定会话模式时，vLLM-Omni 现在默认让 MiniCPM-o 5.5 边听边说。系统复用 CUDA 图，并在语音生成模块还在处理后续内容时就开始合成第一段声音，以缩短开口前的等待。",
+          "impact": "升级前要核对单卡显存。默认双卡配置的第一张卡需要超过 80 GB 显存，第二张卡承担语音生成与合成。两张 80 GB H100 可改用 TP2 语音配置，最多接入 8 个会话。",
+          "sources": [
+            {
+              "label": "vLLM-Omni 默认配置与 H100 迁移说明",
+              "url": "https://github.com/vllm-project/vllm-omni/pull/13183"
+            }
+          ]
+        },
+        {
+          "id": "hermes-fal-price",
+          "date": "2026-12-29",
+          "title": "Hermes 生成 FAL 视频前可先询价，达到 1 美元需确认",
+          "status": "主线已合入",
+          "tags": [
+            "视频生成",
+            "费用控制"
+          ],
+          "summary": "通过 Nous 订阅或直连 FAL 生成视频时，Hermes 会先向计费服务查询本次费用。预计花费达到 1 美元或无法确定价格时，确认卡会列出模型、片长、分辨率和已知费用，订阅用户还能看到剩余额度。",
+          "impact": "交互式会话可逐条决定是否付费。定时任务、一次性运行、关闭审批的会话以及不支持估价的网关仍可直接提交，自动化流程需单独控制预算。",
+          "sources": [
+            {
+              "label": "Hermes 功能提交",
+              "url": "https://github.com/NousResearch/hermes-agent/commit/17b02973db572fb07f9efe56e3b047bfb4ee6085"
+            },
+            {
+              "label": "Hermes 计费确认说明",
+              "url": "https://github.com/NousResearch/hermes-agent/commit/c16ab161ed16a690700059015f23e285e6157c50"
+            }
+          ]
+        },
+        {
+          "id": "vidu-s3-ascend-moe",
+          "date": "2026-12-28",
+          "title": "Vidu S3 数字人和视频编辑模型在昇腾上可选融合算子",
+          "status": "主线已合入",
+          "tags": [
+            "数字人",
+            "视频编辑",
+            "昇腾"
+          ],
+          "summary": "vLLM-Omni 为 Vidu S3 Avatar Pro 和 Editing Pro 接入 MindIE-SD 的 FusedMoE 算子。昇腾用户可选 BF16，A5 还支持在线 MXFP8 量化，默认仍使用原生张量并行。",
+          "impact": "在 A5 四卡测试中，融合张量并行方案在两种输入长度下的单层延迟均最低。输出与原生方案存在数值差异，部署前还要用完整视频验证画质和总耗时。",
+          "sources": [
+            {
+              "label": "vLLM-Omni 昇腾适配与测试范围",
+              "url": "https://github.com/vllm-project/vllm-omni/pull/12716"
+            }
+          ]
+        },
+        {
+          "id": "llamacpp-bitnet-2b4t",
+          "date": "2026-12-29",
+          "title": "llama.cpp 可转换微软 BitNet b1.58 2B4T 的两种权重",
+          "status": "主线已合入",
+          "tags": [
+            "本地推理",
+            "模型转换"
+          ],
+          "summary": "llama.cpp 修复了微软 BitNet b1.58 2B4T 压缩版和 BF16 版的转换问题，并让推理引擎按模型元数据选择激活函数。2B4T 使用 ReLU²，旧版 1bitLLM 文件继续默认使用 SiLU。",
+          "impact": "本地部署者可以直接转换微软发布的权重。已有 GGUF 文件若仅缺少正确的激活函数设置，可在启动时指定 ReLU²，省去重新转换的步骤。",
+          "sources": [
+            {
+              "label": "llama.cpp 转换修复与兼容说明",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/36177"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "cutoff": "2026-12-28T23:13:00Z",
       "intro": "北京时间 12 月 28 日 07:13 至 29 日 07:13，共 5 条。原力灵机公布 DM1-Flash 单卡部署方案，OpenClaw 修复定时任务误报成功的问题。条目日期按美西时间标注，正文时刻均为北京时间。",
