@@ -2,6 +2,111 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-28",
+      "cutoff": "2026-12-28T23:13:00Z",
+      "intro": "北京时间 12 月 28 日 07:13 至 29 日 07:13，共 5 条。原力灵机公布 DM1-Flash 单卡部署方案，OpenClaw 修复定时任务误报成功的问题。条目日期按美西时间标注，正文时刻均为北京时间。",
+      "stories": [
+        {
+          "id": "dm1-flash-vllm-omni",
+          "date": "2026-12-28",
+          "title": "原力灵机 DM1-Flash 可用 vLLM-Omni 单卡驱动双臂",
+          "status": "实验性支持",
+          "tags": [
+            "机器人",
+            "自部署"
+          ],
+          "summary": "12 月 28 日，原力灵机公布 50 亿参数机器人模型 DM1-Flash 的 vLLM-Omni 部署指南。单张 NVIDIA GPU 即可运行，既能让模型先推理再动作，也能直接生成动作。官方镜像要求 Linux、Docker 和兼容 CUDA 13.0 的驱动。",
+          "impact": "开发者可在同一台机器上比较两种模式的延迟和任务成功率。当前接口每次只接收一组观测，只输出 PiperX 双臂的末端目标，不支持批处理，碰撞检测和运动控制需另行实现。",
+          "sources": [
+            {
+              "label": "原力灵机发布记录",
+              "url": "https://github.com/dexmal/opendm/commit/7000e9a8c13133175ef79038b09b24b784d3e80e"
+            },
+            {
+              "label": "模型卡与部署限制",
+              "url": "https://huggingface.co/Dexmal/DM1-Flash#deploy-with-vllm-omni"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-job-failure-alerts",
+          "date": "2026-12-27",
+          "title": "OpenClaw 修复命令被拒后定时任务仍报成功的问题",
+          "status": "正式版",
+          "tags": [
+            "智能体",
+            "自动化"
+          ],
+          "summary": "12 月 28 日 13:32，OpenClaw 发布 v2026.12.22。任务命令被拒后，即使智能体启动了替代命令，也要等它成功执行才能清除失败状态。",
+          "impact": "过去，任务可能在没有产出时显示成功，导致用户收不到失败提醒。新版还修复了触发检查失败时，告警和常规报告共用同一个 Webhook 可能漏报的问题。",
+          "sources": [
+            {
+              "label": "GitHub 正式版",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22"
+            },
+            {
+              "label": "官方更新说明",
+              "url": "https://docs.openclaw.ai/releases/2026.12.22"
+            }
+          ]
+        },
+        {
+          "id": "hermes-desktop-file-history",
+          "date": "2026-12-27",
+          "title": "Hermes Agent 桌面版可比较和恢复文件历史版本",
+          "status": "正式版",
+          "tags": [
+            "智能体",
+            "桌面应用"
+          ],
+          "summary": "12 月 28 日 10:40，Nous Research 发布 Hermes Agent v1.1.2。桌面用户可以预览、比较和恢复文件版本。智能体请求写入受保护文件时，审批卡片也会展示拟修改的内容。",
+          "impact": "用户可以先核对改动再批准，发现误改后也有办法回退。官方标注部分 Linux 桌面和 Windows 安装升级测试未通过，这些平台的用户可先在测试机验证升级。",
+          "sources": [
+            {
+              "label": "Hermes Agent 发布说明",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-model-id-migration",
+          "date": "2026-12-27",
+          "title": "Qwen Code 修改模型 ID 时可同步更新引用",
+          "status": "正式版",
+          "tags": [
+            "编程助手",
+            "千问"
+          ],
+          "summary": "12 月 28 日 11:28，Qwen Code 发布 0.33.1。网页版、服务端和 SDK 支持直接修改模型 ID，并将名称与相关引用作为一次操作更新。托管智能体的会话列表也会显示待审批事项和待回答的问题。",
+          "impact": "团队调整模型名称后，可以减少逐项查找旧引用的工作。并行运行多个任务时，负责人从列表就能看到哪些会话正在等人答复。",
+          "sources": [
+            {
+              "label": "Qwen Code 发布记录",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-minicpmo-55",
+          "date": "2026-12-28",
+          "title": "llama.cpp 新增 MiniCPM-o 5.5 文本和视觉支持",
+          "status": "预发布版",
+          "tags": [
+            "本地推理",
+            "多模态"
+          ],
+          "summary": "12 月 29 日 05:49，llama.cpp 发布 b13762，加入 MiniCPM-o 5.5 的文本和视觉模型转换工具，并在多模态组件中接入视觉处理。",
+          "impact": "本地部署者可以在 llama.cpp 中测试图片问答。此次发布明确覆盖文本和视觉，准备做实时语音交互的团队仍需单独核实音频支持。",
+          "sources": [
+            {
+              "label": "llama.cpp 构建说明",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "cutoff": "2026-12-27T23:13:00Z",
       "intro": "北京时间 12 月 28 日补发｜主窗口为 12 月 27 日 07:13 至 28 日 07:13，共 5 条。Qwen Code 可直接选取远端工作目录，Claude Code UI 允许用户拒绝工具时给出替代方案。末条单列换档空档（12 月 27 日 00:30 至 07:13），补录 1 条。下文发布时刻均为北京时间，归档日期沿用美西时间。",
