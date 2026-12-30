@@ -2,6 +2,147 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-30",
+      "cutoff": "2026-12-30T23:13:00Z",
+      "intro": "北京时间 12 月 30 日 07:13 至 31 日 07:13，共 7 条。YiMu 公开可用文字指挥的数字人推理代码，CPM-o Desktop 发布三平台安装包。事件日期按美西时间标注。",
+      "stories": [
+        {
+          "id": "yimu-v1",
+          "date": "2026-12-29",
+          "title": "YiMu v1 公开四步推理代码，可边生成边指挥数字人",
+          "status": "代码已发布",
+          "tags": [
+            "实时视频",
+            "数字人"
+          ],
+          "summary": "给出人物图片和声音样本后，用户可以连续输入文字，指定台词、动作和道具互动，也能中途改场景。YiMu 同步生成语音与画面。",
+          "impact": "开发者可以用同一段指令测试口型、动作与场景变化是否协调。官方示例使用 Linux、Python 3.12 和兼容 CUDA 12.6 的 NVIDIA 驱动，三份权重约占 140 GiB 磁盘空间。代码采用 Apache 2.0，权重另受 MiniMax H3 社区许可约束。",
+          "sources": [
+            {
+              "label": "首次发布",
+              "url": "https://github.com/YiMu-VidGen/YiMu/commit/5507ffdcf3fde0b60687bf99ee18f82943142a55"
+            },
+            {
+              "label": "推理说明与许可",
+              "url": "https://github.com/YiMu-VidGen/YiMu"
+            }
+          ]
+        },
+        {
+          "id": "cpm-o-desktop-0275",
+          "date": "2026-12-29",
+          "title": "CPM-o Desktop 0.2.75 发布，后台跑任务时仍能语音插话",
+          "status": "正式发布",
+          "tags": [
+            "语音",
+            "智能体"
+          ],
+          "summary": "OpenBMB 发布了适用于 Apple 芯片 Mac、Linux x86-64 和 Windows x86-64 的安装包。客户端由 MiniCPM-o 5.5 在前台听说，另一个模型在后台拆解任务、调用工具。",
+          "impact": "等工具返回时，用户能直接说出补充要求或取消任务。macOS 包已签名并通过苹果公证，Linux 和 Windows 包未签名，发布页提供 SHA-256 校验值。",
+          "sources": [
+            {
+              "label": "安装包与校验值",
+              "url": "https://github.com/OpenBMB/CPM-o-Desktop/releases/tag/v0.2.75"
+            },
+            {
+              "label": "版本说明",
+              "url": "https://github.com/OpenBMB/CPM-o-Desktop/tree/v0.2.75"
+            }
+          ]
+        },
+        {
+          "id": "glm-54-vllm",
+          "date": "2026-12-29",
+          "title": "vLLM 合入 GLM-5.4 支持，可直接加载 MXFP8 权重",
+          "status": "主线已合入",
+          "tags": [
+            "模型部署",
+            "推理"
+          ],
+          "summary": "vLLM 加入 GLM-5.4 的循环层、视觉编码器和多词预测头，支持原生 MXFP8 权重，也接入了 NIXL 和 Mooncake Store 的预填充与解码分离方案。",
+          "impact": "已有 vLLM 集群可以直接用原格式权重做适配测试，并把长提示词处理和逐字生成分配给不同的计算节点。",
+          "sources": [
+            {
+              "label": "vllm #77220",
+              "url": "https://github.com/vllm-project/vllm/pull/77220"
+            }
+          ]
+        },
+        {
+          "id": "qwen-cross-workspace",
+          "date": "2026-12-30",
+          "title": "Qwen Code 服务端可把一轮任务交给另一个工作区",
+          "status": "主线已合入",
+          "tags": [
+            "智能体",
+            "开发工具"
+          ],
+          "summary": "Managed Agent 可在目标工作区新建会话，跟踪一轮执行并回传结果。重复派发同一请求会复用已有记录，停止委派也能传到目标端。",
+          "impact": "跨仓库协作时，网络重试不容易造成重复执行。发起前会检查相关人员在目标端的建会话权限，回传前再次检查读取权限。当前只合入服务端能力。",
+          "sources": [
+            {
+              "label": "qwen-code #23183",
+              "url": "https://github.com/QwenLM/qwen-code/pull/23183"
+            }
+          ]
+        },
+        {
+          "id": "gemini-cli-headless-approval",
+          "date": "2026-12-30",
+          "title": "Gemini CLI 修复无人值守任务退出规划时自动放宽权限的问题",
+          "status": "主线已修复",
+          "tags": [
+            "开发工具",
+            "权限"
+          ],
+          "summary": "Gemini CLI 修复了非交互会话退出规划模式时可能自动切到全部放行模式的问题。此前，即使启动时没有授权，写文件等原本受限的操作也可能被放行。",
+          "impact": "在持续集成中使用 Gemini CLI 的团队可核对所用版本是否包含该修复，尤其是允许智能体先拟计划再执行的任务。",
+          "sources": [
+            {
+              "label": "gemini-cli #31123",
+              "url": "https://github.com/google-gemini/gemini-cli/pull/31123"
+            }
+          ]
+        },
+        {
+          "id": "vidu-s3-pro-g16",
+          "date": "2026-12-30",
+          "title": "Vidu S3 Pro 在四卡昇腾测试中生成 241 帧用时缩短约 68 秒",
+          "status": "主线已合入",
+          "tags": [
+            "数字人",
+            "视频生成"
+          ],
+          "summary": "vLLM-Omni 为 Vidu S3 Pro 的原生 int32 G16 权重合并专家路由和矩阵计算。提交者用四张昇腾 910B3、512 档 Avatar Pro 样例对照测试，生成耗时从 256.24 秒降至 187.82 秒。",
+          "impact": "这项更新减少了逐组调度专家的开销。测试使用了本地版本兼容补丁，结果仅供相同配置评估，BF16 等其他权重路径保持原样。",
+          "sources": [
+            {
+              "label": "vllm-omni #13089",
+              "url": "https://github.com/vllm-project/vllm-omni/pull/13089"
+            }
+          ]
+        },
+        {
+          "id": "llama-moe-igpu",
+          "date": "2026-12-30",
+          "title": "llama.cpp 可为大于内存的 MoE 模型自动分配集显缓存",
+          "status": "主线已合入",
+          "tags": [
+            "自部署",
+            "推理"
+          ],
+          "summary": "llama.cpp 调整了 --moe-cache-fit 的估算方式，不再把通过文件映射读取的所有专家权重都算作常驻内存。",
+          "impact": "在提交者的 GB10 限制内存测试中，59 GiB 的 gpt-oss-120b MXFP4 模型约为可用内存的两倍。旧版加载时内存耗尽，新版自动分配 12.7 GiB 缓存后，解码达到每秒 9.1 个词元。",
+          "sources": [
+            {
+              "label": "llama.cpp #36149",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/36149"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "cutoff": "2026-12-29T23:13:00Z",
       "intro": "北京时间 12 月 29 日 07:13 至 30 日 07:13，共 6 条。MAGI-2 接入两套推理框架，Qwen Code 开始试验多智能体协作面板。条目日期按美西时间标注，框架和工具更新以主线合入为准。",
