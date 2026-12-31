@@ -2,6 +2,151 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-31",
+      "cutoff": "2026-12-31T23:13:00Z",
+      "intro": "北京时间 2026 年 12 月 31 日 07:13 至 2027 年 1 月 1 日 07:13，共 7 条。Agnes 3.1 和 River-1 Base 公开权重，前者可直接调用工具，后者面向继续训练。事件日期按美西时间标注。",
+      "stories": [
+        {
+          "id": "agnes-31",
+          "date": "2026-12-31",
+          "title": "Agnes 3.1 发布两款百万上下文多模态模型",
+          "status": "权重已公开",
+          "tags": [
+            "多模态",
+            "自部署"
+          ],
+          "summary": "Flash 和 Pro 都能读取图片、视频并调用工具。Flash 最多容纳 1,048,576 个词元，Pro 为 100 万。两款模型的本地部署示例均从 8,192 个词元起步。",
+          "impact": "按官方 BF16 配置，Flash 和 Pro 在计入上下文缓存前就分别需要约 84 GB 和 345 GB 显存，另需约 41 GB 和 100 GB 主机内存存放嵌入表。Flash 采用 Apache 2.0，Pro 采用 Qwen 社区许可，模型服务和 AI 办公助手厂商对外商用须留意单独授权条款。",
+          "sources": [
+            {
+              "label": "Flash模型卡",
+              "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+            },
+            {
+              "label": "Pro模型卡",
+              "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+            },
+            {
+              "label": "Pro许可",
+              "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE"
+            }
+          ]
+        },
+        {
+          "id": "river-1-base",
+          "date": "2026-12-31",
+          "title": "River-1 Base 开放 2.66 万亿参数基础模型权重",
+          "status": "预训练权重已公开",
+          "tags": [
+            "基础模型",
+            "自部署"
+          ],
+          "summary": "River-1 Base 原生支持百万词元上下文，每个词元激活约 528 亿参数。它只做了预训练，适合文档和代码续写，尚未针对对话做指令微调。",
+          "impact": "稀疏计算降低了每步参与运算的参数量，完整权重仍占约 5.32 TB。团队若用它训练或改进模型并对外发布，按许可须在模型名中保留 River。",
+          "sources": [
+            {
+              "label": "River模型卡",
+              "url": "https://huggingface.co/riverai-org/River-1-Base"
+            },
+            {
+              "label": "River许可",
+              "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE"
+            }
+          ]
+        },
+        {
+          "id": "llama-cpp-130",
+          "date": "2026-12-31",
+          "title": "llama.cpp 1.3.0 支持 GLM-5.4 和 MiniCPM-o 5.5，可持久化提示缓存",
+          "status": "正式版",
+          "tags": [
+            "本地推理",
+            "开发工具"
+          ],
+          "summary": "新版加入服务化的 llama serve 命令，支持在服务端持久保存提示缓存，还可调度拥有相同提示前缀的请求。",
+          "impact": "本地服务反复处理相同的系统指令或长文档时，可复用已有计算。部署团队可以用自己的请求测试缓存命中率和首个词元的等待时间。",
+          "sources": [
+            {
+              "label": "llama.cpp发布说明",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+            }
+          ]
+        },
+        {
+          "id": "openclaw-1225-recovery",
+          "date": "2026-12-31",
+          "title": "OpenClaw 修复重启后重复推送和回复丢失",
+          "status": "正式版",
+          "tags": [
+            "Agent",
+            "自动化"
+          ],
+          "summary": "OpenClaw 2026.12.25 在网关发送过程中重启时保留已完成的回答。周期任务重启后不会再次发送同一次 Webhook，电脑唤醒后也能重试定时任务。",
+          "impact": "对用智能体定时生成报告、触发下游流程的团队，这能减少漏收和重复执行。定时任务启动子智能体时也会沿用任务所有者当前的工具及应用限制。",
+          "sources": [
+            {
+              "label": "OpenClaw发布说明",
+              "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"
+            }
+          ]
+        },
+        {
+          "id": "qwen-code-0351",
+          "date": "2026-12-30",
+          "title": "Qwen Code 0.35.1 可集中查看和停止后台任务",
+          "status": "正式版",
+          "tags": [
+            "编程助手",
+            "Agent"
+          ],
+          "summary": "在受信任的本地守护进程工作区，用户可在会话总览中搜索、筛选运行中的任务，打开对应会话或确认停掉任务。Web Shell 也能在执行前预览工作流输入和计划阶段。",
+          "impact": "并行运行多项编码任务时，开发者可以先看哪个步骤在等待审批或消耗词元，再决定是否中止。守护进程还支持定时把加密备份写入阿里云 OSS。",
+          "sources": [
+            {
+              "label": "QwenCode发布说明",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1"
+            }
+          ]
+        },
+        {
+          "id": "qwen3-omni-l20x",
+          "date": "2026-12-31",
+          "title": "Qwen3-Omni 双卡测试中，首段可播放语音等待时间降至 67.2 毫秒",
+          "status": "代码已合入",
+          "tags": [
+            "实时语音",
+            "推理性能"
+          ],
+          "summary": "vLLM-Omni 优化了 Qwen3-Omni 每帧语音的采样和投影计算。用两张 NVIDIA L20X 运行 BF16 版 30B-A3B-Instruct，单请求平均首包等待从 77.0 毫秒降至 67.2 毫秒。",
+          "impact": "64 路并发时，首包等待只从 313.3 毫秒降至 311.0 毫秒，后续音频仍可能接不上。实时对话服务还需按实际并发测试连续播放情况。",
+          "sources": [
+            {
+              "label": "vLLM-Omni合并记录与测试",
+              "url": "https://github.com/vllm-project/vllm-omni/pull/13096"
+            }
+          ]
+        },
+        {
+          "id": "vidu-s3-gb300",
+          "date": "2026-12-31",
+          "title": "SGLang 在 GB300 上加速 Vidu S3 Pro 视频编辑计算",
+          "status": "代码已合入",
+          "tags": [
+            "视频编辑",
+            "自部署"
+          ],
+          "summary": "SGLang 优化了 SM103 架构上的 W4A8 量化计算。单张 GB300 测试中，Editing Pro 首个计算块的耗时中位数从 2.761 毫秒降至 2.278 毫秒，测试输出逐位一致。",
+          "impact": "现有量化权重可直接沿用，无需新增启动选项。测试只覆盖独立计算块，完整视频能节省多少时间仍需端到端实测。",
+          "sources": [
+            {
+              "label": "SGLang合并记录与测试",
+              "url": "https://github.com/sgl-project/sglang/pull/61725"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "cutoff": "2026-12-30T23:13:00Z",
       "intro": "北京时间 12 月 30 日 07:13 至 31 日 07:13，共 7 条。YiMu 公开可用文字指挥的数字人推理代码，CPM-o Desktop 发布三平台安装包。事件日期按美西时间标注。",
